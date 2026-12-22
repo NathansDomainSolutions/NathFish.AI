@@ -65,7 +65,7 @@ export async function tideTable([lat,lon], dates,zone){
   if(km(station)>35) return []
   const params=new URLSearchParams({station:station.id,product:'predictions',begin_date:dates[2].replaceAll('-',''),range:216,
     datum:'MLLW',time_zone:'gmt',interval:'hilo',units:'english',format:'json',application:'NathFish'})
-  const {predictions}=await json(host+'api/prod/datagetter?'+params)
+  const {predictions}=await patient(wait=>json(host+'api/prod/datagetter?'+params,wait),0,[4000,6000])
   return predictions.map(t=>{
     const dt=new Date(t.t.replace(' ','T')+'Z').toLocaleString('sv-SE',{timeZone:zone})
     return {date:dt.slice(0,10),minutes:minutes(dt),type:t.type,feet:+t.v,station:station.name,state:station.state}

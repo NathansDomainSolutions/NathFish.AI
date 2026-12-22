@@ -336,8 +336,8 @@ async function load(first){
   const slow=setTimeout(()=>{if(id===requestID && !data) stalled('The forecast is slow to answer.',()=>load(first))},12000)
   try{
     const [weather,gauge,snapshot,rules]=await Promise.all([inLine(()=>forecast(spots),true),spots.some(s=>s.kind===0)?gaugeReadings():{},json('stock.json').catch(()=>null),engine])
-    const sea=spots[+selected||0]
-    const tide=sea.kind===3?await tideTable(sea.pin,weather[0].daily.time,weather[0].timezone).catch(()=>[]):[]
+    // One table per spot, null where NOAA did not answer.
+    const tide=await Promise.all(spots.map(s=>s.kind===3?tideTable(s.pin,weather[0].daily.time,weather[0].timezone).catch(()=>null):[]))
     if(id!==requestID) return
     data={weather,gauge,rules}
     remember(spots,weather)
@@ -371,7 +371,7 @@ $('refresh').onclick=()=>load()
 setInterval(()=>{if(spots.length && !document.hidden && !pending) load()},900000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden && fetched && Date.now()-fetched>900000) load()})
 const list=(d,period=$('period').value)=>spots.map((s,i)=>plan(data.rules,s,{weather:data.weather[i],...data.gauge},d,period,
-  stock?.reports.find(r=>r.name===s.stock),localHour(data.weather[i].timezone),tides))
+  stock?.reports.find(r=>r.name===s.stock),localHour(data.weather[i].timezone),tides[i]||[]))
 // After dark, today is finished rather than bad.
 const over=p=>!p.best && day0(p) && localHour(data.weather[0].timezone)*60>p.dusk-120
 const day0=p=>p.date===data.weather[0].daily.time[3]
@@ -447,9 +447,9 @@ function coast(s){
   if(coastSpot===s) return
   coastSpot=s
   regional=()=>null
-  const {daily,timezone}=data.weather[0]
-  const state=s.kind===3?tideTable(s.pin,daily.time,timezone).then(t=>t.length?t[0].state:null,()=>s.state):Promise.resolve(null)
-  state.then(st=>{if(coastSpot===s) coastalPanel(s,st,fn=>{if(coastSpot===s) regional=fn})})
+  const table=tides[spots.indexOf(s)]
+  const state=s.kind!==3?null:!table?s.state:table.length?table[0].state:null
+  coastalPanel(s,state,fn=>{if(coastSpot===s) regional=fn})
 }
 const sky=b=>b.code>=71 && b.code<=77?['snow','Snow']:b.code>=51?['rain','Rain likely']:b.cloud>70?['cloud','Mostly cloudy']:b.cloud>25?['cloud','Partly cloudy']:['sun','Mostly clear']
 function hours(){
@@ -499,8 +499,8 @@ function conditions(zone){
     metrics.push(['River temp',water==null?'Gauge unavailable':water+'°F at '+stamp(data.gauge.waterTime,zone)],['River flow',flow==null?'Gauge unavailable':flow+' cfs at '+stamp(data.gauge.flowTime,zone)])
   }
   if(spot.kind===3){
-    const events=tides.filter(t=>t.date===date)
-    metrics.push(['NOAA tides',events[0]?.station||'No nearby predictions'])
+    const events=current.tides.filter(t=>t.date===date)
+    metrics.push(['NOAA tides',events[0]?.station||(tides[spots.indexOf(spot)]?'No nearby predictions':'Unavailable. Refresh to try again.')])
     events.forEach(t=>metrics.push([t.type==='H'?'High':'Low',fmt(t.minutes)+' · '+t.feet.toFixed(1)+' ft MLLW']))
   }
   $('conditions').innerHTML=top+table(metrics)+(spot.kind===0 && water==null?'<p class="hint">The river gauge did not answer, so this score uses weather only. <button class="link" id="gaugeRetry">Retry</button></p>':'')+'<details><summary>Hourly forecast</summary>'+
