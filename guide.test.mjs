@@ -160,3 +160,23 @@ test('weather requests run two at a time, guide first, and wait out rate limits'
   await assert.rejects(patient(async ms=>{limits.push(ms);throw new DOMException('slow','TimeoutError')},1,[6,8]))
   assert.deepEqual(limits,[6,8])
 })
+import {ranks,stats as rankStats,standing} from './site/rank.mjs'
+test('angler rank counts private and shared trips once',()=>{
+  const water={name:'Lake Pueblo',center:[38.267,-104.77]}
+  const made=(n,extra={})=>({type:'trip',date:'2026-06-'+String(n).padStart(2,'0'),hour:'08:00',text:'',gear:'',photos:[],water,skunk:false,species:'Walleye',amount:2,weight:null,length:null,...extra})
+  assert.deepEqual([standing([]).now.name,standing([]).progress],['Greenhorn',0])
+  const local={...made(1),id:'local',private:true,time:1},shared={...made(1),id:'event',pub:'a',user:'Al',time:9}
+  assert.deepEqual(standing([local,shared]).have,{trips:1,fish:2,species:1,waters:1})
+  assert.deepEqual(standing([shared,local]),standing([local]))
+  assert.equal(standing([local]).now.name,'Bank Angler')
+  // Comments and pictures never count. Skunked trips do. Species ignore case, and a nearby pin is the same water.
+  const mixed=standing([local,{...made(2),id:'b',species:' walleye',water:{name:'lake pueblo',center:[38.27,-104.76]}},{...made(3),id:'c',skunk:true},{type:'comment',text:'hi'},{type:'profile'}])
+  assert.deepEqual(mixed.have,{trips:3,fish:4,species:1,waters:1})
+  const many=(count,kinds,places,amount)=>Array.from({length:count},(_,i)=>made(1+i%28,{hour:String(i%24).padStart(2,'0')+':00',text:'t'+i,amount,species:'s'+i%kinds,water:{name:'w'+i%places,center:[40,-100]}}))
+  const five=standing(many(5,2,2,2))
+  assert.deepEqual([five.now.name,five.progress],['Regular',0])
+  assert.equal(standing(many(5,2,1,2)).now.name,'Bank Angler')
+  const top=standing(many(100,12,15,4))
+  assert.deepEqual([top.now.name,top.next,top.progress],['Master Angler',undefined,100])
+  ranks.slice(1).forEach((r,i)=>assert.ok(rankStats.every(k=>r[k]>ranks[i][k])))
+})

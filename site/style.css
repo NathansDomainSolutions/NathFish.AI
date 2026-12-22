@@ -232,6 +232,23 @@ summary:before{content:'+';width:18px;font-weight:700}
 .photo img{display:block;width:150px;height:118px;object-fit:cover}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .empty{padding:26px 0;color:var(--muted)}
+.rankTop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.rankTop h2{font-size:28px}
+.medal{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:50%;background:var(--deep);color:var(--amber);box-shadow:inset 0 0 0 3px var(--amber)}
+.medal .i{width:32px;height:32px}
+progress{display:block;width:100%;height:12px;margin:8px 0 14px;border:0;border-radius:6px;overflow:hidden;appearance:none;background:var(--slow)}
+progress::-webkit-progress-bar{background:var(--slow)}
+progress::-webkit-progress-value{background:var(--good)}
+progress::-moz-progress-bar{background:var(--good)}
+.needs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:14px;color:var(--muted)}
+.needs b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.needs .met,.needs .met b{color:var(--good)}
+.needs+.hint{margin-top:10px}
+#rankList th{padding:8px 4px;text-align:right;font-size:14px}
+#rankList td{text-align:right}
+#rankList :is(th,td):first-child{text-align:left}
+#rankList [aria-current]{background:#e6eee8;font-weight:700}
+#stats:not(:empty){margin-top:18px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tiles+.hint{margin-top:8px}
 .tiles div{padding:14px;border-radius:var(--r);background:var(--deep);color:#dfe8e0;font-size:14px}

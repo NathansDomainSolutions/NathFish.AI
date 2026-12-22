@@ -1,5 +1,6 @@
 import {generateSecretKey,getPublicKey,finalizeEvent,encrypt,decrypt,SimplePool} from './vendor/nostr.mjs'
 import {waters,waterId,kind,group,decode,valid,tally,fishIn,caught,summary,rating,totalFish} from './community.mjs'
+import {ranks,stats as rankStats,outings,standing} from './rank.mjs'
 import {conditionsAt,statistics,similar,record} from './stats.mjs'
 import {map,tileLayer,queue as redrawMap} from './map.mjs'
 
@@ -414,6 +415,17 @@ function card(p,replies=true){
 }
 // An empty list only means "no trips" once the forum has answered.
 const empty=none=>'<div class="empty">'+(feed==='ok'?none:feed==='loading'?'Loading posts…':'The forum did not answer. Your logbook still works.<br><button data-retry="1">Retry</button>')+'</div>'
+function drawRank(own){
+  const {have,level,now,next,progress}=standing(own)
+  const note=user?feed==='loading'?'Checking the forum for your shared trips…':feed==='failed'?'The forum did not answer, so some shared trips may be missing.':'':
+    readUsers().length?'Sign in to count the trips you shared.':''
+  $('rankNow').innerHTML='<div class="rankTop"><span class="medal"><svg class="i" aria-hidden="true"><use href="#i-fish"/></svg></span><div><small>Angler rank '+(level+1)+' of '+ranks.length+'</small><h2>'+now.name+'</h2></div></div>'+
+    (next?'<div class="row"><b>Next: '+next.name+'</b><span>'+progress+'%</span></div><progress max="100" value="'+progress+'" aria-label="Progress to '+next.name+'"></progress>':'<p>You reached the top rank.</p>')+
+    '<div class="needs">'+rankStats.map(k=>'<div'+(next&&have[k]>=next[k]?' class="met"':'')+'><b>'+have[k]+(next?' / '+next[k]:'')+'</b>'+k[0].toUpperCase()+k.slice(1)+(next&&have[k]>=next[k]?' ✓':'')+'</div>').join('')+'</div>'+
+    (note?'<p class="hint">'+note+'</p>':'')
+  $('rankList').innerHTML='<table><thead><tr><th>Rank</th>'+rankStats.map(k=>'<th>'+k[0].toUpperCase()+k.slice(1)+'</th>').join('')+'</tr></thead><tbody>'+
+    ranks.map((r,i)=>'<tr'+(i===level?' aria-current="true"':'')+'><td>'+r.name+(i===level?' <small>(you)</small>':i<level?' ✓':'')+'</td>'+rankStats.map(k=>'<td>'+r[k]+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
 function draw(){
   const waterNames=new Map(threads().map(p=>[waterId(p.water),p.water]))
   if(active && known.has(active)) waterNames.set(active,known.get(active))
@@ -433,7 +445,8 @@ function draw(){
   $('profile').hidden=$('copyKey').hidden=!user
   $('identity').innerHTML=user?author(user.pub,user.name):'<p>Saved on this device. No account needed.</p>'
   const own=[...logbook,...latest().filter(p=>user && p.pub===user.pub && p.type!=='profile')].sort((a,b)=>b.time-a.time)
-  const stats=summary(own)
+  const stats=summary(outings(own))
+  drawRank(own)
   $('stats').innerHTML=own.length?'<div class="tiles"><div><strong>'+stats.catches+'</strong>Fish</div><div><strong>'+stats.trips+'</strong>Trips</div><div><strong>'+stats.rate+'</strong>Trips with fish</div></div>'+(stats.trips?'<p class="hint">Best water: '+safe(stats.best)+'</p>':''):''
   $('mine').innerHTML=own.map(p=>card(p,false)).join('')||'<div class="empty">Your trips will show up here. Log one after your next outing, even if you got skunked.</div>'
   redrawMap()
