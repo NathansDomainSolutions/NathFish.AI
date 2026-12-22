@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.waterdata.usgs.gov https://dwr.state.co.us https://api.tidesandcurrents.noaa.gov https://api.groq.com http://127.0.0.1:8766; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>NathFish.AI – Fishing Guide &amp; Local Conditions</title>
+<link rel="icon" href="icons/anchor.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/leaflet.js"></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<div class="page">
+<header>
+<div><h1>NathFish<span>.AI</span></h1><div class="slogan">Your personal fishing guide</div></div>
+</header>
+<nav aria-label="Main">
+<button id="home" class="current"><img src="icons/house.png" alt="">Fishing Guide</button>
+<button id="openMap"><img src="icons/map.png" alt="">Spot Map</button>
+<button data-open="stock"><img src="icons/table.png" alt="">Stocking Reports</button>
+<button id="research"><img src="icons/map_magnify.png" alt="">Research Spot</button><button data-open="notes"><img src="icons/folder_page.png" alt="">My Notes<span id="count"></span></button>
+<button data-open="settings"><img src="icons/cog.png" alt="">AI Settings</button>
+</nav>
+<main>
+<section class="ask">
+<div class="row">
+<h2>Ask NathFish</h2>
+<button class="link" id="location"><img src="icons/world.png" alt=""><span id="area">Pueblo, CO</span> ▾</button>
+</div>
+<form id="ask"><textarea rows="1" id="question" aria-label="Fishing question" placeholder="Ask a fishing question…" maxlength="650" required>Where should I fish tomorrow morning in Pueblo, CO?</textarea><button class="gold" id="submit">Ask Guide »</button></form>
+<div class="links"><b>Try asking</b>
+<button class="link" data-q="What bait and tackle should I use?">Best bait to use</button>
+<button class="link" data-q="Which lakes were stocked recently?">Recent stocking</button>
+<button class="link" data-q="Is there ice? Should I bring an auger?">Ice conditions</button>
+<button class="link" data-open="notes"><img alt="" src="icons/page_white_add.png">Import notes</button></div>
+</section>
+<div id="notice" role="status">Checking conditions…</div>
+<div class="columns">
+<div>
+<section class="panel">
+<div class="bar"><h2><img src="icons/star.png" alt="">Fishing Report</h2><button id="print"><img src="icons/printer.png" alt="">Print</button></div>
+<div class="filters">
+<select id="spot" aria-label="Fishing spot"><option value="all">Best spot near Pueblo</option></select>
+<select id="day" aria-label="Fishing date"><option>Tomorrow</option></select>
+<select id="period" aria-label="Time of day"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>All day</option></select>
+</div>
+<div id="report" aria-live="polite"><p class="pad">Comparing fishing spots…</p></div>
+</section>
+<section class="panel" id="other" hidden><div class="bar"><h2><img alt="" src="icons/map_magnify.png">Other Nearby Spots</h2></div><div id="alternatives"></div></section>
+</div>
+<aside>
+<section class="panel" id="mapPanel">
+<div class="bar"><h2><img alt="" src="icons/map.png">Fishing Spot Map</h2><button id="expand">Enlarge map</button></div>
+<div id="map" aria-label="Interactive fishing map"></div>
+<div class="coords"><button class="link" id="copy" title="Copy coordinates"></button><a id="directions" target="_blank" rel="noopener">Directions »</a></div>
+<div id="pins" hidden></div><div class="mapedit" hidden><input id="waterName" placeholder="Water name for research (optional)" maxlength="80" aria-label="Water name for research"><button id="pin" class="gold">Plan at map center</button> <select id="type" aria-label="Water type"><option value="1">Lake</option><option value="4">River</option><option value="2">Pond</option><option value="3">Coast</option></select><p>Pan to the crosshair over water. Verify public access before visiting.</p></div>
+</section>
+<section class="panel">
+<div class="bar"><h2><img alt="" src="icons/weather_sun.png">Local Conditions</h2><button id="refresh"><img src="icons/arrow_refresh.png" alt="">Refresh</button></div>
+<div id="conditions" class="pad">Loading forecast…</div>
+</section>
+<section class="panel"><div class="bar"><h2><img alt="" src="icons/book_open.png">Resources</h2></div>
+<div class="resources"><a href="https://cpw.state.co.us/fishing">Colorado fishing regulations</a><a href="https://cpw.state.co.us/state-parks/lake-pueblo-state-park">Lake Pueblo closures &amp; access</a><a href="https://cpw.state.co.us/state-wildlife-areas/runyonfountain-lakes-swa">Runyon Lake access</a><a href="https://cpw.state.co.us/activities/fishing/learn-fish/ice-fishing">CPW ice safety</a><button class="link" data-open="about">How this guide works</button></div></section>
+</aside>
+</div>
+</main>
+<footer>NathFish.AI &nbsp; | &nbsp; <a href="https://github.com/NathansDomainSolutions/NathFish.AI">GitHub &amp; PC version</a> &nbsp; | &nbsp; <a href="https://open-meteo.com/">Weather by Open-Meteo</a> &nbsp; | &nbsp; <a href="icons/LICENSE.md">Silk icons by Mark James</a></footer>
+</div>
+<dialog id="settings"><h2>AI Settings</h2>
+<p id="mode"></p>
+<form id="pair">
+<b>Connect Gemini on Windows</b>
+<p>Run <b>Connect Gemini.cmd</b> from the <a href="https://github.com/NathansDomainSolutions/NathFish.AI/archive/refs/heads/main.zip">project ZIP</a> after extracting it. Requires <a href="https://nodejs.org">Node.js 22+</a> and the <a href="https://antigravity.google/docs/install/?tab=cli">Antigravity CLI</a>. Sign in with Google in the CLI. Keep that window open, then enter its pairing code below. Allow local network access if prompted.</p>
+<input id="code" aria-label="Private pairing code" type="password" maxlength="24" autocomplete="off" placeholder="Private pairing code" required>
+<button class="gold">Pair Gemini</button>
+</form>
+<p>Questions and spot data go to the selected provider. Research Spot uses public web search, including public Facebook and forum results where available. Private groups require importing your own notes. Search uses your provider quota.</p>
+<p><b>Browser-only option</b></p>
+<p>Use a personal <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq API key</a>. A free tier is available with usage limits. A paid account may incur charges.</p>
+<form id="connect">
+<label>Groq key <input type="password" id="key" autocomplete="off" placeholder="gsk_…" maxlength="250"></label>
+<p>The key stays in memory until you reload. When you ask, Groq receives your question, the spot, fishing data and any notes you choose to share. Never use someone else’s key.</p>
+<button class="gold">Use Groq</button> <button type="button" id="disconnect">Disconnect</button>
+</form></dialog>
+<dialog id="notes"><h2>My Notes</h2>
+<p>Import research from Claude, catch logs or local reports. Use plain text, Markdown, CSV or JSON up to 256 KB total. Include water names, dates and sources for context.</p>
+<input type="file" multiple id="files" accept=".md,.txt,.csv,.json" aria-label="Choose research files">
+<p id="fileInfo" role="status"></p>
+<label>Notes for this tab<textarea id="memo" rows="8" maxlength="262144" placeholder="Runyon Lake, Dec 3 — source, species, depth and observations…"></textarea></label>
+<p><label><input type="checkbox" id="share"> Include relevant excerpts in questions sent to cloud AI</label></p>
+<p>Notes stay in this tab until reload. The guide shows matching excerpts. Connected AI can interpret them. Remove sensitive information first.</p>
+<button class="gold" id="applyNotes">Use notes</button> <button id="clear">Clear notes</button></dialog>
+<dialog id="stock"><h2>Colorado Stocking Reports</h2><p>CPW lists catchable trout around 10 inches. Dates indicate when a report was added. Releases may be earlier in that week.</p><p id="stockDate"></p><input type="search" id="search" placeholder="Filter by water name" aria-label="Filter by water name"><div id="results"></div></dialog>
+<dialog id="places"><h2>Choose a fishing area</h2><p><button id="reset">Pueblo, CO • Compare three spots</button></p>
+<p>Elsewhere, find a town and pan to your own fishing spot. The guide uses the forecast at your pin. Local species, rules and stocking may be unknown.</p>
+<form id="find"><input id="city" required placeholder="Town or ZIP code" aria-label="Town or ZIP code" maxlength="100"><button>Search</button></form>
+<div id="towns"></div></dialog>
+<dialog id="about"><h2>How this guide works</h2><p>The planner ranks two-hour daylight windows using wind, gusts, light, precipitation, air temperature, recent cold and available water data. Times are local to the fishing spot. Recommendations are estimates, never catch probabilities.</p><p>Forecasts refresh every 15 minutes while visible. Gauge readings older than six hours are omitted. Lake temperature, depth, weeds, fish sizes and snags are not measured here. Map pins suggest places to scout and do not establish access. Tides use a nearby NOAA prediction station for coastal pins only.</p><p>Always check local licenses, closures, weather and water conditions. Never rely on an app for ice safety. AI answers may be wrong.</p><p>Sources include <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://waterdata.usgs.gov/monitoring-location/USGS-07099400/">USGS</a>, <a href="https://dwr.state.co.us/Tools/StationsLite/ARKPUECO">Colorado DWR</a>, <a href="https://tidesandcurrents.noaa.gov/">NOAA</a>, <a href="https://cpw.state.co.us/fishing">Colorado Parks &amp; Wildlife</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p></dialog>
+</body></html>

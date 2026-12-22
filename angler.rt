@@ -1,0 +1,58 @@
+#![dialect(Rust)]
+
+// Windows and Pages use the same integer-only rules. Scores rank alternatives,
+// never probabilities. Kinds: 0 tailwater, 1 reservoir, 2 pond, 3 coast, 4 river.
+pub fn ice(kind: i32, low: i32, high: i32, water: i32) -> i32 {
+    if kind == 3 { return 0; }
+    if kind == 0 || kind == 4 {
+        if low <= 32 || water <= 34 { return 1; }
+        return 0;
+    }
+    if high <= 32 { return 2; }
+    if low <= 32 { return 1; }
+    0
+}
+
+pub fn rank(kind: i32, minutes: i32, dawn: i32, dusk: i32, air: i32,
+            wind: i32, gust: i32, rain: i32, code: i32, cloud: i32,
+            freezing: i32, stocked: i32, water: i32, moving_tide: i32) -> i32 {
+    if code >= 95 || gust >= 35 || wind >= 25 || (kind == 0 && water != 999 && water >= 68) {
+        return -1;
+    }
+    if minutes < dawn - 60 || minutes > dusk + 60 { return -1; }
+    let mut score = 52;
+    let soft = minutes < dawn + 105 || minutes > dusk - 105;
+    if soft { score += 13; }
+    if minutes < dawn || minutes > dusk { score -= 10; }
+    if !soft && cloud > 65 { score += 6; }
+    if air < 42 {
+        score -= (42 - air) / 2;
+        if !soft { score += 11; }
+        if kind == 0 { score += 9; }
+    }
+    if air > 80 && !soft { score -= 11; }
+    if kind == 0 && water >= 39 && water <= 60 { score += 10; }
+    if kind == 1 && air >= 50 && soft { score += 14; }
+    if kind == 2 && wind > 9 { score += 5; }
+    if stocked == 1 { score += 8; }
+    if moving_tide == 1 { score += 9; }
+    if wind >= 3 && wind <= 9 { score += 4; }
+    if wind > 9 { score -= (wind - 9) * 2; }
+    if gust >= 20 { score -= 9; }
+    if rain >= 65 { score -= 10; }
+    if freezing > 0 && (kind == 1 || kind == 2) { score -= freezing * 12; }
+    if score < 1 { return 1; }
+    score
+}
+
+// Gentle, moderate and active retrieves. A missing water reading is 999.
+pub fn pace(water: i32, air: i32, wind: i32, cloud: i32) -> i32 {
+    if water < 48 || (water == 999 && air < 45) { return 0; }
+    if wind > 12 || cloud < 25 { return 1; }
+    2
+}
+
+pub fn boat(kind: i32, wind: i32, gust: i32, air: i32, freezing: i32) -> i32 {
+    if kind != 1 || wind > 9 || gust >= 16 || air < 60 || freezing > 0 { return 0; }
+    1
+}
