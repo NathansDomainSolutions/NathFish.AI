@@ -41,7 +41,7 @@ export async function tideTable([lat,lon], dates,zone){
   const {predictions}=await json(host+'api/prod/datagetter?'+params)
   return predictions.map(t=>{
     const dt=new Date(t.t.replace(' ','T')+'Z').toLocaleString('sv-SE',{timeZone:zone})
-    return {date:dt.slice(0,10),minutes:minutes(dt),type:t.type,feet:+t.v,station:station.name}
+    return {date:dt.slice(0,10),minutes:minutes(dt),type:t.type,feet:+t.v,station:station.name,state:station.state}
   })
 }
 

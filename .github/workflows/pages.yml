@@ -22,6 +22,8 @@ jobs:
       - run: node --test
       - run: node stock.mjs
         continue-on-error: true
+      - run: python3 noaa.py
+        continue-on-error: true
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

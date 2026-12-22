@@ -66,6 +66,7 @@
 <section class="panel" id="mapPanel">
 <div class="bar"><h2><img alt="" src="icons/map.png">Fishing Spot Map</h2><button id="expand">Enlarge map</button></div>
 <div id="map" aria-label="Interactive fishing map"></div>
+<div id="marineGuide" class="surveyTools"></div><div id="coast" hidden></div>
 <div class="coords"><button class="link" id="publicMap">Catch map</button><button class="link" id="copy" title="Copy coordinates"></button><a id="directions" target="_blank" rel="noopener">Directions »</a></div>
 <div id="pins" hidden></div><div class="mapedit" hidden><input id="waterName" placeholder="Water name for research (optional)" maxlength="80" aria-label="Water name for research"><button id="pin" class="gold">Plan at map center</button> <select id="type" aria-label="Water type"><option value="1">Lake</option><option value="4">River</option><option value="2">Pond</option><option value="3">Coast</option></select><p>Pan to the crosshair over water. Verify public access before visiting.</p></div>
 </section>
@@ -86,7 +87,7 @@
 <section class="panel">
 <div class="bar"><h2><img src="icons/map.png" alt="">Community Catch Map</h2><button id="browse">All waters</button></div>
 <form id="mapSearch" class="filters"><input id="mapQuery" placeholder="Find a water or town" aria-label="Find water or town" required maxlength="80"><button>Find</button><select id="filter" aria-label="Forum water"></select></form>
-<div id="matches"></div><div id="catchMap" aria-label="Public catches by body of water"></div>
+<div id="matches"></div><div id="marineForum" class="surveyTools"></div><div id="catchMap" aria-label="Public catches by body of water"></div>
 <div class="coords"><span>Numbers show logged catches. Select a water to see public pins.</span><button id="planHere">Fish here »</button></div>
 </section>
 <section class="panel">
@@ -144,6 +145,12 @@
 </form>
 </dialog>
 <dialog id="lightbox"><h2>Catch photo</h2><img id="fullPhoto" alt="Angler upload"></dialog>
+<dialog id="survey">
+<h2 id="surveyTitle"></h2>
+<p><a href="https://www.fisheries.noaa.gov/topic/recreational-fishing-data/access-recreational-data" target="_blank" rel="noopener">NOAA Fisheries • MRIP</a></p>
+<p>Estimated recreational marine catch, including releases, for the full state and coast shown. Blue labels identify regions. They do not mark individual catches or survey sites.</p>
+<p>Only estimates with percent standard error (PSE) at or below 30% are shown. An omitted species may still be present. Compare periods of equal length.</p>
+<div id="surveyData"></div></dialog>
 <footer>NathFish.AI &nbsp; | &nbsp; <a href="https://github.com/NathansDomainSolutions/NathFish.AI">GitHub &amp; PC version</a> &nbsp; | &nbsp; <a href="https://open-meteo.com/">Weather by Open-Meteo</a> &nbsp; | &nbsp; <a href="icons/LICENSE.md">Silk icons by Mark James</a></footer>
 </div>
 <dialog id="settings"><h2>AI Settings</h2>

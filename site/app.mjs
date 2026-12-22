@@ -1,6 +1,7 @@
 import {classify,localAnswer} from './questions.mjs'
 import {bridge,parseAnswer} from './ai.mjs'
 import {initForum,catchContext} from './forum.mjs'
+import {marineMap,coastalPanel} from './marine.mjs'
 import {pueblo,clock,dateLabel,request,advice,plan,stockURL,relevantNotes} from './guide.mjs'
 import {askAI,json,gauges,forecast,tideTable} from './data.mjs'
 
@@ -12,7 +13,7 @@ const table=rows=>'<table>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>
 const fmt=m=>clock(Math.floor(m/60)).replace(' ',':'+String(m%60).padStart(2,'0')+' ')
 const stamp=(d,zone)=>new Date(d).toLocaleTimeString('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'})
 const tabs=['Game plan','Bait & tackle','Fish & stocking','Access & ice']
-const initial=$('question').value
+let regional=()=>null, queued=''
 const engine=WebAssembly.instantiateStreaming(fetch('angler.wasm')).then(w=>w.instance.exports)
 let spots=[], data, stock, tides=[], current, guide, target, active=0, day=1, key='', notes='', share=false
 let requestID=0, pending, question='', selected='all', fetched, area='', pairing='', options=[],researchNotes=''
@@ -106,6 +107,7 @@ function stockTable(){
 $('search').oninput=stockTable
 
 const map=L.map('map',{scrollWheelZoom:false}).setView([39,-97],3)
+marineMap(map,'marineGuide')
 map.attributionControl.setPrefix(false)
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map)
 const marker=L.marker([0,0],{icon:L.divIcon({className:'pin',html:'<div class="marker"></div>',iconSize:[28,32],iconAnchor:[14,32],tooltipAnchor:[0,-32]})})
@@ -219,7 +221,6 @@ $('pin').onclick=()=>{
   spots=[{kind:+$('type').value,pin:[+center.lat.toFixed(5),+center.wrap().lng.toFixed(5)],name:$('waterName').value.trim()||area,place:'Your map pin • Verify access',target:'Local fish',species:'Unknown at this pin',access:'Check ownership, access and local fishing rules.'}]
   $('waterName').value=''
   expand(false)
-  if(!question) $('question').value=''
   reset()
 }
 $('reset').onclick=()=>{
@@ -231,7 +232,11 @@ $('reset').onclick=()=>{
 }
 async function reset(){
   pending?.abort()
-  const resume=question && question===$('question').value.trim()
+  const resume=queued && queued===$('question').value.trim()
+  queued=''
+  regional=()=>null
+  $('coast').hidden=true
+  if(!resume) $('question').value=''
   $('welcome').hidden=$('welcomeForum').hidden=true
   $('directions').hidden=$('reportPanel').hidden=$('weatherPanel').hidden=false
   $('resources').hidden=spots!==pueblo
@@ -263,6 +268,8 @@ async function load(){
     const tide=spots[0].kind===3?await tideTable(spots[0].pin,weather[0].daily.time,weather[0].timezone).catch(()=>[]):[]
     if(id!==requestID) return
     data={weather,gauge,rules}
+    await coastalPanel(spots[0],tide[0]?.state,fn=>{if(id===requestID) regional=fn})
+    if(id!==requestID) return
     stock=snapshot || stock
     stockTable()
     tides=tide
@@ -375,7 +382,6 @@ $('question').onkeydown=e=>{
     $('ask').requestSubmit()
   }
 }
-$('question').onfocus=e=>{if(e.target.value===initial) e.target.select()}
 document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{
   $('question').value=btn.dataset.q
   $('ask').requestSubmit()
@@ -390,23 +396,26 @@ async function ask(research){
     question=$('question').value.trim()
     if(!question) return
     if(spots!==pueblo && /\bpueblo\b|\brunyon lake\b/i.test(question)){
+      queued=question
       $('reset').hidden=false
       $('reset').click()
       return
     }
   }
   if(!spots.length){
+    if(research){$('places').showModal();return}
     const place=question.match(/\b(?:in|near|around)\s+([a-z .'-]{3,40})/i)?.[1]?.trim().split(/ tomorrow| today| this | next | on /i)[0]
-    if(place && !/near me|^me$/.test(place)) searchTown(place)
+    if(place && !/near me|^me$/.test(place)){queued=question;searchTown(place)}
     else if(!research && /stock/i.test(question)) $('stock').showModal()
     else if(!research && (key||pairing||['knots','habits','release'].includes(classify(question.toLowerCase()))) && !/where|tomorrow|today|near me/i.test(question)){
-      const fallback=localAnswer(classify(question.toLowerCase()),{tides:[]},{},[],question.toLowerCase())
+      const topic=classify(question.toLowerCase())
+      const fallback=['knots','habits','release'].includes(topic)?localAnswer(topic,{tides:[]},{},[],question.toLowerCase()):'Choose a location for local advice.'
       $('notice').textContent='Consulting the guide…'
       try{
         const text=await askAI(key,pairing,{question,research:false,spot:'General question, no location set',pins:[],notes:share?notes.slice(0,5000):''},AbortSignal.timeout(115000))
         $('notice').textContent=text?parseAnswer(text,[]).answer:fallback
       }catch{$('notice').textContent='Could not generate an answer. Check AI Settings.'}
-    }else $('places').showModal()
+    }else {queued=research?'':question;$('places').showModal()}
     return
   }
   if(research && !pairing && !key){
@@ -422,6 +431,7 @@ async function ask(research){
   catch(err){$('notice').textContent=err.message;return}
   const other=q.match(/\b(?:in|near|around)\s+([a-z .'-]{3,40})/i)?.[1]?.trim().split(/ tomorrow| today| this | next | on /)[0]
   if(other && !/pueblo|arkansas|runyon|colorado/.test(other) && !area.toLowerCase().includes(other) && /where|best (spot|place)|places to fish/.test(q)){
+    queued=question
     $('city').value=other
     $('places').showModal()
     $('find').requestSubmit()
@@ -446,7 +456,8 @@ async function ask(research){
   const candidateList=research?options.filter(c=>c.name===s.name):options
   const logs=catchContext(candidateList,p.date)
   const candidates=[...candidateList,...logs.newPins]
-  const local=localAnswer(topic,p,g,nearby,q)
+  const mrip=regional(q)
+  const local=mrip && (topic==='fish'||/noaa|mrip/.test(q))?'NOAA marine survey • '+mrip.scope+' '+mrip.periods[0].period+' • '+mrip.periods[0].estimates.map(c=>c.species+' ≈ '+c.fish.toLocaleString('en-US')).join(', '):localAnswer(topic,p,g,nearby,q)
   const fallback=msg=>{
     answer.innerHTML='<b>Field guide</b> '+esc(local)+(parts?'<p><b>From your notes (unverified)</b> '+esc(parts.slice(0,300))+'</p>':'')
     if(logs.reports.length){
@@ -472,9 +483,9 @@ async function ask(research){
   answer.append(' ',cancel)
   if(research) answer.scrollIntoView({block:'nearest'})
   const context={question,location:area,requestedSpecies:target,spot:s,date:p.date,period:spec.period,window:p.best,waterF:p.water,flowCfs:p.flow,guide:g,
-    research,pins:candidates,anglerReports:logs.reports,priorReports:!research && researchNotes.name===s.name?researchNotes.sources:[],
+    research,pins:candidates,anglerReports:logs.reports,noaaMRIP:mrip,priorReports:!research && researchNotes.name===s.name?researchNotes.sources.map(x=>x.finding.slice(0,200)):[],
     nearbyStock:nearby,
-    tides:p.tides.filter(t=>t.date===p.date),notes:!research && ((!key&&!pairing)||share)?parts:''}
+    tides:p.tides.filter(t=>t.date===p.date),notes:!research && ((!key&&!pairing)||share)?parts.slice(0,3000):''}
   try{
     const text=await askAI(key,pairing,context,AbortSignal.any([controller.signal,AbortSignal.timeout(225000)]))
     if(controller.signal.aborted) return

@@ -216,3 +216,16 @@ nav button{padding-inline:14px}
 #goForum{margin-left:10px}
 #notice{white-space:pre-line;overflow-wrap:anywhere}
 #catchMap,#picker{background:#aacdd6}
+
+.surveyLabel{background:#145078;color:white;border:1px solid white;font:bold 11px/20px Verdana;text-align:center;box-shadow:1px 2px 3px #0005}
+.surveyTools,#coast{padding:6px 10px;border-top:1px solid #c8d2cc;background:#edf5f7;color:#194562;font-size:12px}
+.surveyTools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.surveyTools input{vertical-align:-2px;margin-right:6px}
+.surveyTools select,#coast select{max-width:100%}
+#coast p{margin:5px 0}
+#survey{width:min(620px,96%);font-size:13px}
+#surveyData{overflow-x:auto}
+#surveyData table{margin:7px 0}
+#surveyData tr:first-child{font-weight:bold}
+#surveyData td:not(:first-child){text-align:right}
+nav button.current:hover{background:linear-gradient(#ffe79c,#e5a432)}

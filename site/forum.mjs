@@ -1,6 +1,7 @@
 import {generateSecretKey,getPublicKey,finalizeEvent,encrypt,decrypt,SimplePool} from './vendor/nostr.mjs'
 import {waters,waterId,kind,group,decode,caught,summary,rating,totalFish} from './community.mjs'
 import {conditionsAt,statistics,similar,record} from './stats.mjs'
+import {marineMap} from './marine.mjs'
 
 const $=id=>document.getElementById(id)
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -432,6 +433,7 @@ function page(which){
   if(which==='forum'){
     if(!map){
       map=createMap('catchMap')
+      marineMap(map,'marineForum')
       markers=L.layerGroup().addTo(map)
       map.on('zoomend',showMarkers)
     }

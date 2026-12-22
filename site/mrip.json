@@ -1,0 +1,5104 @@
+{
+ "checked": "2026-12-22",
+ "regions": {
+  "CT": {
+   "state": "Connecticut",
+   "coast": "North Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Scup",
+       "fish": 2125863,
+       "pse": 12.6,
+       "low95": 1600860,
+       "high95": 2650866
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 1523150,
+       "pse": 14.2,
+       "low95": 1099227,
+       "high95": 1947073
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 692480,
+       "pse": 17.1,
+       "low95": 460388,
+       "high95": 924571
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 560532,
+       "pse": 20.1,
+       "low95": 339705,
+       "high95": 781359
+      },
+      {
+       "species": "Searobin Genus",
+       "fish": 146957,
+       "pse": 20.5,
+       "low95": 87910,
+       "high95": 206005
+      },
+      {
+       "species": "Smooth Dogfish",
+       "fish": 90286,
+       "pse": 26.4,
+       "low95": 43568,
+       "high95": 137003
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Scup",
+       "fish": 4075660,
+       "pse": 16.2,
+       "low95": 2781557,
+       "high95": 5369764
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 2989554,
+       "pse": 15.2,
+       "low95": 2098906,
+       "high95": 3880202
+      },
+      {
+       "species": "Tautog",
+       "fish": 1395849,
+       "pse": 18.5,
+       "low95": 889714,
+       "high95": 1901984
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 908557,
+       "pse": 29.7,
+       "low95": 379668,
+       "high95": 1437446
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 632780,
+       "pse": 17.2,
+       "low95": 419458,
+       "high95": 846103
+      },
+      {
+       "species": "Bluefish",
+       "fish": 381328,
+       "pse": 21.3,
+       "low95": 222131,
+       "high95": 540526
+      },
+      {
+       "species": "Searobin Genus",
+       "fish": 198967,
+       "pse": 20.2,
+       "low95": 120192,
+       "high95": 277742
+      }
+     ]
+    }
+   ]
+  },
+  "ME": {
+   "state": "Maine",
+   "coast": "North Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Atlantic Mackerel",
+       "fish": 4661399,
+       "pse": 12.0,
+       "low95": 3565038,
+       "high95": 5757760
+      },
+      {
+       "species": "Pollock",
+       "fish": 441949,
+       "pse": 27.3,
+       "low95": 205471,
+       "high95": 678427
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 300582,
+       "pse": 17.3,
+       "low95": 198661,
+       "high95": 402504
+      },
+      {
+       "species": "Haddock",
+       "fish": 71885,
+       "pse": 26.6,
+       "low95": 34407,
+       "high95": 109364
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Atlantic Mackerel",
+       "fish": 5439369,
+       "pse": 17.2,
+       "low95": 3605649,
+       "high95": 7273089
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 709394,
+       "pse": 25.1,
+       "low95": 360400,
+       "high95": 1058387
+      },
+      {
+       "species": "Longhorn Sculpin",
+       "fish": 1139,
+       "pse": 24.1,
+       "low95": 601,
+       "high95": 1677
+      },
+      {
+       "species": "Sea Raven",
+       "fish": 66,
+       "pse": 12.5,
+       "low95": 50,
+       "high95": 82
+      }
+     ]
+    }
+   ]
+  },
+  "MA": {
+   "state": "Massachusetts",
+   "coast": "North Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Atlantic Mackerel",
+       "fish": 4298166,
+       "pse": 9.7,
+       "low95": 3480999,
+       "high95": 5115333
+      },
+      {
+       "species": "Scup",
+       "fish": 2505351,
+       "pse": 21.2,
+       "low95": 1464328,
+       "high95": 3546374
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 2388866,
+       "pse": 17.4,
+       "low95": 1574167,
+       "high95": 3203565
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 2293926,
+       "pse": 14.2,
+       "low95": 1655480,
+       "high95": 2932371
+      },
+      {
+       "species": "Tautog",
+       "fish": 838300,
+       "pse": 20.8,
+       "low95": 496542,
+       "high95": 1180059
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 428366,
+       "pse": 19.9,
+       "low95": 261286,
+       "high95": 595446
+      },
+      {
+       "species": "Atlantic Menhaden",
+       "fish": 393125,
+       "pse": 20.5,
+       "low95": 235168,
+       "high95": 551083
+      },
+      {
+       "species": "Bluefish",
+       "fish": 350506,
+       "pse": 24.7,
+       "low95": 180819,
+       "high95": 520193
+      },
+      {
+       "species": "Atlantic Cod",
+       "fish": 220163,
+       "pse": 22.1,
+       "low95": 124797,
+       "high95": 315529
+      },
+      {
+       "species": "Winter Flounder",
+       "fish": 155714,
+       "pse": 21.1,
+       "low95": 91317,
+       "high95": 220111
+      },
+      {
+       "species": "Haddock",
+       "fish": 144771,
+       "pse": 23.7,
+       "low95": 77522,
+       "high95": 212020
+      },
+      {
+       "species": "Atlantic Bonito",
+       "fish": 76871,
+       "pse": 22.5,
+       "low95": 42971,
+       "high95": 110770
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Black Sea Bass",
+       "fish": 4060417,
+       "pse": 16.2,
+       "low95": 2771154,
+       "high95": 5349681
+      },
+      {
+       "species": "Scup",
+       "fish": 4043601,
+       "pse": 14.6,
+       "low95": 2886484,
+       "high95": 5200718
+      },
+      {
+       "species": "Atlantic Mackerel",
+       "fish": 4009665,
+       "pse": 13.5,
+       "low95": 2948708,
+       "high95": 5070623
+      },
+      {
+       "species": "Tautog",
+       "fish": 2750636,
+       "pse": 16.5,
+       "low95": 1861080,
+       "high95": 3640192
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 2626246,
+       "pse": 10.2,
+       "low95": 2101207,
+       "high95": 3151285
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 419738,
+       "pse": 20.6,
+       "low95": 250265,
+       "high95": 589212
+      },
+      {
+       "species": "Bluefish",
+       "fish": 383818,
+       "pse": 21.1,
+       "low95": 225086,
+       "high95": 542550
+      },
+      {
+       "species": "Atlantic Menhaden",
+       "fish": 240893,
+       "pse": 26.6,
+       "low95": 115301,
+       "high95": 366485
+      },
+      {
+       "species": "Atlantic Bonito",
+       "fish": 217168,
+       "pse": 21.7,
+       "low95": 124802,
+       "high95": 309534
+      },
+      {
+       "species": "Pollock",
+       "fish": 160542,
+       "pse": 23.0,
+       "low95": 88170,
+       "high95": 232915
+      },
+      {
+       "species": "Dogfish Shark",
+       "fish": 73876,
+       "pse": 26.7,
+       "low95": 35215,
+       "high95": 112537
+      },
+      {
+       "species": "Little Tunny",
+       "fish": 52452,
+       "pse": 30.0,
+       "low95": 21610,
+       "high95": 83293
+      }
+     ]
+    }
+   ]
+  },
+  "NH": {
+   "state": "New Hampshire",
+   "coast": "North Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Atlantic Mackerel",
+       "fish": 989222,
+       "pse": 13.2,
+       "low95": 733290,
+       "high95": 1245153
+      },
+      {
+       "species": "Pollock",
+       "fish": 185838,
+       "pse": 19.8,
+       "low95": 113718,
+       "high95": 257958
+      },
+      {
+       "species": "Haddock",
+       "fish": 158779,
+       "pse": 18.3,
+       "low95": 101828,
+       "high95": 215730
+      },
+      {
+       "species": "Atlantic Cod",
+       "fish": 69090,
+       "pse": 23.3,
+       "low95": 37538,
+       "high95": 100642
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 69068,
+       "pse": 18.2,
+       "low95": 44430,
+       "high95": 93706
+      },
+      {
+       "species": "Acadian Redfish",
+       "fish": 46180,
+       "pse": 16.0,
+       "low95": 31698,
+       "high95": 60662
+      },
+      {
+       "species": "Shorthorn Sculpin",
+       "fish": 105,
+       "pse": 14.5,
+       "low95": 75,
+       "high95": 135
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Atlantic Mackerel",
+       "fish": 1290624,
+       "pse": 13.6,
+       "low95": 946596,
+       "high95": 1634653
+      },
+      {
+       "species": "Haddock",
+       "fish": 250423,
+       "pse": 26.2,
+       "low95": 121826,
+       "high95": 379020
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 145482,
+       "pse": 20.4,
+       "low95": 87313,
+       "high95": 203652
+      },
+      {
+       "species": "Silver Hake",
+       "fish": 50484,
+       "pse": 21.5,
+       "low95": 29210,
+       "high95": 71758
+      },
+      {
+       "species": "Longhorn Sculpin",
+       "fish": 17219,
+       "pse": 29.4,
+       "low95": 7297,
+       "high95": 27141
+      },
+      {
+       "species": "Unidentified Skate Or Ray",
+       "fish": 89,
+       "pse": 0.0,
+       "low95": 89,
+       "high95": 89
+      }
+     ]
+    }
+   ]
+  },
+  "RI": {
+   "state": "Rhode Island",
+   "coast": "North Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Black Sea Bass",
+       "fish": 3349124,
+       "pse": 15.6,
+       "low95": 2325096,
+       "high95": 4373152
+      },
+      {
+       "species": "Scup",
+       "fish": 1858102,
+       "pse": 10.8,
+       "low95": 1464779,
+       "high95": 2251424
+      },
+      {
+       "species": "Tautog",
+       "fish": 1196015,
+       "pse": 17.2,
+       "low95": 792815,
+       "high95": 1599216
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 851789,
+       "pse": 18.6,
+       "low95": 541261,
+       "high95": 1162317
+      },
+      {
+       "species": "Atlantic Mackerel",
+       "fish": 332332,
+       "pse": 23.9,
+       "low95": 176654,
+       "high95": 488009
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 322062,
+       "pse": 18.9,
+       "low95": 202758,
+       "high95": 441367
+      },
+      {
+       "species": "Little Tunny",
+       "fish": 132146,
+       "pse": 28.0,
+       "low95": 59624,
+       "high95": 204667
+      },
+      {
+       "species": "Striped Searobin",
+       "fish": 129790,
+       "pse": 24.1,
+       "low95": 68482,
+       "high95": 191098
+      },
+      {
+       "species": "Atlantic Bonito",
+       "fish": 86015,
+       "pse": 19.5,
+       "low95": 53140,
+       "high95": 118890
+      },
+      {
+       "species": "Northern Searobin",
+       "fish": 16950,
+       "pse": 26.8,
+       "low95": 8047,
+       "high95": 25854
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Black Sea Bass",
+       "fish": 4538683,
+       "pse": 10.8,
+       "low95": 3577935,
+       "high95": 5499431
+      },
+      {
+       "species": "Scup",
+       "fish": 3776066,
+       "pse": 12.8,
+       "low95": 2828727,
+       "high95": 4723406
+      },
+      {
+       "species": "Tautog",
+       "fish": 2221829,
+       "pse": 14.6,
+       "low95": 1586030,
+       "high95": 2857628
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 826877,
+       "pse": 19.0,
+       "low95": 518948,
+       "high95": 1134805
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 808879,
+       "pse": 16.2,
+       "low95": 552044,
+       "high95": 1065714
+      },
+      {
+       "species": "Atlantic Bonito",
+       "fish": 258419,
+       "pse": 27.4,
+       "low95": 119638,
+       "high95": 397201
+      },
+      {
+       "species": "Bluefish",
+       "fish": 242069,
+       "pse": 20.2,
+       "low95": 146229,
+       "high95": 337909
+      },
+      {
+       "species": "Striped Searobin",
+       "fish": 237473,
+       "pse": 19.9,
+       "low95": 144849,
+       "high95": 330097
+      },
+      {
+       "species": "Smooth Dogfish",
+       "fish": 88848,
+       "pse": 19.8,
+       "low95": 54368,
+       "high95": 123328
+      },
+      {
+       "species": "Northern Searobin",
+       "fish": 54353,
+       "pse": 25.9,
+       "low95": 26761,
+       "high95": 81944
+      },
+      {
+       "species": "Weakfish",
+       "fish": 31323,
+       "pse": 29.2,
+       "low95": 13396,
+       "high95": 49250
+      }
+     ]
+    }
+   ]
+  },
+  "DE": {
+   "state": "Delaware",
+   "coast": "Mid-Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Black Sea Bass",
+       "fish": 701733,
+       "pse": 16.6,
+       "low95": 473417,
+       "high95": 930049
+      },
+      {
+       "species": "Tautog",
+       "fish": 632359,
+       "pse": 26.9,
+       "low95": 298954,
+       "high95": 965764
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 564887,
+       "pse": 14.3,
+       "low95": 406560,
+       "high95": 723214
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 483711,
+       "pse": 16.2,
+       "low95": 330123,
+       "high95": 637299
+      },
+      {
+       "species": "Spot",
+       "fish": 410397,
+       "pse": 18.3,
+       "low95": 263196,
+       "high95": 557598
+      },
+      {
+       "species": "Bluefish",
+       "fish": 192605,
+       "pse": 25.1,
+       "low95": 97851,
+       "high95": 287360
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 123128,
+       "pse": 23.3,
+       "low95": 66898,
+       "high95": 179358
+      },
+      {
+       "species": "Atlantic Bonito",
+       "fish": 4,
+       "pse": 24.3,
+       "low95": 2,
+       "high95": 7
+      },
+      {
+       "species": "Pigfish",
+       "fish": 4,
+       "pse": 10.1,
+       "low95": 3,
+       "high95": 4
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Black Sea Bass",
+       "fish": 841160,
+       "pse": 20.5,
+       "low95": 503182,
+       "high95": 1179138
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 756747,
+       "pse": 15.2,
+       "low95": 531297,
+       "high95": 982196
+      },
+      {
+       "species": "Tautog",
+       "fish": 589118,
+       "pse": 19.1,
+       "low95": 368576,
+       "high95": 809660
+      },
+      {
+       "species": "Spot",
+       "fish": 543468,
+       "pse": 25.5,
+       "low95": 271843,
+       "high95": 815093
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 519673,
+       "pse": 21.9,
+       "low95": 296609,
+       "high95": 742738
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 384545,
+       "pse": 23.0,
+       "low95": 211192,
+       "high95": 557898
+      },
+      {
+       "species": "Bluefish",
+       "fish": 229002,
+       "pse": 29.9,
+       "low95": 94798,
+       "high95": 363206
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 92882,
+       "pse": 21.6,
+       "low95": 53559,
+       "high95": 132204
+      },
+      {
+       "species": "Clearnose Skate",
+       "fish": 81187,
+       "pse": 26.1,
+       "low95": 39655,
+       "high95": 122719
+      },
+      {
+       "species": "Smooth Dogfish",
+       "fish": 51850,
+       "pse": 28.6,
+       "low95": 22785,
+       "high95": 80915
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 23493,
+       "pse": 28.9,
+       "low95": 10186,
+       "high95": 36800
+      },
+      {
+       "species": "Dogfish Shark",
+       "fish": 19997,
+       "pse": 29.3,
+       "low95": 8513,
+       "high95": 31480
+      }
+     ]
+    }
+   ]
+  },
+  "MD": {
+   "state": "Maryland",
+   "coast": "Mid-Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Spot",
+       "fish": 3049169,
+       "pse": 18.8,
+       "low95": 1925611,
+       "high95": 4172726
+      },
+      {
+       "species": "White Perch",
+       "fish": 1617332,
+       "pse": 19.1,
+       "low95": 1011868,
+       "high95": 2222796
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 1243308,
+       "pse": 20.7,
+       "low95": 738873,
+       "high95": 1747742
+      },
+      {
+       "species": "Channel Catfish",
+       "fish": 479421,
+       "pse": 21.0,
+       "low95": 282092,
+       "high95": 676751
+      },
+      {
+       "species": "Largemouth Bass",
+       "fish": 435316,
+       "pse": 27.8,
+       "low95": 198121,
+       "high95": 672511
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 251895,
+       "pse": 20.9,
+       "low95": 148709,
+       "high95": 355082
+      },
+      {
+       "species": "Blue Catfish",
+       "fish": 242563,
+       "pse": 23.9,
+       "low95": 128937,
+       "high95": 356189
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 224241,
+       "pse": 19.5,
+       "low95": 138536,
+       "high95": 309946
+      },
+      {
+       "species": "Bluefish",
+       "fish": 206187,
+       "pse": 23.8,
+       "low95": 110005,
+       "high95": 302369
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 200493,
+       "pse": 27.8,
+       "low95": 91249,
+       "high95": 309738
+      },
+      {
+       "species": "Common Carp",
+       "fish": 73459,
+       "pse": 16.7,
+       "low95": 49414,
+       "high95": 97504
+      },
+      {
+       "species": "Northern Snakehead",
+       "fish": 40125,
+       "pse": 20.9,
+       "low95": 23688,
+       "high95": 56561
+      },
+      {
+       "species": "Minnows And Carps",
+       "fish": 14843,
+       "pse": 19.1,
+       "low95": 9286,
+       "high95": 20399
+      },
+      {
+       "species": "Atlantic Sharpnose Shark",
+       "fish": 66,
+       "pse": 22.3,
+       "low95": 37,
+       "high95": 94
+      },
+      {
+       "species": "Sandbar Shark",
+       "fish": 66,
+       "pse": 22.3,
+       "low95": 37,
+       "high95": 94
+      },
+      {
+       "species": "Tiger Shark",
+       "fish": 66,
+       "pse": 22.3,
+       "low95": 37,
+       "high95": 94
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Spot",
+       "fish": 4315305,
+       "pse": 13.4,
+       "low95": 3181934,
+       "high95": 5448677
+      },
+      {
+       "species": "White Perch",
+       "fish": 2790380,
+       "pse": 21.9,
+       "low95": 1592637,
+       "high95": 3988123
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 1807458,
+       "pse": 14.3,
+       "low95": 1300864,
+       "high95": 2314052
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 1033604,
+       "pse": 19.7,
+       "low95": 634509,
+       "high95": 1432700
+      },
+      {
+       "species": "Channel Catfish",
+       "fish": 910193,
+       "pse": 24.5,
+       "low95": 473118,
+       "high95": 1347268
+      },
+      {
+       "species": "Largemouth Bass",
+       "fish": 746378,
+       "pse": 23.4,
+       "low95": 404059,
+       "high95": 1088696
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 578685,
+       "pse": 23.1,
+       "low95": 316680,
+       "high95": 840691
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 323098,
+       "pse": 29.8,
+       "low95": 134383,
+       "high95": 511812
+      },
+      {
+       "species": "Tautog",
+       "fish": 292129,
+       "pse": 27.2,
+       "low95": 136389,
+       "high95": 447869
+      },
+      {
+       "species": "Unidentified Catfishes",
+       "fish": 265344,
+       "pse": 24.3,
+       "low95": 138966,
+       "high95": 391722
+      },
+      {
+       "species": "Bluefish",
+       "fish": 240312,
+       "pse": 20.2,
+       "low95": 145168,
+       "high95": 335456
+      },
+      {
+       "species": "Yellow Perch",
+       "fish": 92189,
+       "pse": 25.6,
+       "low95": 45932,
+       "high95": 138446
+      },
+      {
+       "species": "Northern Snakehead",
+       "fish": 89927,
+       "pse": 17.7,
+       "low95": 58730,
+       "high95": 121125
+      },
+      {
+       "species": "Dolphin",
+       "fish": 26650,
+       "pse": 28.3,
+       "low95": 11868,
+       "high95": 41432
+      },
+      {
+       "species": "Common Carp",
+       "fish": 25730,
+       "pse": 28.5,
+       "low95": 11357,
+       "high95": 40104
+      },
+      {
+       "species": "Atlantic Bonito",
+       "fish": 9338,
+       "pse": 15.8,
+       "low95": 6446,
+       "high95": 12229
+      },
+      {
+       "species": "Cunner",
+       "fish": 398,
+       "pse": 12.0,
+       "low95": 304,
+       "high95": 491
+      },
+      {
+       "species": "Pinfish",
+       "fish": 61,
+       "pse": 29.2,
+       "low95": 26,
+       "high95": 96
+      }
+     ]
+    }
+   ]
+  },
+  "NJ": {
+   "state": "New Jersey",
+   "coast": "Mid-Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Summer Flounder",
+       "fish": 14523775,
+       "pse": 10.5,
+       "low95": 11534782,
+       "high95": 17512767
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 5954159,
+       "pse": 12.1,
+       "low95": 4542070,
+       "high95": 7366247
+      },
+      {
+       "species": "Tautog",
+       "fish": 1366354,
+       "pse": 25.0,
+       "low95": 696841,
+       "high95": 2035868
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 857472,
+       "pse": 17.7,
+       "low95": 559998,
+       "high95": 1154946
+      },
+      {
+       "species": "Bluefish",
+       "fish": 637308,
+       "pse": 15.7,
+       "low95": 441196,
+       "high95": 833421
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 598836,
+       "pse": 22.5,
+       "low95": 334749,
+       "high95": 862923
+      },
+      {
+       "species": "Smooth Dogfish",
+       "fish": 555830,
+       "pse": 17.7,
+       "low95": 363002,
+       "high95": 748659
+      },
+      {
+       "species": "Searobin Genus",
+       "fish": 512667,
+       "pse": 19.5,
+       "low95": 316726,
+       "high95": 708608
+      },
+      {
+       "species": "Unidentified Sharks",
+       "fish": 391547,
+       "pse": 20.3,
+       "low95": 235758,
+       "high95": 547335
+      },
+      {
+       "species": "Unidentified Skate Or Ray",
+       "fish": 315932,
+       "pse": 17.1,
+       "low95": 210044,
+       "high95": 421820
+      },
+      {
+       "species": "Clearnose Skate",
+       "fish": 294644,
+       "pse": 22.9,
+       "low95": 162396,
+       "high95": 426892
+      },
+      {
+       "species": "Northern Searobin",
+       "fish": 167692,
+       "pse": 26.0,
+       "low95": 82236,
+       "high95": 253148
+      },
+      {
+       "species": "Red Hake",
+       "fish": 151956,
+       "pse": 26.0,
+       "low95": 74519,
+       "high95": 229392
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Summer Flounder",
+       "fish": 13046837,
+       "pse": 9.7,
+       "low95": 10566373,
+       "high95": 15527302
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 10624932,
+       "pse": 11.9,
+       "low95": 8146773,
+       "high95": 13103091
+      },
+      {
+       "species": "Tautog",
+       "fish": 9272491,
+       "pse": 22.7,
+       "low95": 5146974,
+       "high95": 13398007
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 1589281,
+       "pse": 13.7,
+       "low95": 1162528,
+       "high95": 2016035
+      },
+      {
+       "species": "Bluefish",
+       "fish": 1193928,
+       "pse": 19.0,
+       "low95": 749309,
+       "high95": 1638547
+      },
+      {
+       "species": "Searobin Genus",
+       "fish": 1140492,
+       "pse": 27.4,
+       "low95": 528002,
+       "high95": 1752982
+      },
+      {
+       "species": "Red Hake",
+       "fish": 648409,
+       "pse": 22.3,
+       "low95": 365003,
+       "high95": 931816
+      },
+      {
+       "species": "Smooth Dogfish",
+       "fish": 549137,
+       "pse": 17.3,
+       "low95": 362936,
+       "high95": 735338
+      },
+      {
+       "species": "Clearnose Skate",
+       "fish": 345371,
+       "pse": 24.0,
+       "low95": 182908,
+       "high95": 507833
+      },
+      {
+       "species": "Unidentified Skate Or Ray",
+       "fish": 329495,
+       "pse": 15.5,
+       "low95": 229394,
+       "high95": 429596
+      },
+      {
+       "species": "Spiny Dogfish",
+       "fish": 203822,
+       "pse": 29.9,
+       "low95": 84374,
+       "high95": 323269
+      },
+      {
+       "species": "Jack Genus",
+       "fish": 52,
+       "pse": 11.6,
+       "low95": 40,
+       "high95": 64
+      }
+     ]
+    }
+   ]
+  },
+  "NY": {
+   "state": "New York",
+   "coast": "Mid-Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Summer Flounder",
+       "fish": 7509066,
+       "pse": 12.1,
+       "low95": 5728216,
+       "high95": 9289917
+      },
+      {
+       "species": "Scup",
+       "fish": 4535972,
+       "pse": 10.4,
+       "low95": 3611360,
+       "high95": 5460585
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 4011628,
+       "pse": 17.9,
+       "low95": 2604188,
+       "high95": 5419067
+      },
+      {
+       "species": "Tautog",
+       "fish": 2280238,
+       "pse": 28.7,
+       "low95": 997559,
+       "high95": 3562918
+      },
+      {
+       "species": "Bluefish",
+       "fish": 1399279,
+       "pse": 17.7,
+       "low95": 913841,
+       "high95": 1884717
+      },
+      {
+       "species": "Northern Puffer",
+       "fish": 815482,
+       "pse": 29.1,
+       "low95": 350364,
+       "high95": 1280600
+      },
+      {
+       "species": "Smooth Dogfish",
+       "fish": 538394,
+       "pse": 22.0,
+       "low95": 306238,
+       "high95": 770549
+      },
+      {
+       "species": "Striped Searobin",
+       "fish": 416912,
+       "pse": 17.3,
+       "low95": 275546,
+       "high95": 558279
+      },
+      {
+       "species": "Searobin Genus",
+       "fish": 368664,
+       "pse": 22.4,
+       "low95": 206806,
+       "high95": 530522
+      },
+      {
+       "species": "Clearnose Skate",
+       "fish": 197549,
+       "pse": 24.3,
+       "low95": 103460,
+       "high95": 291637
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Scup",
+       "fish": 11723929,
+       "pse": 10.9,
+       "low95": 9219228,
+       "high95": 14228629
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 11552398,
+       "pse": 12.1,
+       "low95": 8812631,
+       "high95": 14292164
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 6471927,
+       "pse": 11.8,
+       "low95": 4975100,
+       "high95": 7968754
+      },
+      {
+       "species": "Tautog",
+       "fish": 3595548,
+       "pse": 22.8,
+       "low95": 1988769,
+       "high95": 5202326
+      },
+      {
+       "species": "Striped Searobin",
+       "fish": 1733523,
+       "pse": 24.3,
+       "low95": 907881,
+       "high95": 2559166
+      },
+      {
+       "species": "Bluefish",
+       "fish": 1622104,
+       "pse": 16.2,
+       "low95": 1107054,
+       "high95": 2137155
+      },
+      {
+       "species": "Striped Bass",
+       "fish": 1373431,
+       "pse": 12.9,
+       "low95": 1026173,
+       "high95": 1720690
+      },
+      {
+       "species": "Searobin Genus",
+       "fish": 1069719,
+       "pse": 16.3,
+       "low95": 727965,
+       "high95": 1411472
+      },
+      {
+       "species": "Smooth Dogfish",
+       "fish": 586702,
+       "pse": 16.3,
+       "low95": 399262,
+       "high95": 774141
+      },
+      {
+       "species": "Northern Searobin",
+       "fish": 283744,
+       "pse": 22.3,
+       "low95": 159725,
+       "high95": 407763
+      },
+      {
+       "species": "Red Hake",
+       "fish": 177161,
+       "pse": 27.9,
+       "low95": 80282,
+       "high95": 274039
+      },
+      {
+       "species": "Gray Triggerfish",
+       "fish": 110347,
+       "pse": 18.5,
+       "low95": 70335,
+       "high95": 150359
+      },
+      {
+       "species": "Clearnose Skate",
+       "fish": 97606,
+       "pse": 25.3,
+       "low95": 49205,
+       "high95": 146007
+      },
+      {
+       "species": "Skate Genus",
+       "fish": 87397,
+       "pse": 26.6,
+       "low95": 41832,
+       "high95": 132962
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 50057,
+       "pse": 21.8,
+       "low95": 28668,
+       "high95": 71445
+      },
+      {
+       "species": "Unidentified Sharks",
+       "fish": 46465,
+       "pse": 29.2,
+       "low95": 19872,
+       "high95": 73058
+      },
+      {
+       "species": "Chub Mackerel",
+       "fish": 7694,
+       "pse": 29.7,
+       "low95": 3215,
+       "high95": 12174
+      }
+     ]
+    }
+   ]
+  },
+  "VA": {
+   "state": "Virginia",
+   "coast": "Mid-Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Spot",
+       "fish": 9446132,
+       "pse": 29.3,
+       "low95": 4021407,
+       "high95": 14870856
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 3799883,
+       "pse": 13.4,
+       "low95": 2801882,
+       "high95": 4797885
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 2117778,
+       "pse": 20.5,
+       "low95": 1266855,
+       "high95": 2968701
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 886854,
+       "pse": 19.0,
+       "low95": 556590,
+       "high95": 1217118
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 725698,
+       "pse": 22.2,
+       "low95": 409932,
+       "high95": 1041464
+      },
+      {
+       "species": "Bluefish",
+       "fish": 623729,
+       "pse": 16.0,
+       "low95": 428127,
+       "high95": 819330
+      },
+      {
+       "species": "Tautog",
+       "fish": 122654,
+       "pse": 29.2,
+       "low95": 52457,
+       "high95": 192851
+      },
+      {
+       "species": "Red Drum",
+       "fish": 81691,
+       "pse": 25.7,
+       "low95": 40542,
+       "high95": 122840
+      },
+      {
+       "species": "Gray Triggerfish",
+       "fish": 44744,
+       "pse": 29.9,
+       "low95": 18522,
+       "high95": 70965
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Spot",
+       "fish": 11685555,
+       "pse": 20.2,
+       "low95": 7059010,
+       "high95": 16312100
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 6475014,
+       "pse": 14.3,
+       "low95": 4660197,
+       "high95": 8289831
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 2705017,
+       "pse": 21.8,
+       "low95": 1549217,
+       "high95": 3860816
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 2192333,
+       "pse": 22.7,
+       "low95": 1216920,
+       "high95": 3167745
+      },
+      {
+       "species": "Summer Flounder",
+       "fish": 1933931,
+       "pse": 12.9,
+       "low95": 1444956,
+       "high95": 2422906
+      },
+      {
+       "species": "Bluefish",
+       "fish": 1612186,
+       "pse": 16.4,
+       "low95": 1093965,
+       "high95": 2130408
+      },
+      {
+       "species": "Red Drum",
+       "fish": 1202654,
+       "pse": 23.0,
+       "low95": 660497,
+       "high95": 1744810
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 756859,
+       "pse": 24.2,
+       "low95": 397866,
+       "high95": 1115852
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 288858,
+       "pse": 26.7,
+       "low95": 137693,
+       "high95": 440024
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 148270,
+       "pse": 27.3,
+       "low95": 68934,
+       "high95": 227606
+      },
+      {
+       "species": "Unidentified Skate Or Ray",
+       "fish": 125772,
+       "pse": 28.1,
+       "low95": 56502,
+       "high95": 195042
+      },
+      {
+       "species": "Black Drum",
+       "fish": 44398,
+       "pse": 26.5,
+       "low95": 21338,
+       "high95": 67458
+      },
+      {
+       "species": "Sea Bass Family",
+       "fish": 17495,
+       "pse": 27.5,
+       "low95": 8065,
+       "high95": 26926
+      },
+      {
+       "species": "Spiny Dogfish",
+       "fish": 44,
+       "pse": 8.7,
+       "low95": 36,
+       "high95": 51
+      }
+     ]
+    }
+   ]
+  },
+  "FL-A": {
+   "state": "Florida",
+   "coast": "South Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Herring Family",
+       "fish": 15747086,
+       "pse": 24.1,
+       "low95": 8308793,
+       "high95": 23185380
+      },
+      {
+       "species": "Blue Runner",
+       "fish": 10691893,
+       "pse": 18.9,
+       "low95": 6731188,
+       "high95": 14652598
+      },
+      {
+       "species": "Gray Snapper",
+       "fish": 9176801,
+       "pse": 15.2,
+       "low95": 6442848,
+       "high95": 11910754
+      },
+      {
+       "species": "Menhaden Genus",
+       "fish": 7993302,
+       "pse": 21.8,
+       "low95": 4577924,
+       "high95": 11408680
+      },
+      {
+       "species": "Mullet Genus",
+       "fish": 6756777,
+       "pse": 22.7,
+       "low95": 3750552,
+       "high95": 9763002
+      },
+      {
+       "species": "Crevalle Jack",
+       "fish": 3927893,
+       "pse": 17.4,
+       "low95": 2588324,
+       "high95": 5267462
+      },
+      {
+       "species": "Hardhead Catfish",
+       "fish": 3836690,
+       "pse": 15.3,
+       "low95": 2686144,
+       "high95": 4987237
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 3743820,
+       "pse": 15.2,
+       "low95": 2628461,
+       "high95": 4859179
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 2780834,
+       "pse": 23.5,
+       "low95": 1499982,
+       "high95": 4061686
+      },
+      {
+       "species": "Grunt Family",
+       "fish": 2696552,
+       "pse": 15.6,
+       "low95": 1872055,
+       "high95": 3521050
+      },
+      {
+       "species": "Bluefish",
+       "fish": 2604328,
+       "pse": 26.9,
+       "low95": 1231222,
+       "high95": 3977433
+      },
+      {
+       "species": "Red Drum",
+       "fish": 2577385,
+       "pse": 12.4,
+       "low95": 1950978,
+       "high95": 3203793
+      },
+      {
+       "species": "Jack Family",
+       "fish": 2266042,
+       "pse": 21.4,
+       "low95": 1315574,
+       "high95": 3216511
+      },
+      {
+       "species": "Gafftopsail Catfish",
+       "fish": 2139436,
+       "pse": 21.2,
+       "low95": 1250458,
+       "high95": 3028415
+      },
+      {
+       "species": "Mojarra Family",
+       "fish": 2055936,
+       "pse": 28.2,
+       "low95": 919579,
+       "high95": 3192293
+      },
+      {
+       "species": "Pinfish",
+       "fish": 1882609,
+       "pse": 24.5,
+       "low95": 978580,
+       "high95": 2786638
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 1661993,
+       "pse": 23.7,
+       "low95": 889964,
+       "high95": 2434022
+      },
+      {
+       "species": "Common Snook",
+       "fish": 1476830,
+       "pse": 23.2,
+       "low95": 805286,
+       "high95": 2148374
+      },
+      {
+       "species": "Black Drum",
+       "fish": 1254030,
+       "pse": 21.2,
+       "low95": 732956,
+       "high95": 1775105
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 1237159,
+       "pse": 23.2,
+       "low95": 674598,
+       "high95": 1799720
+      },
+      {
+       "species": "Ladyfish",
+       "fish": 1231223,
+       "pse": 24.1,
+       "low95": 649642,
+       "high95": 1812804
+      },
+      {
+       "species": "Red Snapper",
+       "fish": 1209658,
+       "pse": 21.3,
+       "low95": 704650,
+       "high95": 1714666
+      },
+      {
+       "species": "Yellowtail Snapper",
+       "fish": 1074000,
+       "pse": 22.3,
+       "low95": 604576,
+       "high95": 1543424
+      },
+      {
+       "species": "Lane Snapper",
+       "fish": 1034194,
+       "pse": 18.9,
+       "low95": 651087,
+       "high95": 1417300
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 864760,
+       "pse": 22.2,
+       "low95": 488486,
+       "high95": 1241034
+      },
+      {
+       "species": "Needlefish Family",
+       "fish": 796614,
+       "pse": 28.5,
+       "low95": 351626,
+       "high95": 1241603
+      },
+      {
+       "species": "Mutton Snapper",
+       "fish": 717333,
+       "pse": 23.0,
+       "low95": 393959,
+       "high95": 1040706
+      },
+      {
+       "species": "Dolphin",
+       "fish": 698489,
+       "pse": 12.6,
+       "low95": 525990,
+       "high95": 870988
+      },
+      {
+       "species": "Vermilion Snapper",
+       "fish": 621985,
+       "pse": 22.9,
+       "low95": 342813,
+       "high95": 901157
+      },
+      {
+       "species": "Little Tunny",
+       "fish": 554894,
+       "pse": 14.4,
+       "low95": 398280,
+       "high95": 711507
+      },
+      {
+       "species": "Seatrout Genus",
+       "fish": 497482,
+       "pse": 25.7,
+       "low95": 246890,
+       "high95": 748073
+      },
+      {
+       "species": "Snook Genus",
+       "fish": 494064,
+       "pse": 23.8,
+       "low95": 263593,
+       "high95": 724535
+      },
+      {
+       "species": "Great Barracuda",
+       "fish": 445522,
+       "pse": 14.3,
+       "low95": 320651,
+       "high95": 570392
+      },
+      {
+       "species": "Lefteye Flounder Family",
+       "fish": 434113,
+       "pse": 27.4,
+       "low95": 200977,
+       "high95": 667249
+      },
+      {
+       "species": "Stingray Genus",
+       "fish": 424427,
+       "pse": 29.8,
+       "low95": 176528,
+       "high95": 672327
+      },
+      {
+       "species": "Gray Triggerfish",
+       "fish": 411441,
+       "pse": 18.7,
+       "low95": 260640,
+       "high95": 562243
+      },
+      {
+       "species": "Amberjack Genus",
+       "fish": 382671,
+       "pse": 22.5,
+       "low95": 213913,
+       "high95": 551430
+      },
+      {
+       "species": "Puffer Family",
+       "fish": 378632,
+       "pse": 21.7,
+       "low95": 217592,
+       "high95": 539672
+      },
+      {
+       "species": "Irish Pompano",
+       "fish": 322042,
+       "pse": 29.8,
+       "low95": 133944,
+       "high95": 510141
+      },
+      {
+       "species": "Black Margate",
+       "fish": 310030,
+       "pse": 29.6,
+       "low95": 130163,
+       "high95": 489896
+      },
+      {
+       "species": "Porgy Family",
+       "fish": 259998,
+       "pse": 25.3,
+       "low95": 131070,
+       "high95": 388926
+      },
+      {
+       "species": "White Grunt",
+       "fish": 248703,
+       "pse": 26.6,
+       "low95": 119039,
+       "high95": 378367
+      },
+      {
+       "species": "King Mackerel",
+       "fish": 234743,
+       "pse": 14.5,
+       "low95": 168029,
+       "high95": 301457
+      },
+      {
+       "species": "Stingray Family",
+       "fish": 218071,
+       "pse": 23.1,
+       "low95": 119337,
+       "high95": 316805
+      },
+      {
+       "species": "Bonnethead",
+       "fish": 193243,
+       "pse": 28.4,
+       "low95": 85676,
+       "high95": 300810
+      },
+      {
+       "species": "Bluestriped Grunt",
+       "fish": 191892,
+       "pse": 29.0,
+       "low95": 82820,
+       "high95": 300963
+      },
+      {
+       "species": "Blackfin Tuna",
+       "fish": 145701,
+       "pse": 21.9,
+       "low95": 83160,
+       "high95": 208242
+      },
+      {
+       "species": "Almaco Jack",
+       "fish": 137746,
+       "pse": 23.3,
+       "low95": 74840,
+       "high95": 200652
+      },
+      {
+       "species": "Remora Family",
+       "fish": 133621,
+       "pse": 29.4,
+       "low95": 56623,
+       "high95": 210618
+      },
+      {
+       "species": "Sea Bass Family",
+       "fish": 93273,
+       "pse": 27.3,
+       "low95": 43364,
+       "high95": 143182
+      },
+      {
+       "species": "Sea Chub Genus",
+       "fish": 70407,
+       "pse": 28.3,
+       "low95": 31354,
+       "high95": 109461
+      },
+      {
+       "species": "Atlantic Tarpon",
+       "fish": 62146,
+       "pse": 27.8,
+       "low95": 28284,
+       "high95": 96008
+      },
+      {
+       "species": "Red Grouper",
+       "fish": 52928,
+       "pse": 27.7,
+       "low95": 24192,
+       "high95": 81663
+      },
+      {
+       "species": "Wahoo",
+       "fish": 32896,
+       "pse": 24.8,
+       "low95": 16906,
+       "high95": 48886
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Herring Family",
+       "fish": 11606491,
+       "pse": 21.4,
+       "low95": 6738264,
+       "high95": 16474718
+      },
+      {
+       "species": "Hardhead Catfish",
+       "fish": 8184638,
+       "pse": 23.2,
+       "low95": 4462919,
+       "high95": 11906356
+      },
+      {
+       "species": "Crevalle Jack",
+       "fish": 6919233,
+       "pse": 22.9,
+       "low95": 3813604,
+       "high95": 10024862
+      },
+      {
+       "species": "Gray Snapper",
+       "fish": 6207477,
+       "pse": 12.2,
+       "low95": 4723145,
+       "high95": 7691808
+      },
+      {
+       "species": "Red Drum",
+       "fish": 3876702,
+       "pse": 12.9,
+       "low95": 2896517,
+       "high95": 4856888
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 2862991,
+       "pse": 12.5,
+       "low95": 2161558,
+       "high95": 3564423
+      },
+      {
+       "species": "Grunt Family",
+       "fish": 2613718,
+       "pse": 16.3,
+       "low95": 1778688,
+       "high95": 3448749
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 2547252,
+       "pse": 14.7,
+       "low95": 1813338,
+       "high95": 3281166
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 2481577,
+       "pse": 18.7,
+       "low95": 1572029,
+       "high95": 3391124
+      },
+      {
+       "species": "Gafftopsail Catfish",
+       "fish": 2340478,
+       "pse": 26.2,
+       "low95": 1138596,
+       "high95": 3542360
+      },
+      {
+       "species": "Common Snook",
+       "fish": 2053826,
+       "pse": 19.2,
+       "low95": 1280930,
+       "high95": 2826721
+      },
+      {
+       "species": "Jack Family",
+       "fish": 2051006,
+       "pse": 28.1,
+       "low95": 921394,
+       "high95": 3180618
+      },
+      {
+       "species": "Bluefish",
+       "fish": 1740430,
+       "pse": 22.3,
+       "low95": 979723,
+       "high95": 2501138
+      },
+      {
+       "species": "Dolphin",
+       "fish": 1555406,
+       "pse": 18.6,
+       "low95": 988367,
+       "high95": 2122444
+      },
+      {
+       "species": "Little Tunny",
+       "fish": 1082235,
+       "pse": 16.6,
+       "low95": 730119,
+       "high95": 1434352
+      },
+      {
+       "species": "Lane Snapper",
+       "fish": 1016360,
+       "pse": 18.2,
+       "low95": 653804,
+       "high95": 1378916
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 952942,
+       "pse": 21.5,
+       "low95": 551372,
+       "high95": 1354512
+      },
+      {
+       "species": "Black Drum",
+       "fish": 887764,
+       "pse": 22.9,
+       "low95": 489300,
+       "high95": 1286228
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 862607,
+       "pse": 22.5,
+       "low95": 482198,
+       "high95": 1243017
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 847694,
+       "pse": 20.5,
+       "low95": 507091,
+       "high95": 1188298
+      },
+      {
+       "species": "Red Snapper",
+       "fish": 787715,
+       "pse": 23.5,
+       "low95": 424894,
+       "high95": 1150537
+      },
+      {
+       "species": "Mutton Snapper",
+       "fish": 714272,
+       "pse": 16.9,
+       "low95": 477676,
+       "high95": 950867
+      },
+      {
+       "species": "Unidentified Fish",
+       "fish": 696913,
+       "pse": 26.2,
+       "low95": 339034,
+       "high95": 1054792
+      },
+      {
+       "species": "Puffer Family",
+       "fish": 675987,
+       "pse": 23.9,
+       "low95": 359328,
+       "high95": 992646
+      },
+      {
+       "species": "Yellowtail Snapper",
+       "fish": 605533,
+       "pse": 18.7,
+       "low95": 383593,
+       "high95": 827473
+      },
+      {
+       "species": "Stingray Family",
+       "fish": 485279,
+       "pse": 24.8,
+       "low95": 249395,
+       "high95": 721164
+      },
+      {
+       "species": "Vermilion Snapper",
+       "fish": 480208,
+       "pse": 20.2,
+       "low95": 290084,
+       "high95": 670331
+      },
+      {
+       "species": "Stingray Genus",
+       "fish": 458150,
+       "pse": 28.7,
+       "low95": 200431,
+       "high95": 715868
+      },
+      {
+       "species": "Requiem Shark Family",
+       "fish": 457069,
+       "pse": 23.5,
+       "low95": 246543,
+       "high95": 667596
+      },
+      {
+       "species": "Great Barracuda",
+       "fish": 438061,
+       "pse": 13.9,
+       "low95": 318716,
+       "high95": 557407
+      },
+      {
+       "species": "Snook Genus",
+       "fish": 390898,
+       "pse": 23.7,
+       "low95": 209318,
+       "high95": 572478
+      },
+      {
+       "species": "White Grunt",
+       "fish": 350986,
+       "pse": 24.8,
+       "low95": 180379,
+       "high95": 521593
+      },
+      {
+       "species": "King Mackerel",
+       "fish": 314857,
+       "pse": 15.2,
+       "low95": 221055,
+       "high95": 408660
+      },
+      {
+       "species": "Southern Flounder",
+       "fish": 237209,
+       "pse": 27.6,
+       "low95": 108888,
+       "high95": 365529
+      },
+      {
+       "species": "Sergeant Major",
+       "fish": 199603,
+       "pse": 28.9,
+       "low95": 86540,
+       "high95": 312667
+      },
+      {
+       "species": "Gray Triggerfish",
+       "fish": 191280,
+       "pse": 21.9,
+       "low95": 109175,
+       "high95": 273384
+      },
+      {
+       "species": "Amberjack Genus",
+       "fish": 169107,
+       "pse": 28.3,
+       "low95": 75307,
+       "high95": 262907
+      },
+      {
+       "species": "Blackfin Tuna",
+       "fish": 158912,
+       "pse": 17.9,
+       "low95": 103160,
+       "high95": 214665
+      },
+      {
+       "species": "Remora Family",
+       "fish": 133988,
+       "pse": 21.7,
+       "low95": 77000,
+       "high95": 190975
+      },
+      {
+       "species": "Requiem Shark Genus",
+       "fish": 108172,
+       "pse": 27.8,
+       "low95": 49231,
+       "high95": 167113
+      },
+      {
+       "species": "Almaco Jack",
+       "fish": 94211,
+       "pse": 27.8,
+       "low95": 42878,
+       "high95": 145545
+      },
+      {
+       "species": "Sailfish",
+       "fish": 72131,
+       "pse": 26.9,
+       "low95": 34100,
+       "high95": 110161
+      },
+      {
+       "species": "Sand Tilefish",
+       "fish": 65804,
+       "pse": 26.9,
+       "low95": 31109,
+       "high95": 100498
+      },
+      {
+       "species": "Lionfish",
+       "fish": 46285,
+       "pse": 28.9,
+       "low95": 20067,
+       "high95": 72503
+      },
+      {
+       "species": "Jolthead Porgy",
+       "fish": 30158,
+       "pse": 26.6,
+       "low95": 14435,
+       "high95": 45881
+      },
+      {
+       "species": "Red Grouper",
+       "fish": 28413,
+       "pse": 22.2,
+       "low95": 16050,
+       "high95": 40775
+      },
+      {
+       "species": "Greater Amberjack",
+       "fish": 25054,
+       "pse": 28.8,
+       "low95": 10911,
+       "high95": 39196
+      },
+      {
+       "species": "Wahoo",
+       "fish": 18017,
+       "pse": 26.6,
+       "low95": 8624,
+       "high95": 27410
+      },
+      {
+       "species": "Blacktip Shark",
+       "fish": 978,
+       "pse": 28.0,
+       "low95": 441,
+       "high95": 1514
+      }
+     ]
+    }
+   ]
+  },
+  "GA": {
+   "state": "Georgia",
+   "coast": "South Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Southern Kingfish",
+       "fish": 2119387,
+       "pse": 17.2,
+       "low95": 1404899,
+       "high95": 2833875
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 1816335,
+       "pse": 12.4,
+       "low95": 1374893,
+       "high95": 2257777
+      },
+      {
+       "species": "Red Drum",
+       "fish": 1132735,
+       "pse": 13.2,
+       "low95": 839674,
+       "high95": 1425796
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 1104008,
+       "pse": 18.1,
+       "low95": 712350,
+       "high95": 1495666
+      },
+      {
+       "species": "Atlantic Menhaden",
+       "fish": 607115,
+       "pse": 27.1,
+       "low95": 284640,
+       "high95": 929590
+      },
+      {
+       "species": "Silver Perch",
+       "fish": 453157,
+       "pse": 23.1,
+       "low95": 247986,
+       "high95": 658328
+      },
+      {
+       "species": "Bluefish",
+       "fish": 407522,
+       "pse": 23.3,
+       "low95": 221415,
+       "high95": 593630
+      },
+      {
+       "species": "Stingray Family",
+       "fish": 405435,
+       "pse": 13.1,
+       "low95": 301335,
+       "high95": 509534
+      },
+      {
+       "species": "Bonnethead",
+       "fish": 402669,
+       "pse": 13.9,
+       "low95": 292966,
+       "high95": 512372
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 391407,
+       "pse": 21.6,
+       "low95": 225701,
+       "high95": 557112
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 292513,
+       "pse": 19.0,
+       "low95": 183581,
+       "high95": 401445
+      },
+      {
+       "species": "Black Drum",
+       "fish": 285402,
+       "pse": 16.8,
+       "low95": 191425,
+       "high95": 379379
+      },
+      {
+       "species": "Unidentified Fish",
+       "fish": 272275,
+       "pse": 26.9,
+       "low95": 128721,
+       "high95": 415830
+      },
+      {
+       "species": "Southern Flounder",
+       "fish": 179055,
+       "pse": 17.4,
+       "low95": 117990,
+       "high95": 240120
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 173851,
+       "pse": 20.4,
+       "low95": 104338,
+       "high95": 243363
+      },
+      {
+       "species": "Ladyfish",
+       "fish": 147909,
+       "pse": 24.3,
+       "low95": 77463,
+       "high95": 218355
+      },
+      {
+       "species": "Crevalle Jack",
+       "fish": 82066,
+       "pse": 28.8,
+       "low95": 35741,
+       "high95": 128390
+      },
+      {
+       "species": "Blacktip Shark",
+       "fish": 79115,
+       "pse": 21.4,
+       "low95": 45931,
+       "high95": 112299
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 19801,
+       "pse": 27.1,
+       "low95": 9283,
+       "high95": 30318
+      },
+      {
+       "species": "Great Barracuda",
+       "fish": 15681,
+       "pse": 27.8,
+       "low95": 7137,
+       "high95": 24225
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Southern Kingfish",
+       "fish": 2583230,
+       "pse": 15.0,
+       "low95": 1823760,
+       "high95": 3342700
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 2111942,
+       "pse": 11.8,
+       "low95": 1623492,
+       "high95": 2600392
+      },
+      {
+       "species": "Red Drum",
+       "fish": 1389083,
+       "pse": 13.9,
+       "low95": 1010641,
+       "high95": 1767524
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 1213685,
+       "pse": 15.2,
+       "low95": 852104,
+       "high95": 1575266
+      },
+      {
+       "species": "Stingray Family",
+       "fish": 664126,
+       "pse": 22.9,
+       "low95": 366040,
+       "high95": 962213
+      },
+      {
+       "species": "Bluefish",
+       "fish": 646549,
+       "pse": 24.1,
+       "low95": 341145,
+       "high95": 951953
+      },
+      {
+       "species": "Silver Perch",
+       "fish": 462159,
+       "pse": 23.7,
+       "low95": 247477,
+       "high95": 676841
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 420324,
+       "pse": 20.8,
+       "low95": 248966,
+       "high95": 591682
+      },
+      {
+       "species": "Bonnethead",
+       "fish": 339242,
+       "pse": 16.4,
+       "low95": 230196,
+       "high95": 448288
+      },
+      {
+       "species": "Unidentified Fish",
+       "fish": 313816,
+       "pse": 25.4,
+       "low95": 157586,
+       "high95": 470046
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 312208,
+       "pse": 20.1,
+       "low95": 189210,
+       "high95": 435205
+      },
+      {
+       "species": "Southern Flounder",
+       "fish": 264603,
+       "pse": 18.6,
+       "low95": 168139,
+       "high95": 361066
+      },
+      {
+       "species": "Black Drum",
+       "fish": 259608,
+       "pse": 17.6,
+       "low95": 170053,
+       "high95": 349162
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 244184,
+       "pse": 20.2,
+       "low95": 147507,
+       "high95": 340862
+      },
+      {
+       "species": "Gafftopsail Catfish",
+       "fish": 165542,
+       "pse": 26.3,
+       "low95": 80208,
+       "high95": 250875
+      },
+      {
+       "species": "Pinfish",
+       "fish": 161242,
+       "pse": 27.4,
+       "low95": 74648,
+       "high95": 247835
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 141341,
+       "pse": 20.7,
+       "low95": 83996,
+       "high95": 198686
+      },
+      {
+       "species": "Ladyfish",
+       "fish": 125106,
+       "pse": 20.7,
+       "low95": 74348,
+       "high95": 175863
+      },
+      {
+       "species": "Pigfish",
+       "fish": 102658,
+       "pse": 26.5,
+       "low95": 49337,
+       "high95": 155978
+      },
+      {
+       "species": "Blacktip Shark",
+       "fish": 37640,
+       "pse": 23.8,
+       "low95": 20082,
+       "high95": 55198
+      }
+     ]
+    }
+   ]
+  },
+  "NC": {
+   "state": "North Carolina",
+   "coast": "South Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Pinfish",
+       "fish": 12865654,
+       "pse": 12.9,
+       "low95": 9612702,
+       "high95": 16118606
+      },
+      {
+       "species": "Bluefish",
+       "fish": 9275951,
+       "pse": 12.1,
+       "low95": 7076066,
+       "high95": 11475836
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 7598912,
+       "pse": 17.1,
+       "low95": 5052060,
+       "high95": 10145763
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 5531492,
+       "pse": 17.9,
+       "low95": 3590823,
+       "high95": 7472160
+      },
+      {
+       "species": "Kingfish Genus",
+       "fish": 3777461,
+       "pse": 21.5,
+       "low95": 2185639,
+       "high95": 5369283
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 2955989,
+       "pse": 15.0,
+       "low95": 2086928,
+       "high95": 3825050
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 2357151,
+       "pse": 12.5,
+       "low95": 1779649,
+       "high95": 2934652
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 2170803,
+       "pse": 22.8,
+       "low95": 1200715,
+       "high95": 3140892
+      },
+      {
+       "species": "Mullet Genus",
+       "fish": 1947205,
+       "pse": 29.9,
+       "low95": 806065,
+       "high95": 3088345
+      },
+      {
+       "species": "Spot",
+       "fish": 1888692,
+       "pse": 20.8,
+       "low95": 1118710,
+       "high95": 2658674
+      },
+      {
+       "species": "Lizardfish Genus",
+       "fish": 1477725,
+       "pse": 18.6,
+       "low95": 939006,
+       "high95": 2016444
+      },
+      {
+       "species": "Unidentified Sharks",
+       "fish": 1090840,
+       "pse": 22.0,
+       "low95": 620470,
+       "high95": 1561210
+      },
+      {
+       "species": "Atlantic Menhaden",
+       "fish": 1004995,
+       "pse": 24.1,
+       "low95": 530275,
+       "high95": 1479714
+      },
+      {
+       "species": "Unidentified Skate Or Ray",
+       "fish": 740845,
+       "pse": 19.4,
+       "low95": 459146,
+       "high95": 1022544
+      },
+      {
+       "species": "Red Drum",
+       "fish": 708244,
+       "pse": 12.3,
+       "low95": 537500,
+       "high95": 878987
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 505891,
+       "pse": 13.9,
+       "low95": 368066,
+       "high95": 643716
+      },
+      {
+       "species": "Unidentified Fish",
+       "fish": 375731,
+       "pse": 29.8,
+       "low95": 156274,
+       "high95": 595188
+      },
+      {
+       "species": "Dolphin",
+       "fish": 367291,
+       "pse": 14.6,
+       "low95": 262187,
+       "high95": 472394
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 227305,
+       "pse": 17.8,
+       "low95": 148003,
+       "high95": 306607
+      },
+      {
+       "species": "Atlantic Sharpnose Shark",
+       "fish": 156760,
+       "pse": 29.1,
+       "low95": 67350,
+       "high95": 246169
+      },
+      {
+       "species": "Gray Triggerfish",
+       "fish": 101245,
+       "pse": 28.8,
+       "low95": 44094,
+       "high95": 158396
+      },
+      {
+       "species": "Searobin Genus",
+       "fish": 97776,
+       "pse": 29.0,
+       "low95": 42200,
+       "high95": 153352
+      },
+      {
+       "species": "Southern Flounder",
+       "fish": 88072,
+       "pse": 24.8,
+       "low95": 45262,
+       "high95": 130882
+      },
+      {
+       "species": "Little Tunny",
+       "fish": 66078,
+       "pse": 21.0,
+       "low95": 38880,
+       "high95": 93275
+      },
+      {
+       "species": "White Grunt",
+       "fish": 56871,
+       "pse": 29.9,
+       "low95": 23542,
+       "high95": 90199
+      },
+      {
+       "species": "Blueline Tilefish",
+       "fish": 54247,
+       "pse": 28.3,
+       "low95": 24157,
+       "high95": 84336
+      },
+      {
+       "species": "Blackfin Tuna",
+       "fish": 48135,
+       "pse": 19.5,
+       "low95": 29738,
+       "high95": 66532
+      },
+      {
+       "species": "Great Barracuda",
+       "fish": 39488,
+       "pse": 26.4,
+       "low95": 19055,
+       "high95": 59920
+      },
+      {
+       "species": "Yellowfin Tuna",
+       "fish": 32102,
+       "pse": 21.4,
+       "low95": 18637,
+       "high95": 45567
+      },
+      {
+       "species": "Bluefin Tuna",
+       "fish": 4359,
+       "pse": 27.0,
+       "low95": 2052,
+       "high95": 6666
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Pinfish",
+       "fish": 13359657,
+       "pse": 25.6,
+       "low95": 6656316,
+       "high95": 20062999
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 7163082,
+       "pse": 17.4,
+       "low95": 4720185,
+       "high95": 9605980
+      },
+      {
+       "species": "Bluefish",
+       "fish": 7047553,
+       "pse": 16.8,
+       "low95": 4726935,
+       "high95": 9368171
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 4314619,
+       "pse": 15.5,
+       "low95": 3003838,
+       "high95": 5625400
+      },
+      {
+       "species": "Kingfish Genus",
+       "fish": 4095767,
+       "pse": 24.2,
+       "low95": 2153063,
+       "high95": 6038471
+      },
+      {
+       "species": "Spot",
+       "fish": 3992540,
+       "pse": 22.9,
+       "low95": 2200528,
+       "high95": 5784552
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 2638462,
+       "pse": 15.5,
+       "low95": 1836897,
+       "high95": 3440027
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 2546244,
+       "pse": 19.8,
+       "low95": 1558098,
+       "high95": 3534390
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 2340553,
+       "pse": 13.2,
+       "low95": 1735005,
+       "high95": 2946101
+      },
+      {
+       "species": "Unidentified Sharks",
+       "fish": 1681596,
+       "pse": 28.0,
+       "low95": 758736,
+       "high95": 2604456
+      },
+      {
+       "species": "Red Drum",
+       "fish": 1432088,
+       "pse": 11.6,
+       "low95": 1106488,
+       "high95": 1757688
+      },
+      {
+       "species": "Mullet Genus",
+       "fish": 1053261,
+       "pse": 24.2,
+       "low95": 553678,
+       "high95": 1552844
+      },
+      {
+       "species": "Lizardfish Genus",
+       "fish": 821533,
+       "pse": 22.9,
+       "low95": 452796,
+       "high95": 1190270
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 783899,
+       "pse": 14.5,
+       "low95": 561115,
+       "high95": 1006683
+      },
+      {
+       "species": "Unidentified Skate Or Ray",
+       "fish": 721909,
+       "pse": 23.1,
+       "low95": 395057,
+       "high95": 1048760
+      },
+      {
+       "species": "Northern Puffer",
+       "fish": 646546,
+       "pse": 23.3,
+       "low95": 351282,
+       "high95": 941811
+      },
+      {
+       "species": "Southern Kingfish",
+       "fish": 634323,
+       "pse": 27.9,
+       "low95": 287450,
+       "high95": 981195
+      },
+      {
+       "species": "Pigfish",
+       "fish": 569962,
+       "pse": 18.1,
+       "low95": 367762,
+       "high95": 772162
+      },
+      {
+       "species": "Black Drum",
+       "fish": 481336,
+       "pse": 21.8,
+       "low95": 275671,
+       "high95": 687001
+      },
+      {
+       "species": "Weakfish",
+       "fish": 384135,
+       "pse": 27.1,
+       "low95": 180098,
+       "high95": 588172
+      },
+      {
+       "species": "Dolphin",
+       "fish": 313564,
+       "pse": 25.8,
+       "low95": 155001,
+       "high95": 472126
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 276168,
+       "pse": 18.3,
+       "low95": 177112,
+       "high95": 375224
+      },
+      {
+       "species": "Southern Flounder",
+       "fish": 93065,
+       "pse": 21.2,
+       "low95": 54395,
+       "high95": 131736
+      },
+      {
+       "species": "Little Tunny",
+       "fish": 89011,
+       "pse": 20.5,
+       "low95": 53246,
+       "high95": 124776
+      },
+      {
+       "species": "Atlantic Bonito",
+       "fish": 83426,
+       "pse": 21.2,
+       "low95": 48761,
+       "high95": 118092
+      },
+      {
+       "species": "Blackfin Tuna",
+       "fish": 65145,
+       "pse": 21.5,
+       "low95": 37693,
+       "high95": 92597
+      },
+      {
+       "species": "Yellowfin Tuna",
+       "fish": 60761,
+       "pse": 27.9,
+       "low95": 27534,
+       "high95": 93988
+      },
+      {
+       "species": "Vermilion Snapper",
+       "fish": 58124,
+       "pse": 29.6,
+       "low95": 24403,
+       "high95": 91845
+      },
+      {
+       "species": "King Mackerel",
+       "fish": 26922,
+       "pse": 24.0,
+       "low95": 14258,
+       "high95": 39586
+      },
+      {
+       "species": "Skate Genus",
+       "fish": 5319,
+       "pse": 29.8,
+       "low95": 2212,
+       "high95": 8426
+      }
+     ]
+    }
+   ]
+  },
+  "SC": {
+   "state": "South Carolina",
+   "coast": "South Atlantic",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Pinfish",
+       "fish": 3987538,
+       "pse": 17.2,
+       "low95": 2643260,
+       "high95": 5331817
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 2938086,
+       "pse": 15.4,
+       "low95": 2051254,
+       "high95": 3824918
+      },
+      {
+       "species": "Kingfish Genus",
+       "fish": 1699247,
+       "pse": 15.8,
+       "low95": 1173024,
+       "high95": 2225470
+      },
+      {
+       "species": "Bluefish",
+       "fish": 1637964,
+       "pse": 18.5,
+       "low95": 1044038,
+       "high95": 2231890
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 1629152,
+       "pse": 21.6,
+       "low95": 939434,
+       "high95": 2318870
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 1472550,
+       "pse": 12.9,
+       "low95": 1100231,
+       "high95": 1844870
+      },
+      {
+       "species": "Red Drum",
+       "fish": 1203716,
+       "pse": 13.8,
+       "low95": 878135,
+       "high95": 1529298
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 898248,
+       "pse": 13.8,
+       "low95": 655290,
+       "high95": 1141206
+      },
+      {
+       "species": "Florida Pompano",
+       "fish": 777491,
+       "pse": 24.1,
+       "low95": 410235,
+       "high95": 1144746
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 738785,
+       "pse": 14.7,
+       "low95": 525926,
+       "high95": 951643
+      },
+      {
+       "species": "Unidentified Fish",
+       "fish": 641510,
+       "pse": 22.7,
+       "low95": 356089,
+       "high95": 926930
+      },
+      {
+       "species": "Spot",
+       "fish": 631886,
+       "pse": 18.8,
+       "low95": 399049,
+       "high95": 864723
+      },
+      {
+       "species": "Unidentified Sharks",
+       "fish": 629420,
+       "pse": 22.8,
+       "low95": 348145,
+       "high95": 910695
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 620386,
+       "pse": 20.8,
+       "low95": 367467,
+       "high95": 873305
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 488175,
+       "pse": 18.1,
+       "low95": 314990,
+       "high95": 661360
+      },
+      {
+       "species": "Southern Kingfish",
+       "fish": 284520,
+       "pse": 17.3,
+       "low95": 188045,
+       "high95": 380995
+      },
+      {
+       "species": "Unidentified Skate Or Ray",
+       "fish": 273267,
+       "pse": 15.6,
+       "low95": 189713,
+       "high95": 356821
+      },
+      {
+       "species": "Pigfish",
+       "fish": 195920,
+       "pse": 24.4,
+       "low95": 102224,
+       "high95": 289618
+      },
+      {
+       "species": "Southern Flounder",
+       "fish": 153007,
+       "pse": 19.7,
+       "low95": 93928,
+       "high95": 212086
+      },
+      {
+       "species": "Crevalle Jack",
+       "fish": 90453,
+       "pse": 29.6,
+       "low95": 37976,
+       "high95": 142930
+      },
+      {
+       "species": "Inshore Lizardfish",
+       "fish": 63684,
+       "pse": 27.3,
+       "low95": 29608,
+       "high95": 97759
+      },
+      {
+       "species": "Gafftopsail Catfish",
+       "fish": 48048,
+       "pse": 28.9,
+       "low95": 20832,
+       "high95": 75265
+      },
+      {
+       "species": "Ladyfish",
+       "fish": 22303,
+       "pse": 24.9,
+       "low95": 11418,
+       "high95": 33188
+      },
+      {
+       "species": "Greater Amberjack",
+       "fish": 11301,
+       "pse": 29.2,
+       "low95": 4833,
+       "high95": 17768
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Kingfish Genus",
+       "fish": 6162809,
+       "pse": 18.8,
+       "low95": 3891937,
+       "high95": 8433681
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 5957551,
+       "pse": 13.9,
+       "low95": 4334476,
+       "high95": 7580627
+      },
+      {
+       "species": "Bluefish",
+       "fish": 2983629,
+       "pse": 17.9,
+       "low95": 1936852,
+       "high95": 4030405
+      },
+      {
+       "species": "Pinfish",
+       "fish": 2458176,
+       "pse": 11.9,
+       "low95": 1884831,
+       "high95": 3031520
+      },
+      {
+       "species": "Red Drum",
+       "fish": 2032548,
+       "pse": 10.0,
+       "low95": 1634168,
+       "high95": 2430927
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 1751949,
+       "pse": 12.8,
+       "low95": 1312420,
+       "high95": 2191478
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 1435613,
+       "pse": 13.9,
+       "low95": 1044494,
+       "high95": 1826731
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 1391602,
+       "pse": 26.0,
+       "low95": 682441,
+       "high95": 2100762
+      },
+      {
+       "species": "Weakfish",
+       "fish": 1384542,
+       "pse": 28.5,
+       "low95": 611137,
+       "high95": 2157947
+      },
+      {
+       "species": "Spot",
+       "fish": 1345720,
+       "pse": 26.8,
+       "low95": 638840,
+       "high95": 2052600
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 1269163,
+       "pse": 13.4,
+       "low95": 935830,
+       "high95": 1602495
+      },
+      {
+       "species": "Mullet Genus",
+       "fish": 1111849,
+       "pse": 22.6,
+       "low95": 619344,
+       "high95": 1604354
+      },
+      {
+       "species": "Unidentified Sharks",
+       "fish": 993944,
+       "pse": 17.7,
+       "low95": 649125,
+       "high95": 1338763
+      },
+      {
+       "species": "Crevalle Jack",
+       "fish": 990576,
+       "pse": 27.9,
+       "low95": 448890,
+       "high95": 1532263
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 882227,
+       "pse": 17.6,
+       "low95": 577894,
+       "high95": 1186560
+      },
+      {
+       "species": "Unidentified Fish",
+       "fish": 880755,
+       "pse": 24.9,
+       "low95": 450911,
+       "high95": 1310598
+      },
+      {
+       "species": "Black Drum",
+       "fish": 782431,
+       "pse": 18.8,
+       "low95": 494121,
+       "high95": 1070742
+      },
+      {
+       "species": "Oyster Toadfish",
+       "fish": 634213,
+       "pse": 15.4,
+       "low95": 442782,
+       "high95": 825644
+      },
+      {
+       "species": "Unidentified Skate Or Ray",
+       "fish": 559579,
+       "pse": 14.8,
+       "low95": 397256,
+       "high95": 721901
+      },
+      {
+       "species": "Atlantic Spadefish",
+       "fish": 445180,
+       "pse": 24.8,
+       "low95": 228787,
+       "high95": 661573
+      },
+      {
+       "species": "Southern Kingfish",
+       "fish": 286862,
+       "pse": 19.7,
+       "low95": 176099,
+       "high95": 397625
+      },
+      {
+       "species": "Southern Flounder",
+       "fish": 250443,
+       "pse": 21.6,
+       "low95": 144416,
+       "high95": 356471
+      },
+      {
+       "species": "Inshore Lizardfish",
+       "fish": 116753,
+       "pse": 28.8,
+       "low95": 50848,
+       "high95": 182657
+      },
+      {
+       "species": "Red Snapper",
+       "fish": 75000,
+       "pse": 26.4,
+       "low95": 36192,
+       "high95": 113808
+      },
+      {
+       "species": "Ladyfish",
+       "fish": 50217,
+       "pse": 27.4,
+       "low95": 23248,
+       "high95": 77185
+      }
+     ]
+    }
+   ]
+  },
+  "AL": {
+   "state": "Alabama",
+   "coast": "Gulf Of America",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Hardhead Catfish",
+       "fish": 2345386,
+       "pse": 23.5,
+       "low95": 1265101,
+       "high95": 3425670
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 2118766,
+       "pse": 20.2,
+       "low95": 1279904,
+       "high95": 2957627
+      },
+      {
+       "species": "Red Snapper",
+       "fish": 1814801,
+       "pse": 18.0,
+       "low95": 1174539,
+       "high95": 2455062
+      },
+      {
+       "species": "Pinfish",
+       "fish": 1792703,
+       "pse": 21.9,
+       "low95": 1023203,
+       "high95": 2562203
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 1635924,
+       "pse": 21.7,
+       "low95": 940133,
+       "high95": 2331716
+      },
+      {
+       "species": "Gray Snapper",
+       "fish": 841547,
+       "pse": 23.8,
+       "low95": 448982,
+       "high95": 1234111
+      },
+      {
+       "species": "Sand Seatrout",
+       "fish": 725568,
+       "pse": 25.3,
+       "low95": 365773,
+       "high95": 1085363
+      },
+      {
+       "species": "Gulf Kingfish",
+       "fish": 723989,
+       "pse": 22.5,
+       "low95": 404710,
+       "high95": 1043268
+      },
+      {
+       "species": "Ladyfish",
+       "fish": 716315,
+       "pse": 28.7,
+       "low95": 313374,
+       "high95": 1119257
+      },
+      {
+       "species": "Red Drum",
+       "fish": 638570,
+       "pse": 24.6,
+       "low95": 330677,
+       "high95": 946463
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 550092,
+       "pse": 16.4,
+       "low95": 373271,
+       "high95": 726914
+      },
+      {
+       "species": "Atlantic Spadefish",
+       "fish": 456245,
+       "pse": 23.1,
+       "low95": 249676,
+       "high95": 662815
+      },
+      {
+       "species": "Vermilion Snapper",
+       "fish": 303890,
+       "pse": 18.5,
+       "low95": 193700,
+       "high95": 414081
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 254038,
+       "pse": 22.5,
+       "low95": 142007,
+       "high95": 366068
+      },
+      {
+       "species": "Gray Triggerfish",
+       "fish": 173838,
+       "pse": 19.3,
+       "low95": 108079,
+       "high95": 239598
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 134537,
+       "pse": 29.8,
+       "low95": 55957,
+       "high95": 213118
+      },
+      {
+       "species": "Crevalle Jack",
+       "fish": 102359,
+       "pse": 28.8,
+       "low95": 44579,
+       "high95": 160138
+      },
+      {
+       "species": "Black Drum",
+       "fish": 97547,
+       "pse": 23.8,
+       "low95": 52044,
+       "high95": 143051
+      },
+      {
+       "species": "Pigfish",
+       "fish": 79264,
+       "pse": 28.3,
+       "low95": 35298,
+       "high95": 123230
+      },
+      {
+       "species": "Tomtate",
+       "fish": 53140,
+       "pse": 21.6,
+       "low95": 30642,
+       "high95": 75637
+      },
+      {
+       "species": "King Mackerel",
+       "fish": 27975,
+       "pse": 28.4,
+       "low95": 12403,
+       "high95": 43547
+      },
+      {
+       "species": "Little Tunny",
+       "fish": 23869,
+       "pse": 22.9,
+       "low95": 13156,
+       "high95": 34582
+      },
+      {
+       "species": "Sand Perch",
+       "fish": 8223,
+       "pse": 29.1,
+       "low95": 3533,
+       "high95": 12913
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Spanish Mackerel",
+       "fish": 4267559,
+       "pse": 22.4,
+       "low95": 2393930,
+       "high95": 6141188
+      },
+      {
+       "species": "Pinfish",
+       "fish": 3133515,
+       "pse": 18.8,
+       "low95": 1978878,
+       "high95": 4288153
+      },
+      {
+       "species": "Red Snapper",
+       "fish": 2619021,
+       "pse": 14.0,
+       "low95": 1900362,
+       "high95": 3337680
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 2444170,
+       "pse": 20.9,
+       "low95": 1442940,
+       "high95": 3445399
+      },
+      {
+       "species": "Sand Seatrout",
+       "fish": 2284615,
+       "pse": 18.7,
+       "low95": 1447258,
+       "high95": 3121972
+      },
+      {
+       "species": "Hardhead Catfish",
+       "fish": 1891564,
+       "pse": 24.8,
+       "low95": 972113,
+       "high95": 2811016
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 1548701,
+       "pse": 18.2,
+       "low95": 996248,
+       "high95": 2101154
+      },
+      {
+       "species": "Vermilion Snapper",
+       "fish": 870796,
+       "pse": 24.0,
+       "low95": 461174,
+       "high95": 1280418
+      },
+      {
+       "species": "Blue Runner",
+       "fish": 864580,
+       "pse": 21.6,
+       "low95": 498551,
+       "high95": 1230608
+      },
+      {
+       "species": "Gafftopsail Catfish",
+       "fish": 652729,
+       "pse": 29.5,
+       "low95": 275321,
+       "high95": 1030137
+      },
+      {
+       "species": "Gray Triggerfish",
+       "fish": 456583,
+       "pse": 17.6,
+       "low95": 299080,
+       "high95": 614086
+      },
+      {
+       "species": "Unidentified Fish",
+       "fish": 450813,
+       "pse": 26.9,
+       "low95": 213126,
+       "high95": 688500
+      },
+      {
+       "species": "Sharksucker",
+       "fish": 371965,
+       "pse": 26.2,
+       "low95": 180954,
+       "high95": 562977
+      },
+      {
+       "species": "Bluefish",
+       "fish": 344226,
+       "pse": 29.2,
+       "low95": 147218,
+       "high95": 541233
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 284596,
+       "pse": 24.4,
+       "low95": 148491,
+       "high95": 420702
+      },
+      {
+       "species": "Crevalle Jack",
+       "fish": 182955,
+       "pse": 29.6,
+       "low95": 76812,
+       "high95": 289098
+      },
+      {
+       "species": "Southern Flounder",
+       "fish": 171043,
+       "pse": 21.2,
+       "low95": 99971,
+       "high95": 242115
+      },
+      {
+       "species": "Tomtate",
+       "fish": 149980,
+       "pse": 29.9,
+       "low95": 62086,
+       "high95": 237874
+      },
+      {
+       "species": "Gulf Flounder",
+       "fish": 133829,
+       "pse": 26.5,
+       "low95": 64318,
+       "high95": 203340
+      },
+      {
+       "species": "Greater Amberjack",
+       "fish": 115217,
+       "pse": 29.5,
+       "low95": 48598,
+       "high95": 181835
+      },
+      {
+       "species": "Black Drum",
+       "fish": 69368,
+       "pse": 19.6,
+       "low95": 42720,
+       "high95": 96016
+      },
+      {
+       "species": "King Mackerel",
+       "fish": 34284,
+       "pse": 26.2,
+       "low95": 16678,
+       "high95": 51890
+      }
+     ]
+    }
+   ]
+  },
+  "FL-G": {
+   "state": "Florida",
+   "coast": "Gulf Of America",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Herring Family",
+       "fish": 31917375,
+       "pse": 13.9,
+       "low95": 23221805,
+       "high95": 40612944
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 15571781,
+       "pse": 9.6,
+       "low95": 12641795,
+       "high95": 18501768
+      },
+      {
+       "species": "Pinfish",
+       "fish": 14776495,
+       "pse": 10.4,
+       "low95": 11764454,
+       "high95": 17788536
+      },
+      {
+       "species": "Gray Snapper",
+       "fish": 9459012,
+       "pse": 8.2,
+       "low95": 7938760,
+       "high95": 10979265
+      },
+      {
+       "species": "Ladyfish",
+       "fish": 8306895,
+       "pse": 10.6,
+       "low95": 6581055,
+       "high95": 10032736
+      },
+      {
+       "species": "Hardhead Catfish",
+       "fish": 5406589,
+       "pse": 10.9,
+       "low95": 4251525,
+       "high95": 6561653
+      },
+      {
+       "species": "White Grunt",
+       "fish": 5217785,
+       "pse": 12.7,
+       "low95": 3918974,
+       "high95": 6516596
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 5196799,
+       "pse": 17.7,
+       "low95": 3393926,
+       "high95": 6999673
+      },
+      {
+       "species": "Red Drum",
+       "fish": 5061676,
+       "pse": 9.4,
+       "low95": 4129112,
+       "high95": 5994239
+      },
+      {
+       "species": "Round Scad",
+       "fish": 3743098,
+       "pse": 20.2,
+       "low95": 2261131,
+       "high95": 5225066
+      },
+      {
+       "species": "Red Grouper",
+       "fish": 3143942,
+       "pse": 12.4,
+       "low95": 2379838,
+       "high95": 3908046
+      },
+      {
+       "species": "Blue Runner",
+       "fish": 3120807,
+       "pse": 17.7,
+       "low95": 2038136,
+       "high95": 4203477
+      },
+      {
+       "species": "Grunt Family",
+       "fish": 2606345,
+       "pse": 16.6,
+       "low95": 1758344,
+       "high95": 3454345
+      },
+      {
+       "species": "Vermilion Snapper",
+       "fish": 2468025,
+       "pse": 10.7,
+       "low95": 1950431,
+       "high95": 2985620
+      },
+      {
+       "species": "Common Snook",
+       "fish": 2320390,
+       "pse": 12.4,
+       "low95": 1756442,
+       "high95": 2884337
+      },
+      {
+       "species": "Scaled Sardine",
+       "fish": 2304936,
+       "pse": 27.0,
+       "low95": 1085164,
+       "high95": 3524709
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 2271348,
+       "pse": 14.4,
+       "low95": 1630283,
+       "high95": 2912414
+      },
+      {
+       "species": "Gag",
+       "fish": 2138036,
+       "pse": 21.7,
+       "low95": 1228686,
+       "high95": 3047385
+      },
+      {
+       "species": "Gafftopsail Catfish",
+       "fish": 1848595,
+       "pse": 14.1,
+       "low95": 1337717,
+       "high95": 2359473
+      },
+      {
+       "species": "Lane Snapper",
+       "fish": 1819973,
+       "pse": 16.0,
+       "low95": 1249230,
+       "high95": 2390717
+      },
+      {
+       "species": "Red Snapper",
+       "fish": 1779323,
+       "pse": 10.0,
+       "low95": 1430576,
+       "high95": 2128070
+      },
+      {
+       "species": "Yellowtail Snapper",
+       "fish": 1663982,
+       "pse": 15.5,
+       "low95": 1158464,
+       "high95": 2169500
+      },
+      {
+       "species": "Crevalle Jack",
+       "fish": 1393972,
+       "pse": 12.9,
+       "low95": 1041520,
+       "high95": 1746424
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 1376712,
+       "pse": 16.9,
+       "low95": 920690,
+       "high95": 1832734
+      },
+      {
+       "species": "Pigfish",
+       "fish": 1024408,
+       "pse": 17.5,
+       "low95": 673036,
+       "high95": 1375780
+      },
+      {
+       "species": "Remora Family",
+       "fish": 1021173,
+       "pse": 24.7,
+       "low95": 526803,
+       "high95": 1515544
+      },
+      {
+       "species": "Sand Perch",
+       "fish": 1008362,
+       "pse": 20.7,
+       "low95": 599249,
+       "high95": 1417474
+      },
+      {
+       "species": "Snapper Family",
+       "fish": 894617,
+       "pse": 23.6,
+       "low95": 480803,
+       "high95": 1308432
+      },
+      {
+       "species": "Tomtate",
+       "fish": 782702,
+       "pse": 24.7,
+       "low95": 403780,
+       "high95": 1161624
+      },
+      {
+       "species": "Kingfish Genus",
+       "fish": 763717,
+       "pse": 24.4,
+       "low95": 398477,
+       "high95": 1128957
+      },
+      {
+       "species": "Dolphin",
+       "fish": 754436,
+       "pse": 22.4,
+       "low95": 423208,
+       "high95": 1085663
+      },
+      {
+       "species": "Gray Triggerfish",
+       "fish": 704966,
+       "pse": 16.4,
+       "low95": 478362,
+       "high95": 931570
+      },
+      {
+       "species": "Lizardfish Family",
+       "fish": 671943,
+       "pse": 28.3,
+       "low95": 299230,
+       "high95": 1044656
+      },
+      {
+       "species": "Jack Family",
+       "fish": 626826,
+       "pse": 18.3,
+       "low95": 401996,
+       "high95": 851656
+      },
+      {
+       "species": "Puffer Family",
+       "fish": 619770,
+       "pse": 18.1,
+       "low95": 399900,
+       "high95": 839640
+      },
+      {
+       "species": "Spottail Pinfish",
+       "fish": 501145,
+       "pse": 23.7,
+       "low95": 268353,
+       "high95": 733936
+      },
+      {
+       "species": "Lefteye Flounder Family",
+       "fish": 434764,
+       "pse": 17.7,
+       "low95": 283936,
+       "high95": 585593
+      },
+      {
+       "species": "Gulf Kingfish",
+       "fish": 383472,
+       "pse": 23.0,
+       "low95": 210603,
+       "high95": 556342
+      },
+      {
+       "species": "Bluefish",
+       "fish": 358054,
+       "pse": 23.9,
+       "low95": 190327,
+       "high95": 525781
+      },
+      {
+       "species": "Hogfish",
+       "fish": 353857,
+       "pse": 28.1,
+       "low95": 158966,
+       "high95": 548747
+      },
+      {
+       "species": "Sea Catfish Family",
+       "fish": 334275,
+       "pse": 26.4,
+       "low95": 161308,
+       "high95": 507242
+      },
+      {
+       "species": "Black Drum",
+       "fish": 289200,
+       "pse": 17.9,
+       "low95": 187737,
+       "high95": 390662
+      },
+      {
+       "species": "Requiem Shark Family",
+       "fish": 243704,
+       "pse": 15.9,
+       "low95": 167756,
+       "high95": 319652
+      },
+      {
+       "species": "Needlefish Family",
+       "fish": 220164,
+       "pse": 19.4,
+       "low95": 136449,
+       "high95": 303879
+      },
+      {
+       "species": "Stingray Family",
+       "fish": 214898,
+       "pse": 21.0,
+       "low95": 126446,
+       "high95": 303350
+      },
+      {
+       "species": "Florida Pompano",
+       "fish": 200451,
+       "pse": 23.9,
+       "low95": 106552,
+       "high95": 294350
+      },
+      {
+       "species": "Atlantic Tarpon",
+       "fish": 193253,
+       "pse": 21.4,
+       "low95": 112195,
+       "high95": 274311
+      },
+      {
+       "species": "Great Barracuda",
+       "fish": 173519,
+       "pse": 18.4,
+       "low95": 110941,
+       "high95": 236097
+      },
+      {
+       "species": "Bonnethead",
+       "fish": 172000,
+       "pse": 18.8,
+       "low95": 108622,
+       "high95": 235379
+      },
+      {
+       "species": "Gulf Flounder",
+       "fish": 138642,
+       "pse": 20.8,
+       "low95": 82120,
+       "high95": 195163
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 135798,
+       "pse": 25.2,
+       "low95": 68724,
+       "high95": 202871
+      },
+      {
+       "species": "Cobia",
+       "fish": 134496,
+       "pse": 25.0,
+       "low95": 68593,
+       "high95": 200400
+      },
+      {
+       "species": "Sea Bass Family",
+       "fish": 113791,
+       "pse": 27.5,
+       "low95": 52458,
+       "high95": 175125
+      },
+      {
+       "species": "Tripletail",
+       "fish": 112744,
+       "pse": 28.5,
+       "low95": 49765,
+       "high95": 175723
+      },
+      {
+       "species": "Atlantic Spadefish",
+       "fish": 109448,
+       "pse": 28.3,
+       "low95": 48739,
+       "high95": 170156
+      },
+      {
+       "species": "Puffer Genus",
+       "fish": 66094,
+       "pse": 27.3,
+       "low95": 30728,
+       "high95": 101459
+      },
+      {
+       "species": "Toadfish Family",
+       "fish": 57238,
+       "pse": 19.3,
+       "low95": 35586,
+       "high95": 78890
+      },
+      {
+       "species": "Blackfin Tuna",
+       "fish": 45814,
+       "pse": 25.4,
+       "low95": 23006,
+       "high95": 68622
+      },
+      {
+       "species": "Goliath Grouper",
+       "fish": 38074,
+       "pse": 20.7,
+       "low95": 22627,
+       "high95": 53522
+      },
+      {
+       "species": "Scamp",
+       "fish": 37123,
+       "pse": 23.7,
+       "low95": 19879,
+       "high95": 54368
+      },
+      {
+       "species": "Red Porgy",
+       "fish": 36706,
+       "pse": 24.1,
+       "low95": 19368,
+       "high95": 54045
+      },
+      {
+       "species": "Bass Genus",
+       "fish": 22103,
+       "pse": 27.5,
+       "low95": 10190,
+       "high95": 34017
+      },
+      {
+       "species": "Cero",
+       "fish": 21067,
+       "pse": 24.9,
+       "low95": 10785,
+       "high95": 31348
+      },
+      {
+       "species": "Wahoo",
+       "fish": 8802,
+       "pse": 21.0,
+       "low95": 5179,
+       "high95": 12424
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Herring Family",
+       "fish": 77461356,
+       "pse": 15.4,
+       "low95": 54080420,
+       "high95": 100842292
+      },
+      {
+       "species": "Pinfish",
+       "fish": 22053469,
+       "pse": 10.4,
+       "low95": 17558090,
+       "high95": 26548848
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 19930762,
+       "pse": 7.4,
+       "low95": 17040004,
+       "high95": 22821520
+      },
+      {
+       "species": "Gray Snapper",
+       "fish": 10897942,
+       "pse": 7.8,
+       "low95": 9231865,
+       "high95": 12564019
+      },
+      {
+       "species": "Ladyfish",
+       "fish": 9488101,
+       "pse": 10.4,
+       "low95": 7554047,
+       "high95": 11422156
+      },
+      {
+       "species": "Hardhead Catfish",
+       "fish": 7241469,
+       "pse": 14.1,
+       "low95": 5240217,
+       "high95": 9242721
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 6908938,
+       "pse": 12.0,
+       "low95": 5283956,
+       "high95": 8533920
+      },
+      {
+       "species": "White Grunt",
+       "fish": 5453007,
+       "pse": 9.5,
+       "low95": 4437657,
+       "high95": 6468357
+      },
+      {
+       "species": "Blue Runner",
+       "fish": 5053058,
+       "pse": 17.3,
+       "low95": 3339667,
+       "high95": 6766449
+      },
+      {
+       "species": "Grunt Family",
+       "fish": 4839845,
+       "pse": 16.6,
+       "low95": 3265153,
+       "high95": 6414537
+      },
+      {
+       "species": "Round Scad",
+       "fish": 4349906,
+       "pse": 27.2,
+       "low95": 2030884,
+       "high95": 6668928
+      },
+      {
+       "species": "Red Grouper",
+       "fish": 4154089,
+       "pse": 12.1,
+       "low95": 3168905,
+       "high95": 5139273
+      },
+      {
+       "species": "Common Snook",
+       "fish": 4069061,
+       "pse": 10.2,
+       "low95": 3255575,
+       "high95": 4882548
+      },
+      {
+       "species": "Red Drum",
+       "fish": 3862081,
+       "pse": 8.5,
+       "low95": 3218658,
+       "high95": 4505504
+      },
+      {
+       "species": "Crevalle Jack",
+       "fish": 3058930,
+       "pse": 15.9,
+       "low95": 2105645,
+       "high95": 4012215
+      },
+      {
+       "species": "Red Snapper",
+       "fish": 2997503,
+       "pse": 14.1,
+       "low95": 2169113,
+       "high95": 3825892
+      },
+      {
+       "species": "Yellowtail Snapper",
+       "fish": 2417821,
+       "pse": 13.8,
+       "low95": 1763849,
+       "high95": 3071793
+      },
+      {
+       "species": "Vermilion Snapper",
+       "fish": 2246098,
+       "pse": 11.7,
+       "low95": 1731023,
+       "high95": 2761174
+      },
+      {
+       "species": "Gafftopsail Catfish",
+       "fish": 2099933,
+       "pse": 21.3,
+       "low95": 1223253,
+       "high95": 2976613
+      },
+      {
+       "species": "Lane Snapper",
+       "fish": 1997487,
+       "pse": 13.1,
+       "low95": 1484613,
+       "high95": 2510362
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 1977792,
+       "pse": 23.2,
+       "low95": 1078451,
+       "high95": 2877134
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 1805071,
+       "pse": 14.0,
+       "low95": 1309759,
+       "high95": 2300382
+      },
+      {
+       "species": "Unidentified Fish",
+       "fish": 1675421,
+       "pse": 27.0,
+       "low95": 788788,
+       "high95": 2562054
+      },
+      {
+       "species": "Gag",
+       "fish": 1658849,
+       "pse": 10.8,
+       "low95": 1307704,
+       "high95": 2009994
+      },
+      {
+       "species": "Tomtate",
+       "fish": 1517371,
+       "pse": 22.0,
+       "low95": 863080,
+       "high95": 2171661
+      },
+      {
+       "species": "Snapper Family",
+       "fish": 1436963,
+       "pse": 27.6,
+       "low95": 659623,
+       "high95": 2214302
+      },
+      {
+       "species": "Black Sea Bass",
+       "fish": 1393361,
+       "pse": 25.3,
+       "low95": 702421,
+       "high95": 2084301
+      },
+      {
+       "species": "Pigfish",
+       "fish": 1389954,
+       "pse": 21.7,
+       "low95": 798779,
+       "high95": 1981129
+      },
+      {
+       "species": "Lizardfish Family",
+       "fish": 1179653,
+       "pse": 13.0,
+       "low95": 879077,
+       "high95": 1480228
+      },
+      {
+       "species": "Sand Perch",
+       "fish": 1163318,
+       "pse": 18.5,
+       "low95": 741499,
+       "high95": 1585136
+      },
+      {
+       "species": "Kingfish Genus",
+       "fish": 1071072,
+       "pse": 22.3,
+       "low95": 602928,
+       "high95": 1539216
+      },
+      {
+       "species": "Gray Triggerfish",
+       "fish": 1044323,
+       "pse": 16.3,
+       "low95": 710683,
+       "high95": 1377963
+      },
+      {
+       "species": "Remora Family",
+       "fish": 1041090,
+       "pse": 20.2,
+       "low95": 628902,
+       "high95": 1453279
+      },
+      {
+       "species": "Puffer Family",
+       "fish": 944899,
+       "pse": 19.3,
+       "low95": 587462,
+       "high95": 1302335
+      },
+      {
+       "species": "Jack Family",
+       "fish": 909500,
+       "pse": 21.9,
+       "low95": 519106,
+       "high95": 1299894
+      },
+      {
+       "species": "Lefteye Flounder Family",
+       "fish": 909193,
+       "pse": 16.0,
+       "low95": 624070,
+       "high95": 1194316
+      },
+      {
+       "species": "Mutton Snapper",
+       "fish": 732841,
+       "pse": 23.3,
+       "low95": 398167,
+       "high95": 1067514
+      },
+      {
+       "species": "Bluefish",
+       "fish": 722991,
+       "pse": 27.0,
+       "low95": 340384,
+       "high95": 1105598
+      },
+      {
+       "species": "Requiem Shark Family",
+       "fish": 558935,
+       "pse": 20.0,
+       "low95": 339832,
+       "high95": 778038
+      },
+      {
+       "species": "Dolphin",
+       "fish": 534120,
+       "pse": 17.8,
+       "low95": 347776,
+       "high95": 720464
+      },
+      {
+       "species": "Little Tunny",
+       "fish": 504621,
+       "pse": 19.2,
+       "low95": 314722,
+       "high95": 694521
+      },
+      {
+       "species": "Seatrout Genus",
+       "fish": 467552,
+       "pse": 22.9,
+       "low95": 257696,
+       "high95": 677407
+      },
+      {
+       "species": "Needlefish Family",
+       "fish": 355012,
+       "pse": 25.9,
+       "low95": 174794,
+       "high95": 535230
+      },
+      {
+       "species": "Hogfish",
+       "fish": 320279,
+       "pse": 20.6,
+       "low95": 190963,
+       "high95": 449595
+      },
+      {
+       "species": "Black Drum",
+       "fish": 312100,
+       "pse": 18.0,
+       "low95": 201991,
+       "high95": 422210
+      },
+      {
+       "species": "Bonnethead",
+       "fish": 274394,
+       "pse": 18.3,
+       "low95": 175974,
+       "high95": 372814
+      },
+      {
+       "species": "Amberjack Genus",
+       "fish": 270871,
+       "pse": 18.9,
+       "low95": 170530,
+       "high95": 371213
+      },
+      {
+       "species": "King Mackerel",
+       "fish": 222135,
+       "pse": 20.1,
+       "low95": 134623,
+       "high95": 309648
+      },
+      {
+       "species": "Great Barracuda",
+       "fish": 201690,
+       "pse": 22.4,
+       "low95": 113140,
+       "high95": 290240
+      },
+      {
+       "species": "Sea Bass Family",
+       "fish": 196613,
+       "pse": 27.7,
+       "low95": 89868,
+       "high95": 303359
+      },
+      {
+       "species": "Atlantic Tarpon",
+       "fish": 172949,
+       "pse": 25.4,
+       "low95": 86848,
+       "high95": 259049
+      },
+      {
+       "species": "Cobia",
+       "fish": 145759,
+       "pse": 21.0,
+       "low95": 85765,
+       "high95": 205754
+      },
+      {
+       "species": "Gulf Flounder",
+       "fish": 87021,
+       "pse": 21.6,
+       "low95": 50180,
+       "high95": 123862
+      },
+      {
+       "species": "Snook Genus",
+       "fish": 83301,
+       "pse": 27.6,
+       "low95": 38239,
+       "high95": 128364
+      },
+      {
+       "species": "Lefteye Flounder Genus",
+       "fish": 81620,
+       "pse": 30.0,
+       "low95": 33627,
+       "high95": 129613
+      },
+      {
+       "species": "Puffer Genus",
+       "fish": 80755,
+       "pse": 26.8,
+       "low95": 38336,
+       "high95": 123174
+      },
+      {
+       "species": "Scamp",
+       "fish": 79382,
+       "pse": 22.6,
+       "low95": 44219,
+       "high95": 114546
+      },
+      {
+       "species": "Searobin Family",
+       "fish": 79281,
+       "pse": 26.6,
+       "low95": 37947,
+       "high95": 120614
+      },
+      {
+       "species": "Tripletail",
+       "fish": 71493,
+       "pse": 27.5,
+       "low95": 32958,
+       "high95": 110027
+      },
+      {
+       "species": "Goliath Grouper",
+       "fish": 66448,
+       "pse": 25.9,
+       "low95": 32716,
+       "high95": 100179
+      },
+      {
+       "species": "Toadfish Genus",
+       "fish": 63466,
+       "pse": 29.3,
+       "low95": 27019,
+       "high95": 99913
+      },
+      {
+       "species": "Blackfin Tuna",
+       "fish": 51988,
+       "pse": 24.1,
+       "low95": 27431,
+       "high95": 76545
+      },
+      {
+       "species": "Jolthead Porgy",
+       "fish": 33473,
+       "pse": 28.7,
+       "low95": 14644,
+       "high95": 52303
+      },
+      {
+       "species": "Cero",
+       "fish": 25507,
+       "pse": 29.8,
+       "low95": 10609,
+       "high95": 40405
+      },
+      {
+       "species": "Unidentified Shark Or Ray",
+       "fish": 20804,
+       "pse": 29.9,
+       "low95": 8612,
+       "high95": 32997
+      },
+      {
+       "species": "Banded Rudderfish",
+       "fish": 3692,
+       "pse": 26.7,
+       "low95": 1760,
+       "high95": 5624
+      }
+     ]
+    }
+   ]
+  },
+  "HI": {
+   "state": "Hawaii",
+   "coast": "Hawaiian Islands",
+   "periods": [
+    {
+     "year": 2026,
+     "status": "preliminary",
+     "throughMonth": 10,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2026_PRELIMINARY_csv.zip",
+     "catch": [
+      {
+       "species": "Bigeye Scad",
+       "fish": 7075166,
+       "pse": 27.8,
+       "low95": 3220050,
+       "high95": 10930283
+      },
+      {
+       "species": "Yellowstripe Goatfish",
+       "fish": 595720,
+       "pse": 27.6,
+       "low95": 273459,
+       "high95": 917981
+      },
+      {
+       "species": "Mackerel Scad",
+       "fish": 503661,
+       "pse": 25.6,
+       "low95": 250944,
+       "high95": 756378
+      },
+      {
+       "species": "Bluefin Trevally",
+       "fish": 352740,
+       "pse": 26.0,
+       "low95": 172984,
+       "high95": 532496
+      },
+      {
+       "species": "Dolphin",
+       "fish": 135670,
+       "pse": 24.3,
+       "low95": 71053,
+       "high95": 200287
+      },
+      {
+       "species": "Skipjack Tuna",
+       "fish": 106036,
+       "pse": 23.8,
+       "low95": 56572,
+       "high95": 155499
+      },
+      {
+       "species": "Yellowfin Tuna",
+       "fish": 99010,
+       "pse": 19.7,
+       "low95": 60780,
+       "high95": 137240
+      },
+      {
+       "species": "Manybar Goatfish",
+       "fish": 93009,
+       "pse": 29.8,
+       "low95": 38684,
+       "high95": 147334
+      },
+      {
+       "species": "Smallmouth Bonefish",
+       "fish": 76943,
+       "pse": 29.4,
+       "low95": 32606,
+       "high95": 121281
+      },
+      {
+       "species": "Wahoo",
+       "fish": 35490,
+       "pse": 19.1,
+       "low95": 22204,
+       "high95": 48777
+      },
+      {
+       "species": "Green Jobfish",
+       "fish": 31733,
+       "pse": 29.2,
+       "low95": 13572,
+       "high95": 49895
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Bigeye Scad",
+       "fish": 6822203,
+       "pse": 18.4,
+       "low95": 4361844,
+       "high95": 9282562
+      },
+      {
+       "species": "Mackerel Scad",
+       "fish": 564003,
+       "pse": 27.5,
+       "low95": 260005,
+       "high95": 868000
+      },
+      {
+       "species": "Bluefin Trevally",
+       "fish": 280791,
+       "pse": 16.3,
+       "low95": 191084,
+       "high95": 370498
+      },
+      {
+       "species": "Skipjack Tuna",
+       "fish": 209213,
+       "pse": 19.7,
+       "low95": 128432,
+       "high95": 289995
+      },
+      {
+       "species": "Dolphin",
+       "fish": 80486,
+       "pse": 16.3,
+       "low95": 54772,
+       "high95": 106199
+      },
+      {
+       "species": "Yellowfin Tuna",
+       "fish": 80360,
+       "pse": 20.9,
+       "low95": 47441,
+       "high95": 113279
+      },
+      {
+       "species": "Wahoo",
+       "fish": 53206,
+       "pse": 14.7,
+       "low95": 37876,
+       "high95": 68535
+      },
+      {
+       "species": "Black Triggerfish",
+       "fish": 46354,
+       "pse": 24.6,
+       "low95": 24004,
+       "high95": 68704
+      },
+      {
+       "species": "Green Jobfish",
+       "fish": 38309,
+       "pse": 20.5,
+       "low95": 22917,
+       "high95": 53702
+      },
+      {
+       "species": "Smallmouth Bonefish",
+       "fish": 24800,
+       "pse": 19.7,
+       "low95": 15224,
+       "high95": 34376
+      },
+      {
+       "species": "Greater Amberjack",
+       "fish": 18172,
+       "pse": 24.8,
+       "low95": 9339,
+       "high95": 27005
+      },
+      {
+       "species": "Von Siebolds Snapper",
+       "fish": 15202,
+       "pse": 28.4,
+       "low95": 6740,
+       "high95": 23664
+      },
+      {
+       "species": "Squirrelfish Family",
+       "fish": 7817,
+       "pse": 25.4,
+       "low95": 3925,
+       "high95": 11709
+      },
+      {
+       "species": "Goatfish Family",
+       "fish": 2606,
+       "pse": 25.4,
+       "low95": 1308,
+       "high95": 3903
+      },
+      {
+       "species": "Stingray Family",
+       "fish": 1512,
+       "pse": 25.4,
+       "low95": 759,
+       "high95": 2265
+      }
+     ]
+    }
+   ]
+  },
+  "MS": {
+   "state": "Mississippi",
+   "coast": "Gulf Of America",
+   "periods": [
+    {
+     "year": 2025,
+     "status": "final",
+     "throughMonth": 12,
+     "source": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/mrip_catch_2025_csv.zip",
+     "catch": [
+      {
+       "species": "Sand Seatrout",
+       "fish": 3522700,
+       "pse": 24.8,
+       "low95": 1810386,
+       "high95": 5235014
+      },
+      {
+       "species": "Spotted Seatrout",
+       "fish": 2628429,
+       "pse": 15.7,
+       "low95": 1819609,
+       "high95": 3437250
+      },
+      {
+       "species": "Southern Flounder",
+       "fish": 893063,
+       "pse": 21.2,
+       "low95": 521978,
+       "high95": 1264149
+      },
+      {
+       "species": "Hardhead Catfish",
+       "fish": 716067,
+       "pse": 20.3,
+       "low95": 431158,
+       "high95": 1000976
+      },
+      {
+       "species": "Red Drum",
+       "fish": 480282,
+       "pse": 23.3,
+       "low95": 260947,
+       "high95": 699617
+      },
+      {
+       "species": "Atlantic Croaker",
+       "fish": 394885,
+       "pse": 29.8,
+       "low95": 164241,
+       "high95": 625530
+      },
+      {
+       "species": "Southern Kingfish",
+       "fish": 224959,
+       "pse": 27.6,
+       "low95": 103265,
+       "high95": 346653
+      },
+      {
+       "species": "Sheepshead",
+       "fish": 221315,
+       "pse": 22.7,
+       "low95": 122848,
+       "high95": 319782
+      },
+      {
+       "species": "Ladyfish",
+       "fish": 137145,
+       "pse": 27.6,
+       "low95": 62955,
+       "high95": 211336
+      },
+      {
+       "species": "Spanish Mackerel",
+       "fish": 109168,
+       "pse": 28.3,
+       "low95": 48615,
+       "high95": 169722
+      },
+      {
+       "species": "Gafftopsail Catfish",
+       "fish": 72885,
+       "pse": 28.8,
+       "low95": 31743,
+       "high95": 114027
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -92,3 +92,19 @@ test('AI matches water, season and weather and only maps opt-in successful pins'
   assert.equal(logs.reports[0].weather.sky,'Overcast')
   assert.ok(!JSON.stringify(logs).includes('Fixture'))
 })
+
+import {nearestRegion,marineContext} from './site/marine.mjs'
+test('MRIP is coastal only, preserves reporting periods and omits imprecise estimates',()=>{
+  const {regions}=JSON.parse(readFileSync('site/mrip.json'))
+  assert.equal(nearestRegion(regions,1,'NY',[40,-73]),'')
+  assert.equal(nearestRegion(regions,3,'FL',[27,-82.9]),'FL-G')
+  assert.equal(nearestRegion(regions,3,'FL',[27,-80.1]),'FL-A')
+  assert.equal(nearestRegion(regions,3,'CO',[38,-104]),'')
+  const result=marineContext(regions,'NJ','Summer flounder')
+  assert.match(result.scope,/New Jersey/)
+  assert.ok(result.periods.some(p=>p.period.includes('final')))
+  for(const region of Object.values(regions)) for(const p of region.periods){
+    assert.ok(p.throughMonth>0 && p.throughMonth<=12)
+    assert.ok(p.catch.every(c=>c.fish>0 && c.pse<=30 && c.low95<=c.fish && c.high95>=c.fish))
+  }
+})

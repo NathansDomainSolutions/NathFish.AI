@@ -33,6 +33,9 @@ The tab holds pairing codes, keys, research and notes in memory until reload. Th
 
 ## Data and limits
 
+* **NOAA coastal estimates** on both maps shows [NOAA Fisheries recreational fishing data](https://www.fisheries.noaa.gov/topic/recreational-fishing-data/access-recreational-data). Choose a region to see estimated fish caught, including releases, with 95% intervals and percent standard errors. Blue labels are regional map labels. They never enter community catch counts or generate exact pins.
+* For a **Coast** pin the nearest tide station within 35 km suggests a state, with an approximate Florida coast split. Verify the region selector, especially near borders or the Keys. The selected survey context goes into AI answers. Freshwater questions do not get MRIP estimates.
+* [noaa.py](noaa.py) refreshes the latest final and newer preliminary [MRIP estimate files](https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/CSV/). It uses only level 3 state/subregion totals, all fishing modes combined, flagged YES for total catch precision under NOAA’s [variable definitions](https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Estimate_Data/MRIP_Estimate_Variables.xls). Missing rows are unknown. Year-to-date results cannot be compared directly with annual totals. The bundled snapshot is used if the refresh fails.
 * [Open-Meteo](https://open-meteo.com/) hourly forecasts, daylight and place search. The site refreshes every 15 minutes when active. Free public API terms cover noncommercial use.
 * [USGS water temperature](https://waterdata.usgs.gov/monitoring-location/USGS-07099400/) and [Colorado DWR flow](https://dwr.state.co.us/Tools/StationsLite/ARKPUECO) for the tailwater. Readings expire after six hours. [NOAA](https://tidesandcurrents.noaa.gov/) high and low tide predictions for US coastal pins within 35 km of a station. Nearby stations may describe different channels.
 * [CPW trout reports](https://cpw.state.co.us/activities/fishing/fishing-awards-and-records/fish-stocking-report) refresh at deployment and twice weekly. The checked date shows snapshot age. The report date can follow stocking. Missing entries do not prove a fishery was never stocked.
@@ -54,6 +57,7 @@ npm run bundle
 node build.mjs
 node --test
 node stock.mjs
+python noaa.py
 ```
 
 GitHub Pages publishes only `site/` via Actions on pushes to main and on schedule. No provider keys are needed in GitHub. If the CPW refresh fails, the checked-in dated snapshot remains available. A fork needs its own origin in the companion allowlist and its own website link in the launcher.
