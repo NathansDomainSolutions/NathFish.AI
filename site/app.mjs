@@ -621,7 +621,10 @@ function conditions(zone){
     top='<div class="weather">'+icon(img)+'<strong>'+b.air+'°F</strong><div>'+label+'<br>'+dateLabel(date)+' at '+clock(b.hour)+'</div></div>'
     metrics.push(['Wind',b.dir+' '+b.wind+' mph · gusts '+b.gust+' mph'],['Precipitation',b.rain+'% chance'],['Pressure',Math.round(b.pressure)+' hPa · '+(b.delta>0?'+':'')+b.delta.toFixed(1)+' in 3h'])
   }
-  metrics.push(['Sunrise / sunset',fmt(dawn)+' / '+fmt(dusk)])
+  const pills=[['Sunrise',fmt(dawn)],['Sunset',fmt(dusk)],['Golden AM',fmt(dawn)+' – '+fmt(dawn+60)],['Golden PM',fmt(dusk-60)+' – '+fmt(dusk)]]
+  // Same 0.5 hPa per 3h cut-off the guide text uses for "nearly steady".
+  if(b && Number.isFinite(b.delta)) pills.push(['Pressure',Math.abs(b.delta)<0.5?'→ Steady':b.delta>0?'↑ Rising':'↓ Falling'])
+  top+='<ul class="pills">'+pills.map(p=>'<li><span>'+p[0]+'</span> <b>'+p[1]+'</b></li>').join('')+'</ul>'
   if(spot.kind===0){
     metrics.push(['River temp',water==null?'Gauge unavailable':water+'°F at '+stamp(data.gauge.waterTime,zone)],['River flow',flow==null?'Gauge unavailable':flow+' cfs at '+stamp(data.gauge.flowTime,zone)])
   }
