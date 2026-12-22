@@ -2,7 +2,17 @@
 
 **[Open the fishing guide](https://nathansdomainsolutions.github.io/NathFish.AI/)** · [Download the PC files](https://github.com/NathansDomainSolutions/NathFish.AI/archive/refs/heads/main.zip)
 
-The website is the main app. Try “Where should I fish tomorrow morning in Pueblo, CO?” It compares the Arkansas River tailwater at Rock Canyon, Lake Pueblo and Runyon Lake. Use the date, time and spot menus to change the report. Open **Spot Map** to scout a custom pin, or click the town name to search another area first. Give your custom pin the water's name for more specific research.
+The website is the main app. It starts with no selected town. Search for a town or ZIP code, choose **Use my location**, or pick a point on the map. Name the water and choose its type for more specific advice. Try “Where should I fish tomorrow morning in Pueblo, CO?” for a built-in comparison of the Arkansas River tailwater at Rock Canyon, Lake Pueblo and Runyon Lake.
+
+## Accounts and public fishing logs
+
+Choose **Account** to create a username and password. Your account ID distinguishes namesakes. Download a backup and keep it safe. To switch devices, enter your password in Account and choose the file under **Restore a backup**. The password protects a locally generated signing key. Nobody can reset it. Backups also contain readable copies of your locally archived public posts.
+
+**Forum** and **Spot Map** share a live catch map. Log a catch or a trip, including its total number of fish. Mark unsuccessful trips as skunked. Only trip reports contribute to success rates. Ratings use the latest review per account on that water. Select a water to see reports and public pins, then a pin to see its posts. Click **Fish here** to bring that area back to the planner.
+
+Signing uses [nostr-tools](site/vendor/nostr-licenses.txt). The browser reads and publishes signed public events on independent [Nostr relays](https://github.com/nostr-protocol/nips/blob/master/01.md) with the tag nathfish-ai-v1. These services can reject or discard events. The site loads up to 500 recent events per relay plus locally archived submissions for your account. Counts cover available reports. Usernames are self-chosen and reports are unmoderated. Public copies could persist indefinitely. Avoid sharing sensitive locations or identifying photos. Each report requires a water center. Exact pins are optional. Photos are resized and re-encoded before posting.
+
+**Download stats** exports the current water or all waters as readable JSON. It includes catch counts, skunks, species, date, time, season, tackle, shared location and hourly air temperature, pressure, wind and weather if available. [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api) and recent forecasts are estimates. The planner uses these records to find up to eight matching reports and four shared catch pins. It compares water, proximity, time, season and weather and omits usernames, photos and comments from this context.
 
 ## AI and research
 
@@ -13,7 +23,7 @@ The guide works without a key, using a local question classifier, fishing rules 
 
 After connecting, ask a question or select the water and click **Research Spot**. The researcher looks for agency notices, shops, recent public Facebook posts, Reddit and fishing forums. Search coverage varies. There is no access to private groups or signed-in Facebook content. Check original sources, dates and locations. Results can contain mistakes. The next question on the same water includes the last research findings for context.
 
-AI picks from mapped candidate points (three per Pueblo water, or the point you placed elsewhere). The guide rejects unknown IDs. Select a numbered pin or its explanation to inspect the spot and update directions. Pins suggest fishing areas. Check property boundaries, park access and hazards in person.
+AI picks from mapped candidate points, including public catches, three per built-in Pueblo water and custom pins. The guide rejects unknown IDs. Select a numbered pin or its explanation to inspect the spot and update directions. Pins suggest fishing areas. Check property boundaries, park access and hazards in person.
 
 ## My Notes
 
@@ -35,10 +45,12 @@ Extract the ZIP and double-click **Start NathFish.cmd** with Python 3 installed,
 
 The scoring, ice, retrieve and boat rules live in [angler.rt](angler.rt) using [Rattle's Rust dialect](https://github.com/anthropics/rattle/blob/main/rattle/tests/dialect/README.md). [Anthropic's compiler](https://github.com/anthropics/rattle/tree/main/rattle) currently targets x86-64 Linux. This project builds the portable subset with rustc for WebAssembly. The build script substitutes the dialect header and exports functions with the C ABI. It has no AnTT proofs and has not been compiled with the native Rattle compiler. JavaScript handles the UI, APIs and optional companion.
 
-With Node 22+ and a current stable Rust toolchain:
+With Node 22+ and a current stable Rust toolchain, rebuild the checked-in browser bundle and scoring engine with the following commands.
 
 ```sh
 rustup target add wasm32-unknown-unknown
+npm ci
+npm run bundle
 node build.mjs
 node --test
 node stock.mjs

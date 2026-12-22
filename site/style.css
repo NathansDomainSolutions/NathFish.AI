@@ -165,3 +165,54 @@ h1{font-size:26px}
 .panel{box-shadow:none}
 #map{height:200px}
 }
+
+nav button{padding-inline:14px}
+.tools{margin:9px 0 15px;flex-wrap:wrap}
+.tools button{margin-bottom:4px}
+.inside,.post,#accountMessage{padding:15px 18px;overflow-wrap:anywhere}
+.inside p,.post p{margin:6px 0}
+.inside label,dialog label{display:block;margin:9px 0}
+.inside input,.inside select,dialog select{margin:4px 0;max-width:100%}
+#auth{max-width:630px}
+#auth form{margin-block:14px}
+#auth select,#postWater{width:100%}
+#stats .quick{margin:15px 0 10px;flex-wrap:wrap}
+#catchMap{height:clamp(285px,46vh,520px)}
+#picker{height:190px}
+#picker:after{content:'+';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1000;pointer-events:none;font:bold 32px monospace;color:#9e2416;text-shadow:1px 1px white,-1px -1px white}
+.total{display:grid;place-items:center;border-radius:50%;border:2px solid #fff;background:#275831;color:white;box-shadow:0 2px 5px #0007;font:bold 15px Verdana}
+#matches button{margin:4px}
+#community .filters,#community .bar,#community .coords,.post .row{flex-wrap:wrap}
+#mapQuery{flex:1;min-width:140px}
+#filter{max-width:48%}
+#postForm .row>label{flex:1;min-width:0}
+#postForm input{margin:3px 0}
+#postForm label{font-size:13px}
+#postForm p,#position,#network,#rating{font-size:12px}
+.public{background:#fff0ce;padding:8px}
+#postMessage,#accountMessage{color:#7b3305}
+#accountMessage:empty{display:none}
+.avatar{width:43px;height:43px;border:1px solid #837b60;object-fit:cover;vertical-align:middle}
+#identity{font:bold 22px Georgia}
+.post{border-bottom:1px solid #bcbfae}
+.post small,#identity small,.reply small{display:inline}
+.post>small{display:block;margin:0 0 5px}
+.post h3{font-size:19px;margin:6px 0}
+.reply{margin:10px 0 8px 14px;background:#f0f0e5;padding:9px;font-size:13px;overflow-wrap:anywhere}
+.photo{margin:6px;padding:2px}
+.photo img{width:132px;height:106px;margin:0;object-fit:cover}
+#lightbox{width:fit-content;max-width:96%}
+#fullPhoto{max-height:75vh;max-width:100%;margin-top:10px}
+@media(max-width:1050px){nav button{font-size:12px;padding-inline:7px}nav{flex-wrap:wrap}}
+@media(max-width:880px){nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button,nav button:last-child{margin:0;font-size:11px;padding:7px 1px}}
+@media(max-width:565px){#filter{max-width:100%;width:100%}.post{padding:10px}.post .row{font-size:12px}.avatar{width:30px;height:30px}.bar h2{font-size:13px}}
+
+
+#firstFind{display:flex;gap:8px;margin:8px 0}
+#firstFind button{min-width:100px}
+#welcome .title{padding-block:24px 14px}
+#welcome .title p{font-size:14px}
+#welcome .tools,#welcomeForum .tools{font-size:13px}
+#goForum{margin-left:10px}
+#notice{white-space:pre-line;overflow-wrap:anywhere}
+#catchMap,#picker{background:#aacdd6}

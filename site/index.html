@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.waterdata.usgs.gov https://dwr.state.co.us https://api.tidesandcurrents.noaa.gov https://api.groq.com http://127.0.0.1:8766; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' wss://relay.damus.io wss://relay.primal.net wss://relay.nostr.net wss://nos.lol https://api.open-meteo.com https://archive-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.waterdata.usgs.gov https://dwr.state.co.us https://api.tidesandcurrents.noaa.gov https://api.groq.com http://127.0.0.1:8766; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>NathFish.AI – Fishing Guide &amp; Local Conditions</title>
 <link rel="icon" href="icons/anchor.png">
 <link rel="stylesheet" href="vendor/leaflet.css">
@@ -20,27 +20,38 @@
 <nav aria-label="Main">
 <button id="home" class="current"><img src="icons/house.png" alt="">Fishing Guide</button>
 <button id="openMap"><img src="icons/map.png" alt="">Spot Map</button>
-<button data-open="stock"><img src="icons/table.png" alt="">Stocking Reports</button>
+<button id="forum"><img src="icons/comment.png" alt="">Forum</button><button data-open="stock"><img src="icons/table.png" alt="">Stocking</button>
 <button id="research"><img src="icons/map_magnify.png" alt="">Research Spot</button><button data-open="notes"><img src="icons/folder_page.png" alt="">My Notes<span id="count"></span></button>
-<button data-open="settings"><img src="icons/cog.png" alt="">AI Settings</button>
+<button id="account"><img src="icons/user.png" alt="">Account</button><button data-open="settings"><img src="icons/cog.png" alt="">AI Settings</button>
 </nav>
-<main>
+<main id="guidePage">
 <section class="ask">
 <div class="row">
 <h2>Ask NathFish</h2>
-<button class="link" id="location"><img src="icons/world.png" alt=""><span id="area">Pueblo, CO</span> ▾</button>
+<button class="link" id="location"><img src="icons/world.png" alt=""><span id="area">Choose area</span> ▾</button>
 </div>
-<form id="ask"><textarea rows="1" id="question" aria-label="Fishing question" placeholder="Ask a fishing question…" maxlength="650" required>Where should I fish tomorrow morning in Pueblo, CO?</textarea><button class="gold" id="submit">Ask Guide »</button></form>
+<form id="ask"><textarea rows="1" id="question" aria-label="Fishing question" placeholder="Where should I fish tomorrow morning?" maxlength="650" required></textarea><button class="gold" id="submit">Ask Guide »</button></form>
 <div class="links"><b>Try asking</b>
 <button class="link" data-q="What bait and tackle should I use?">Best bait to use</button>
 <button class="link" data-q="Which lakes were stocked recently?">Recent stocking</button>
 <button class="link" data-q="Is there ice? Should I bring an auger?">Ice conditions</button>
 <button class="link" data-open="notes"><img alt="" src="icons/page_white_add.png">Import notes</button></div>
 </section>
-<div id="notice" role="status">Checking conditions…</div>
+<div id="notice" role="status"></div>
 <div class="columns">
 <div>
-<section class="panel">
+<section class="panel" id="welcome">
+<div class="bar"><h2><img src="icons/world.png" alt="">Find a Fishing Spot</h2></div>
+<div class="title"><div><h3>Where are you fishing?</h3><p>Choose your water for a local fishing report.</p></div><img class="trout" alt="Rainbow trout" src="trout.png"></div>
+<div class="pad">
+<form id="firstFind"><input id="firstCity" aria-label="Search town or ZIP" placeholder="Enter a town or ZIP code" required maxlength="80"><button>Search »</button></form>
+<div class="tools row"><button class="link" id="near"><img src="icons/flag_red.png" alt="">Use my location</button><button class="link" id="pick"><img src="icons/map.png" alt="">Pick on map</button></div>
+<small id="locInfo">Location access is optional. Choose a spot on the map before requesting a forecast.</small>
+</div></section>
+<section class="panel" id="welcomeForum"><div class="bar"><h2><img src="icons/comment.png" alt="">Anglers’ Forum</h2></div>
+<div class="inside"><p>See what other anglers caught, how they fished and which waters they recommend.</p>
+<div class="tools"><button data-post="catch">Log a catch</button> <button data-post="trip">Report a trip</button> <button id="goForum" class="link">Browse forum »</button></div></div></section>
+<section class="panel" id="reportPanel" hidden>
 <div class="bar"><h2><img src="icons/star.png" alt="">Fishing Report</h2><button id="print"><img src="icons/printer.png" alt="">Print</button></div>
 <div class="filters">
 <select id="spot" aria-label="Fishing spot"><option value="all">Best spot near Pueblo</option></select>
@@ -55,18 +66,84 @@
 <section class="panel" id="mapPanel">
 <div class="bar"><h2><img alt="" src="icons/map.png">Fishing Spot Map</h2><button id="expand">Enlarge map</button></div>
 <div id="map" aria-label="Interactive fishing map"></div>
-<div class="coords"><button class="link" id="copy" title="Copy coordinates"></button><a id="directions" target="_blank" rel="noopener">Directions »</a></div>
+<div class="coords"><button class="link" id="publicMap">Catch map</button><button class="link" id="copy" title="Copy coordinates"></button><a id="directions" target="_blank" rel="noopener">Directions »</a></div>
 <div id="pins" hidden></div><div class="mapedit" hidden><input id="waterName" placeholder="Water name for research (optional)" maxlength="80" aria-label="Water name for research"><button id="pin" class="gold">Plan at map center</button> <select id="type" aria-label="Water type"><option value="1">Lake</option><option value="4">River</option><option value="2">Pond</option><option value="3">Coast</option></select><p>Pan to the crosshair over water. Verify public access before visiting.</p></div>
 </section>
-<section class="panel">
+<section class="panel" id="weatherPanel" hidden>
 <div class="bar"><h2><img alt="" src="icons/weather_sun.png">Local Conditions</h2><button id="refresh"><img src="icons/arrow_refresh.png" alt="">Refresh</button></div>
 <div id="conditions" class="pad">Loading forecast…</div>
 </section>
-<section class="panel"><div class="bar"><h2><img alt="" src="icons/book_open.png">Resources</h2></div>
+<section class="panel" id="resources" hidden><div class="bar"><h2><img alt="" src="icons/book_open.png">Resources</h2></div>
 <div class="resources"><a href="https://cpw.state.co.us/fishing">Colorado fishing regulations</a><a href="https://cpw.state.co.us/state-parks/lake-pueblo-state-park">Lake Pueblo closures &amp; access</a><a href="https://cpw.state.co.us/state-wildlife-areas/runyonfountain-lakes-swa">Runyon Lake access</a><a href="https://cpw.state.co.us/activities/fishing/learn-fish/ice-fishing">CPW ice safety</a><button class="link" data-open="about">How this guide works</button></div></section>
 </aside>
 </div>
 </main>
+<main id="community" hidden>
+<div class="row tools"><h2>Fishing Forum</h2><div>
+<button class="gold" data-post="catch">Log catch</button>
+<button data-post="trip">Report trip</button>
+<button data-post="review">Review spot</button></div></div>
+<section class="panel">
+<div class="bar"><h2><img src="icons/map.png" alt="">Community Catch Map</h2><button id="browse">All waters</button></div>
+<form id="mapSearch" class="filters"><input id="mapQuery" placeholder="Find a water or town" aria-label="Find water or town" required maxlength="80"><button>Find</button><select id="filter" aria-label="Forum water"></select></form>
+<div id="matches"></div><div id="catchMap" aria-label="Public catches by body of water"></div>
+<div class="coords"><span>Numbers show logged catches. Select a water to see public pins.</span><button id="planHere">Fish here »</button></div>
+</section>
+<section class="panel">
+<div class="bar"><h2 id="board">All waters</h2><button id="statsFile">Download stats</button><button id="sync">Refresh forum</button></div>
+<div class="filters"><select id="category" aria-label="Post type"><option value="">All posts</option><option value="catch">Catches</option><option value="trip">Trips</option><option value="review">Reviews</option></select><span id="rating"></span><span id="network" role="status"></span></div>
+<div id="posts"></div>
+</section>
+</main>
+<main id="profilePage" hidden>
+<section class="panel"><div class="bar"><h2><img alt="" src="icons/user.png">My Account</h2><button id="logout" hidden>Sign out</button></div>
+<div id="auth" class="inside">
+<h3>Join the fishing forum</h3>
+<p>Keep your catch log, trip stats and reviews together. Your username and a short account ID identify you. This browser saves an encrypted login. Download a backup to sign in on another device. There is no password reset.</p>
+<form id="login">
+<label id="savedLabel">Saved account<select id="saved"></select></label>
+<label id="usernameLabel">Username<input id="username" maxlength="28" autocomplete="username" required></label>
+<label>Password (at least 10 characters)<input id="password" type="password" minlength="10" maxlength="120" autocomplete="current-password" required></label>
+<button class="gold" id="enter">Create account</button>
+</form>
+<details><summary>Restore a backup</summary><p>Choose a NathFish backup and enter its password above.</p><input id="restore" type="file" accept=".json" aria-label="Account backup"></details>
+</div>
+<div id="profile" class="inside" hidden>
+<div class="row tools"><div id="identity"></div><button id="backup">Download account backup</button></div>
+<form id="avatarForm"><label>Profile picture <input type="file" required id="avatar" accept="image/png,image/jpeg,image/webp"></label> <button>Publish picture</button></form>
+<small>Profile pictures and posts are public. Anyone can copy them. Download your backup before clearing browser data.</small>
+<div id="stats"></div>
+<p>Success rate uses trip reports only. Include the full fish count in the trip or catch post. Use one format per catch to avoid duplicates.</p>
+<div class="tools"><button class="gold" data-post="catch">Log catch</button> <button data-post="trip">Report trip</button> <button data-post="review">Review spot</button></div>
+</div><p role="status" id="accountMessage"></p>
+</section>
+<section id="history" class="panel" hidden><div class="bar"><h2>My Posts &amp; Comments</h2></div><div id="mine"></div></section>
+</main>
+<dialog id="composer">
+<h2 id="formTitle">Log catch</h2>
+<form id="postForm">
+<div id="waterFields">
+<label>Water<select id="postWater"></select></label>
+<label id="newLabel">New water name<input id="newName" maxlength="80"></label>
+<div id="picker" aria-label="Choose water center or optional pin"></div>
+<p id="pickerInfo"></p><button id="setCenter" type="button">Set public water center</button>
+<label><input type="checkbox" id="exact"> Share an exact pin publicly at the crosshair</label>
+<div id="position"></div>
+<div class="row"><label>Date<input type="date" id="tripDate" required></label><label id="hourLabel">Local time<input type="time" id="tripHour"></label></div>
+<label id="gearLabel">Bait, gear &amp; technique<input id="gear" maxlength="160" placeholder="Copper spinner, slow retrieve"></label>
+<small id="weatherNote">Hourly air temperature, pressure, wind and weather will be estimated by Open-Meteo at your shared location and time, if available.</small>
+<label id="blankLabel"><input type="checkbox" id="skunk"> I got skunked (no fish caught)</label>
+<label id="starLabel">Rating<select id="stars"><option value="">Choose rating</option><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select></label>
+<div id="fishFields"><div class="row"><label>Species<input id="species" placeholder="Rainbow trout" maxlength="70"></label><label>Fish caught<input type="number" id="amount" min="1" max="999" value="1"></label></div>
+<div class="row"><label>Largest weight (lb)<input id="weight" type="number" min="0.01" max="10000" step="0.01"></label><label>Longest (in)<input id="length" type="number" min="0.01" max="10000" step="0.01"></label></div></div>
+<label>Photos (up to 3)<input type="file" multiple id="photos" accept="image/png,image/jpeg,image/webp"></label>
+</div>
+<label id="caption">Report<textarea id="postText" rows="3" maxlength="1400"></textarea></label>
+<p class="public">Public on Nostr relays. Photos, water names, shared locations and text may be copied permanently. Leave the exact pin off to share only the water.</p>
+<p role="status" id="postMessage"></p><button id="publish" class="gold">Publish publicly</button>
+</form>
+</dialog>
+<dialog id="lightbox"><h2>Catch photo</h2><img id="fullPhoto" alt="Angler upload"></dialog>
 <footer>NathFish.AI &nbsp; | &nbsp; <a href="https://github.com/NathansDomainSolutions/NathFish.AI">GitHub &amp; PC version</a> &nbsp; | &nbsp; <a href="https://open-meteo.com/">Weather by Open-Meteo</a> &nbsp; | &nbsp; <a href="icons/LICENSE.md">Silk icons by Mark James</a></footer>
 </div>
 <dialog id="settings"><h2>AI Settings</h2>
@@ -94,9 +171,9 @@
 <p>Notes stay in this tab until reload. The guide shows matching excerpts. Connected AI can interpret them. Remove sensitive information first.</p>
 <button class="gold" id="applyNotes">Use notes</button> <button id="clear">Clear notes</button></dialog>
 <dialog id="stock"><h2>Colorado Stocking Reports</h2><p>CPW lists catchable trout around 10 inches. Dates indicate when a report was added. Releases may be earlier in that week.</p><p id="stockDate"></p><input type="search" id="search" placeholder="Filter by water name" aria-label="Filter by water name"><div id="results"></div></dialog>
-<dialog id="places"><h2>Choose a fishing area</h2><p><button id="reset">Pueblo, CO • Compare three spots</button></p>
-<p>Elsewhere, find a town and pan to your own fishing spot. The guide uses the forecast at your pin. Local species, rules and stocking may be unknown.</p>
+<dialog id="places"><h2>Choose a fishing area</h2>
+<p>Find a town and pan to your fishing spot. The guide uses the forecast at your pin. Local species, rules and stocking may be unknown.</p>
 <form id="find"><input id="city" required placeholder="Town or ZIP code" aria-label="Town or ZIP code" maxlength="100"><button>Search</button></form>
-<div id="towns"></div></dialog>
+<div id="towns"></div><button id="reset" hidden>Compare three Pueblo fishing spots</button><button id="mapChoice">Choose on map</button></dialog>
 <dialog id="about"><h2>How this guide works</h2><p>The planner ranks two-hour daylight windows using wind, gusts, light, precipitation, air temperature, recent cold and available water data. Times are local to the fishing spot. Recommendations are estimates, never catch probabilities.</p><p>Forecasts refresh every 15 minutes while visible. Gauge readings older than six hours are omitted. Lake temperature, depth, weeds, fish sizes and snags are not measured here. Map pins suggest places to scout and do not establish access. Tides use a nearby NOAA prediction station for coastal pins only.</p><p>Always check local licenses, closures, weather and water conditions. Never rely on an app for ice safety. AI answers may be wrong.</p><p>Sources include <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://waterdata.usgs.gov/monitoring-location/USGS-07099400/">USGS</a>, <a href="https://dwr.state.co.us/Tools/StationsLite/ARKPUECO">Colorado DWR</a>, <a href="https://tidesandcurrents.noaa.gov/">NOAA</a>, <a href="https://cpw.state.co.us/fishing">Colorado Parks &amp; Wildlife</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p></dialog>
 </body></html>

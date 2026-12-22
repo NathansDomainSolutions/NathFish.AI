@@ -1,5 +1,6 @@
 import {classify,localAnswer} from './questions.mjs'
 import {bridge,parseAnswer} from './ai.mjs'
+import {initForum,catchContext} from './forum.mjs'
 import {pueblo,clock,dateLabel,request,advice,plan,stockURL,relevantNotes} from './guide.mjs'
 import {askAI,json,gauges,forecast,tideTable} from './data.mjs'
 
@@ -13,8 +14,8 @@ const stamp=(d,zone)=>new Date(d).toLocaleTimeString('en-US',{timeZone:zone,hour
 const tabs=['Game plan','Bait & tackle','Fish & stocking','Access & ice']
 const initial=$('question').value
 const engine=WebAssembly.instantiateStreaming(fetch('angler.wasm')).then(w=>w.instance.exports)
-let spots=pueblo, data, stock, tides=[], current, guide, target, active=0, day=1, key='', notes='', share=false
-let requestID=0, pending, question='', selected='all', fetched, area='Pueblo, CO', pairing='', options=[],researchNotes=''
+let spots=[], data, stock, tides=[], current, guide, target, active=0, day=1, key='', notes='', share=false
+let requestID=0, pending, question='', selected='all', fetched, area='', pairing='', options=[],researchNotes=''
 
 for(const modal of document.querySelectorAll('dialog')){
   const close=document.createElement('button')
@@ -104,10 +105,10 @@ function stockTable(){
 }
 $('search').oninput=stockTable
 
-const map=L.map('map',{scrollWheelZoom:false}).setView(pueblo[0].pin,14)
+const map=L.map('map',{scrollWheelZoom:false}).setView([39,-97],3)
 map.attributionControl.setPrefix(false)
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map)
-const marker=L.marker(pueblo[0].pin,{icon:L.divIcon({className:'pin',html:'<div class="marker"></div>',iconSize:[28,32],iconAnchor:[14,32],tooltipAnchor:[0,-32]})}).addTo(map)
+const marker=L.marker([0,0],{icon:L.divIcon({className:'pin',html:'<div class="marker"></div>',iconSize:[28,32],iconAnchor:[14,32],tooltipAnchor:[0,-32]})})
 const extra=L.layerGroup().addTo(map)
 function mapPicks(pins){
   if(!pins.length) return
@@ -140,7 +141,29 @@ function locate(spot){
   $('copy').textContent=spot.pin.join(', ')
   $('directions').href='https://www.google.com/maps/dir/?api=1&destination='+spot.pin
 }
-locate(pueblo[0])
+$('directions').hidden=true
+$('near').onclick=()=>{
+  $('locInfo').textContent='Waiting for your location…'
+  const fail=()=>$('locInfo').textContent='Location unavailable. Search a town or choose a point on the map.'
+  if(!navigator.geolocation) return fail()
+  navigator.geolocation.getCurrentPosition(({coords})=>{
+    $('locInfo').textContent='Pan to the water you want to fish.'
+    expand(true)
+    map.setView([coords.latitude,coords.longitude],13,{animate:false})
+  },fail,{timeout:9000})
+}
+$('firstFind').onsubmit=e=>{e.preventDefault();searchTown($('firstCity').value)}
+function searchTown(city){
+  $('city').value=city
+  $('places').showModal()
+  $('find').requestSubmit()
+}
+$('pick').onclick=$('mapChoice').onclick=()=>{$('places').close();expand(true)}
+$('goForum').onclick=()=>$('forum').click()
+map.on('click',e=>{
+  if(!$('mapPanel').classList.contains('large')) expand(true)
+  map.setView(e.latlng,Math.min(17,Math.max(map.getZoom(),Math.min(map.getZoom()+4,13))))
+})
 $('copy').onclick=async()=>{
   const str=$('copy').textContent
   try{
@@ -162,11 +185,16 @@ function expand(open){
   }
   $('expand').focus({preventScroll:true})
 }
-$('openMap').onclick=()=>expand(true)
+initForum((coords,name)=>{
+  $('waterName').value=name||''
+  expand(true)
+  map.setView(coords,16,{animate:false})
+})
 $('expand').onclick=()=>expand(!$('mapPanel').classList.contains('large'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('mapPanel').classList.contains('large')) expand(false)})
 $('find').onsubmit=async e=>{
   e.preventDefault()
+  $('reset').hidden=!/\bpueblo\b|^8100[1-9]/i.test($('city').value)
   $('towns').textContent='Looking up towns…'
   try{
     const result=await json('https://geocoding-api.open-meteo.com/v1/search?count=8&name='+encodeURIComponent($('city').value.trim().split(',')[0]))
@@ -175,6 +203,7 @@ $('find').onsubmit=async e=>{
       const btn=document.createElement('button')
       btn.textContent=[r.name,r.admin1,r.country_code].filter(Boolean).join(', ')
       btn.onclick=()=>{
+        if(r.name==='Pueblo'&&r.admin1==='Colorado'){ $('reset').click();return }
         town=r.name
         $('places').close()
         expand(true)
@@ -190,18 +219,22 @@ $('pin').onclick=()=>{
   spots=[{kind:+$('type').value,pin:[+center.lat.toFixed(5),+center.wrap().lng.toFixed(5)],name:$('waterName').value.trim()||area,place:'Your map pin • Verify access',target:'Local fish',species:'Unknown at this pin',access:'Check ownership, access and local fishing rules.'}]
   $('waterName').value=''
   expand(false)
-  $('question').value='How should I fish this spot tomorrow morning?'
+  if(!question) $('question').value=''
   reset()
 }
-$('home').onclick=$('reset').onclick=()=>{
+$('reset').onclick=()=>{
   area='Pueblo, CO'
   spots=pueblo
-  $('question').value=initial
   $('places').close()
   reset()
   window.scrollTo(0,0)
 }
-function reset(){
+async function reset(){
+  pending?.abort()
+  const resume=question && question===$('question').value.trim()
+  $('welcome').hidden=$('welcomeForum').hidden=true
+  $('directions').hidden=$('reportPanel').hidden=$('weatherPanel').hidden=false
+  $('resources').hidden=spots!==pueblo
   researchNotes=''
   selected='all'
   target=null
@@ -218,7 +251,8 @@ function reset(){
   $('other').hidden=true
   $('report').innerHTML='<p class="pad">Comparing fishing windows…</p>'
   $('conditions').textContent='Loading forecast…'
-  load()
+  await load()
+  if(resume && data) ask(false)
 }
 async function load(){
   const id=++requestID
@@ -245,7 +279,7 @@ async function load(){
   }finally{if(id===requestID) $('refresh').disabled=false}
 }
 $('refresh').onclick=load
-setInterval(()=>{if(!document.hidden && !pending && !$('mapPanel').classList.contains('large')) load()},900000)
+setInterval(()=>{if(spots.length && !document.hidden && !pending && !$('mapPanel').classList.contains('large')) load()},900000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden && fetched && Date.now()-fetched>900000) load()})
 
 function render(){
@@ -265,7 +299,7 @@ function render(){
     const s=p.spot
     return [[s.place,...s.pin],...(s.more||[])].map(([place,lat,lon],i)=>({
       id:String(s.kind)+String.fromCharCode(97+i),name:s.name,pin:[lat,lon],place,window:clock(p.best.hour)+' to '+clock(p.best.end),
-      wind:p.best.wind,air:p.best.air,species:s.species,water:p.water,flow:p.flow,stock:p.stock
+      hour:p.best.hour,pressure:p.best.pressure,wind:p.best.wind,air:p.best.air,species:s.species,water:p.water,flow:p.flow,stock:p.stock
     }))
   })
   const {spot:s,best:b}=current
@@ -352,6 +386,29 @@ $('ask').onsubmit=e=>{
   ask(false)
 }
 async function ask(research){
+  if(!research){
+    question=$('question').value.trim()
+    if(!question) return
+    if(spots!==pueblo && /\bpueblo\b|\brunyon lake\b/i.test(question)){
+      $('reset').hidden=false
+      $('reset').click()
+      return
+    }
+  }
+  if(!spots.length){
+    const place=question.match(/\b(?:in|near|around)\s+([a-z .'-]{3,40})/i)?.[1]?.trim().split(/ tomorrow| today| this | next | on /i)[0]
+    if(place && !/near me|^me$/.test(place)) searchTown(place)
+    else if(!research && /stock/i.test(question)) $('stock').showModal()
+    else if(!research && (key||pairing||['knots','habits','release'].includes(classify(question.toLowerCase()))) && !/where|tomorrow|today|near me/i.test(question)){
+      const fallback=localAnswer(classify(question.toLowerCase()),{tides:[]},{},[],question.toLowerCase())
+      $('notice').textContent='Consulting the guide…'
+      try{
+        const text=await askAI(key,pairing,{question,research:false,spot:'General question, no location set',pins:[],notes:share?notes.slice(0,5000):''},AbortSignal.timeout(115000))
+        $('notice').textContent=text?parseAnswer(text,[]).answer:fallback
+      }catch{$('notice').textContent='Could not generate an answer. Check AI Settings.'}
+    }else $('places').showModal()
+    return
+  }
   if(research && !pairing && !key){
     $('settings').showModal()
     return
@@ -386,9 +443,17 @@ async function ask(research){
   answer.hidden=false
   const parts=relevantNotes(notes,question,s)
   const nearby=spots===pueblo?stock?.reports.filter(r=>/runyon|pueblo|arkansas/i.test(r.name))||[]:[]
+  const candidateList=research?options.filter(c=>c.name===s.name):options
+  const logs=catchContext(candidateList,p.date)
+  const candidates=[...candidateList,...logs.newPins]
   const local=localAnswer(topic,p,g,nearby,q)
   const fallback=msg=>{
     answer.innerHTML='<b>Field guide</b> '+esc(local)+(parts?'<p><b>From your notes (unverified)</b> '+esc(parts.slice(0,300))+'</p>':'')
+    if(logs.reports.length){
+      const r=logs.reports[0]
+      answer.append(document.createElement('br'),'Similar log • '+r.water+' '+r.date+' at '+r.localTime+' • '+r.fish+' caught. '+r.tackle)
+      if(logs.newPins.length) mapPicks(logs.newPins.map(c=>({...c,why:'Public catch under similar conditions. Verify access.'})))
+    }
     const btn=document.createElement('button')
     btn.className='link'
     btn.textContent='AI settings'
@@ -406,9 +471,8 @@ async function ask(research){
   cancel.onclick=()=>{controller.abort();answer.textContent='Request canceled.'}
   answer.append(' ',cancel)
   if(research) answer.scrollIntoView({block:'nearest'})
-  const candidates=research?options.filter(c=>c.name===s.name):options
   const context={question,location:area,requestedSpecies:target,spot:s,date:p.date,period:spec.period,window:p.best,waterF:p.water,flowCfs:p.flow,guide:g,
-    research,pins:candidates,priorReports:!research && researchNotes.name===s.name?researchNotes.sources:[],
+    research,pins:candidates,anglerReports:logs.reports,priorReports:!research && researchNotes.name===s.name?researchNotes.sources:[],
     nearbyStock:nearby,
     tides:p.tides.filter(t=>t.date===p.date),notes:!research && ((!key&&!pairing)||share)?parts:''}
   try{
@@ -448,4 +512,4 @@ async function ask(research){
     if(pending===controller){pending=null;$('research').disabled=$('submit').disabled=false}
   }
 }
-reset()
+json('stock.json').then(s=>{stock=s;stockTable()}).catch(stockTable)

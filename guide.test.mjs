@@ -53,3 +53,42 @@ test('local companion checks site and per-launch pairing before calling AI',asyn
   assert.equal((await post(site,'bad')).status,403)
   assert.equal((await post(site,'test')).status,200)
 })
+
+import {generateSecretKey,getPublicKey,encrypt,decrypt,finalizeEvent} from './site/vendor/nostr.mjs'
+import {kind,group,decode,summary,rating,waters} from './site/community.mjs'
+import {statistics,similar} from './site/stats.mjs'
+const trip={user:'Fixture',water:waters[2],pin:[38.253,-104.5994],date:'2025-12-12',hour:'08:05',gear:'silver spoon',skunk:false,
+  weather:{airF:40,pressureHPa:1007,windMph:7,code:3},species:'Trout',amount:4,photos:[],text:'',type:'trip'}
+test('account password restores identity and signed reports survive a relay round trip',()=>{
+  const key=generateSecretKey()
+  const restored=decrypt(encrypt(key,'example only'),'example only')
+  assert.equal(getPublicKey(restored),getPublicKey(key))
+  const sign=payload=>finalizeEvent({kind,created_at:Math.floor(Date.now()/1000),tags:[['t',group]],content:JSON.stringify(payload)},restored)
+  const received=JSON.parse(JSON.stringify(sign(trip)))
+  assert.equal(decode(received).pub,getPublicKey(key))
+  const tampered=JSON.parse(JSON.stringify(received))
+  tampered.content='{}'
+  assert.equal(decode(tampered),null)
+  for(const bad of [{pin:[123,0]},{amount:-3},{photos:['data:text/html,x']},{type:'review',stars:9},{hour:'99:99'}]){
+    assert.equal(decode(sign({...trip,...bad})),null)
+  }
+  assert.equal(decode(sign({user:'Test',parent:received.id,type:'comment',text:'Which spoon?',photos:[]})).parent,received.id)
+})
+test('trip success excludes catch-only posts and reviews use the latest vote',()=>{
+  const logs=[trip,{...trip,skunk:true},{...trip,type:'catch',amount:2}]
+  assert.equal(summary(logs).rate,'50%')
+  assert.equal(summary(logs).catches,6)
+  assert.equal(summary(logs).skunks,1)
+  assert.equal(rating([{type:'review',pub:'a',time:1,stars:1},{type:'review',pub:'a',time:2,stars:5},{type:'review',pub:'b',time:2,stars:3}]),'4.0 / 5 (2)')
+})
+test('AI matches water, season and weather and only maps opt-in successful pins',()=>{
+  const logs=statistics([{...trip,date:'2025-06-01',pin:null},trip,{...trip,skunk:true},{...trip,water:waters[0]}])
+  const matches=similar(logs.reports,[{name:trip.water.name,pin:trip.pin,hour:8,wind:6,pressure:1008,air:42}],'2026-12-16')
+  assert.equal(matches.reports.length,3)
+  assert.equal(matches.reports[0].season,'Winter')
+  assert.equal(matches.reports[1].fish,0)
+  assert.equal(matches.reports[2].precision,'water center')
+  assert.deepEqual(matches.newPins.map(p=>p.pin),[trip.pin])
+  assert.equal(logs.reports[0].weather.sky,'Overcast')
+  assert.ok(!JSON.stringify(logs).includes('Fixture'))
+})
