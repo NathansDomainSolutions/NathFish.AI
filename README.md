@@ -26,7 +26,7 @@ Shared posts are signed with [nostr-tools](site/vendor/nostr-licenses.txt) and s
 
 ## AI and research
 
-The guide works without a key, using a local question classifier, fishing rules and live data. A compatible browser with an already available on-device LanguageModel can also answer. For conversational AI and public web research, choose either option below.
+The guide works without a key. **Instant guide mode** answers common questions from the live forecast, the score breakdown, local notes and stocking data. A compatible browser with an already available on-device LanguageModel can also try questions the guide does not recognize. For conversational AI and public web research, choose either option below.
 
 * **Gemini on Windows** — Extract the ZIP. Install [Node.js 22 or newer](https://nodejs.org/) and [Google Antigravity CLI](https://antigravity.google/docs/install/?tab=cli). Run **Connect Gemini.cmd**. The official CLI handles Google login. Leave the window open, open **AI settings** on the website, paste the private pairing code and choose **Pair Gemini**. If prompted, allow the site to connect to your local network. If the browser blocks loopback access, use the PC version below. Closing the console ends pairing. Never share the code.
 * **Any browser** — Paste your own [Groq key](https://console.groq.com/keys) under **AI settings**. It is forgotten on reload unless you tick **Remember this key**, which stores it unencrypted in that browser. The free plan has [rate limits](https://console.groq.com/docs/rate-limits). Requests use your provider quota. Paid accounts can incur charges.

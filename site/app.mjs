@@ -1,8 +1,8 @@
-import {classify,localAnswer,generalAnswer} from './questions.mjs'
+import {classify,hazards,localAnswer,generalAnswer} from './questions.mjs'
 import {bridge,parseAnswer} from './ai.mjs'
 import {initForum,catchContext,compose,openReports,allPosts} from './forum.mjs'
 import {coastalPanel} from './marine.mjs'
-import {pueblo,clock,dateLabel,request,advice,plan,stockURL,relevantNotes} from './guide.mjs'
+import {pueblo,clock,dateLabel,request,advice,breakdown,plan,stockURL,relevantNotes} from './guide.mjs'
 import {inLine,askAI,json,forecast,tideTable} from './data.mjs'
 import {map,setupMap,dock,highlight,pick} from './map.mjs'
 import {nearby,toSpot,states,km,kindName} from './waters.mjs'
@@ -22,7 +22,7 @@ const store={
 }
 const tabs=['Where to cast','Bait & tackle','Fish','Access & ice']
 let regional=()=>null, queued=''
-let spots=[], data, stock, tides=[], current, guide, target, active=0, day=0, key=store.get('key')||'', notes=store.get('notes')||'', share=!!store.get('share')
+let spots=[], data, stock, tides=[], current, guide, target, quarry='', active=0, day=0, key=store.get('key')||'', notes=store.get('notes')||'', share=!!store.get('share')
 let requestID=0, pending, question='', selected='all', fetched, area='', pairing='', options=[],researchNotes=''
 const colorado=()=>(current?.spot||spots[+selected||0])?.state==='CO'
 const home=()=>spots.some(s=>s.more)
@@ -92,6 +92,7 @@ $('pair').onsubmit=async e=>{
   }catch{$('mode').textContent='Pairing failed. Check the code and allow local network access for this site, or use the PC version.'}
 }
 async function mode(){
+  $('aiState').innerHTML=pairing?'Gemini connected':key?'Groq AI connected':'Instant guide mode · <u>Connect free Groq key for open-ended AI</u>'
   let native=false
   try{native=globalThis.LanguageModel && await LanguageModel.availability()==='available'}catch{}
   $('mode').textContent=pairing?'Connected to Gemini on this PC.':key?'Connected to Groq.':native?'Using your browser’s built-in AI. Connect Groq or Gemini to search the web.':'You don’t need AI to use NathFish. The built-in guide answers common questions. Connecting AI adds open-ended answers and web research.'
@@ -305,9 +306,18 @@ function resources(){
   chips()
 }
 function chips(){
-  const planned=spots.length>0
-  const list=[['Best time to go','What time should I fish?'],['What to throw','What bait and tackle should I use?'],...planned?[['Where to cast','Where should I cast?']]:[['Tie a knot','How do I tie a fishing knot?']],
-    ...colorado()?[['Recent stocking','Which lakes were stocked recently?']]:[],['Ice','Is there ice? Should I bring an auger?'],['Release a fish','How do I release a fish safely?']]
+  const p=data && current,tackle='What bait and rig should I use?'
+  const list=[]
+  if(p){
+    const risk=hazards(p),cast=['Where to cast','Where should I cast?']
+    const when=day===0?'right now':day===1?'for tomorrow':'for '+dateLabel(p.date).split(',')[0]
+    list.push(['Best '+(/^any/i.test(quarry)?'':quarry.toLowerCase()+' ')+'bait & rig '+when,tackle],
+      p.best?['Why this time window?','Why this time window?']:['Why no window?','Why is there no good window?'],
+      colorado()?['Recent stocking','Any recent stocking here?']:p.spot.kind===3?['Tide times','When are high and low tide?']:cast)
+    if(risk.cold||risk.windy) list.push(p.ice>0?[risk.windy?'Ice & wind safety':'Ice safety',risk.windy?'Are ice and wind a safety risk?':'Is ice a safety risk?']:
+      [risk.windy?risk.cold?'Cold & wind safety':'Wind safety':'Cold safety','Is it safe with this wind and cold?'])
+    else if(!list.includes(cast)) list.push(cast)
+  }else list.push(['Best bait & rig right now',tackle],['Best time to go','What time should I fish?'],['Tie a knot','How do I tie a fishing knot?'],['Release a fish','How do I release a fish safely?'])
   $('chips').replaceChildren(...list.map(([label,q])=>{
     const b=document.createElement('button')
     b.textContent=label
@@ -399,6 +409,7 @@ function render(){
   const listed=s.species.toLowerCase().includes(target)
   if(s.more && target && !listed) $('notice').textContent='No verified '+target+' listing here. Showing the usual target.'
   const fish=target && (!s.more || listed)?target[0].toUpperCase()+target.slice(1):s.target
+  quarry=fish
   guide=advice(current,fish)
   $('fish').value=[...$('fish').options].some(o=>o.value===target)?target:''
   $('bigScore').className='score big '+(over(current)?'over':tone(n))
@@ -524,6 +535,7 @@ $('ask').onsubmit=e=>{
   e.preventDefault()
   ask(false)
 }
+const layout=a=>typeof a==='string'?esc(a):'<b>'+esc(a.title)+'</b>'+a.rows.map(r=>line(...r)).join('')+(a.table?table(a.table):'')
 const upgrade=msg=>{
   const small=document.createElement('small'),btn=document.createElement('button')
   btn.className='link'
@@ -545,6 +557,9 @@ async function askAnywhere(q){
     $('notice').textContent='We couldn’t find “'+place+'”. Search for a nearby town above.'
     return
   }
+  return general(q,'Pick a water above for a local answer.')
+}
+async function general(q,msg){
   const answer=$('answer'),topic=classify(q)
   answer.hidden=false
   answer.textContent='Thinking…'
@@ -554,7 +569,7 @@ async function askAnywhere(q){
     if(reply) text=parseAnswer(reply,[]).answer
   }catch{}
   answer.textContent=text||generalAnswer(topic,q,new Date().getMonth(),stock)
-  answer.append(upgrade('Pick a water above for a local answer.'))
+  answer.append(upgrade(msg))
 }
 async function ask(research){
   if(!research){
@@ -563,12 +578,9 @@ async function ask(research){
     if(!home() && /\bpueblo\b|\brunyon lake\b/i.test(question)) return openArea({name:'Pueblo',state:'CO',pin:[38.2545,-104.6091]},question)
     if(!spots.length) return askAnywhere(question.toLowerCase())
   }
-  if(research && !pairing && !key){
-    $('settings').showModal()
-    $('mode').textContent='Searching the web for recent reports needs a connected AI. Everything else works without one.'
-    return
-  }
+  const cloud=!!(key||pairing)
   if(!spots.length){$('notice').textContent='Pick a water first, then search for recent reports.';$('welcome').scrollIntoView();return}
+  if(!data && !cloud) return general(research?'recent stocking':question.toLowerCase(),'This is general advice until the forecast for your spot loads.')
   if(!data){$('notice').textContent='The forecast is still loading. Try again in a moment.';return}
   question=research?'Research recent fishing reports, access and fishing methods for '+current.spot.name+' near '+area+'.':question
   const q=question.toLowerCase()
@@ -587,8 +599,8 @@ async function ask(research){
     if(at>=0) selected=String(at)
   }else if(!research && (/where should i (fish|go)|best place|best spot|which (lake|spot)/.test(q)||home() && spec.target)) selected='all'
   if(!research && spec.target) target=spec.target
-  const topic=classify(q)
-  active=({ice:3,boat:3,fish:2,tackle:1})[topic]??0
+  const topic=research && !cloud?'fish':classify(q)
+  active=({ice:3,safety:3,boat:3,fish:2,tackle:1})[topic]??0
   $('notice').textContent=''
   render()
   const p=current,s=p.spot,g=guide
@@ -600,16 +612,19 @@ async function ask(research){
   const logs=catchContext(candidateList,p.date)
   const candidates=[...candidateList,...logs.newPins]
   const mrip=regional(q)
-  const local=mrip && (topic==='fish'||/noaa|mrip/.test(q))?'NOAA marine survey • '+mrip.scope+' '+mrip.periods[0].period+' • '+mrip.periods[0].estimates.map(c=>c.species+' ≈ '+c.fish.toLocaleString('en-US')).join(', '):localAnswer(topic,p,g,stocked,q)
+  const local=mrip && (topic==='fish'||/noaa|mrip/.test(q))?'NOAA marine survey • '+mrip.scope+' '+mrip.periods[0].period+' • '+mrip.periods[0].estimates.map(c=>c.species+' ≈ '+c.fish.toLocaleString('en-US')).join(', '):localAnswer(topic,p,g,stocked,research?'stocking':q,{fish:quarry,score:points(p),parts:breakdown(data.rules,p)})
   const fallback=msg=>{
-    answer.innerHTML=esc(local)+(parts?'<p><b>From your notes (unverified)</b> '+esc(parts.slice(0,300))+'</p>':'')
+    answer.innerHTML=layout(local)+(parts?'<p><b>From your notes (unverified)</b> '+esc(parts.slice(0,300))+'</p>':'')
     if(logs.reports.length){
       const r=logs.reports[0]
       answer.append(document.createElement('br'),'Similar log • '+r.water+' '+r.date+' at '+r.localTime+' • '+r.fish+' caught. '+r.tackle)
       if(logs.newPins.length) mapPicks(logs.newPins.map(c=>({...c,why:'Public catch under similar conditions. Verify access.'})))
     }
-    answer.append(upgrade(msg))
+    if(msg) answer.append(upgrade(msg))
   }
+  // Without a cloud key, only questions the guide can't place go to the browser's own AI.
+  if(!cloud && research) return fallback('Searching the web for recent reports needs connected AI. This is what the guide has on file.')
+  if(!cloud && topic!=='unknown') return fallback('')
   const controller=new AbortController()
   pending=controller
   $('research').disabled=$('submit').disabled=true

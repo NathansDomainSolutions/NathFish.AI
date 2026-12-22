@@ -91,6 +91,29 @@ export function plan(engine, spot, data, day, period, stock, now, tides=[]){
     pace:best && engine.pace(water??999,best.air,best.wind,best.cloud)}
 }
 
+// Adds the window's real inputs to the scoring engine one at a time, so the parts always total the score shown.
+export function breakdown(engine,p){
+  const {spot:{kind},best:b,dawn,dusk}=p
+  if(!b) return []
+  const parts=new Map(),add=(name,n)=>parts.set(name,(parts.get(name)||0)+n/2)
+  for(const r of p.rows.filter(r=>r.hour===b.hour || r.hour===b.hour+1)){
+    // 45°F, calm and dry at midday earns no bonus or penalty in angler.rt.
+    const x={minutes:Math.round((dawn+dusk)/2),air:45,wind:0,gust:0,rain:0,cloud:0,ice:0,stocked:0,water:999}
+    const rank=()=>engine.rank(kind,x.minutes,dawn,dusk,x.air,x.wind,x.gust,x.rain,0,x.cloud,x.ice,x.stocked,x.water,0)
+    let last=rank()
+    add('Starting score',last)
+    for(const [name,real] of [['Time of day',{minutes:r.hour*60+30}],['Cloud cover',{cloud:r.cloud}],['Air temperature',{air:r.air}],['Water temperature',{water:p.water??999}],
+      ['Wind and gusts',{wind:r.wind,gust:r.gust}],['Rain chance',{rain:r.rain}],['Recent stocking',{stocked:p.stocked?1:0}],['Freezing risk',{ice:p.ice}]]){
+      Object.assign(x,real)
+      const now=rank()
+      add(name,now-last)
+      last=now
+    }
+    add('Moving tide',r.score-last)
+  }
+  return [...parts].filter(([,n])=>n)
+}
+
 export function advice(p, target){
   const {spot:s,best:b,ice,water,flow,pace}=p
   const river=s.kind===0 || s.kind===4, sea=s.kind===3

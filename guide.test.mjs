@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
-import {pueblo,request,plan,advice,sunriseBearing,relevantNotes} from './site/guide.mjs'
-import {classify} from './site/questions.mjs'
+import {readFileSync,readdirSync} from 'node:fs'
+import {pueblo,request,plan,advice,breakdown,sunriseBearing,relevantNotes} from './site/guide.mjs'
+import {classify,hazards,localAnswer,generalAnswer} from './site/questions.mjs'
 import {parseAnswer} from './site/ai.mjs'
 import {companion} from './companion.mjs'
 const {instance:{exports:rules}}=await WebAssembly.instantiate(readFileSync('site/angler.wasm'))
@@ -179,4 +179,54 @@ test('angler rank counts private and shared trips once',()=>{
   const top=standing(many(100,12,15,4))
   assert.deepEqual([top.now.name,top.next,top.progress],['Master Angler',undefined,100])
   ranks.slice(1).forEach((r,i)=>assert.ok(rankStats.every(k=>r[k]>ranks[i][k])))
+})
+
+test('score breakdown totals the shown score for every water type and condition',()=>{
+  const {weather}=structuredClone(data)
+  weather.hourly.temperature_2m=hourly.time.map((_,i)=>20+i*7%75)
+  weather.hourly.wind_speed_10m=hourly.time.map((_,i)=>i*5%22)
+  weather.hourly.wind_gusts_10m=hourly.time.map((_,i)=>i*3%33)
+  weather.hourly.cloud_cover=hourly.time.map((_,i)=>i*31%100)
+  weather.hourly.precipitation_probability=hourly.time.map((_,i)=>i*17%100)
+  let seen=0,tide=0
+  for(const kind of [0,1,2,3,4]) for(const set of [data.weather,weather]) for(let day=0;day<6;day++){
+    const tides=kind===3?[{date:dates[day+3],minutes:480,type:'H'},{date:dates[day+3],minutes:840,type:'L'}]:[]
+    const p=plan(rules,{...pueblo[0],kind},{weather:set,water:46},day,'All day',{date:'2026-12-20'},0,tides)
+    if(!p.best) continue
+    const parts=breakdown(rules,p)
+    seen++
+    tide+=parts.some(([name])=>name==='Moving tide')
+    assert.equal(parts.reduce((n,[,x])=>n+x,0),p.best.score/2)
+  }
+  assert.ok(seen>40 && tide>0)
+  assert.deepEqual(breakdown(rules,plan(rules,pueblo[0],{...data,water:71},1,'All day')),[])
+})
+test('instant guide answers every chip and topic without AI',()=>{
+  const chips={'What bait and rig should I use?':'tackle','Why this time window?':'why','Why is there no good window?':'why','Any recent stocking here?':'fish','When are high and low tide?':'tide',
+    'Where should I cast?':'cast','Are ice and wind a safety risk?':'ice','Is ice a safety risk?':'ice','Is it safe with this wind and cold?':'safety','What time should I fish?':'spot','How do I tie a fishing knot?':'knots','How do I release a fish safely?':'release'}
+  for(const [q,topic] of Object.entries(chips)){
+    assert.equal(classify(q.toLowerCase()),topic,q)
+    // A chip must not move the angler to another day, period, water or species.
+    assert.deepEqual(request(q,dates.slice(3),2,'Morning'),{day:2,period:'Morning',kind:null,target:undefined})
+  }
+  assert.equal(classify('why do fish bite in the morning'),'habits')
+  for(const [q,topic] of Object.entries({'what bait':'tackle','how do i catch bass':'tackle','what are they biting on':'tackle','what lure should i use':'tackle','best time to fish':'spot','is it windy':'weather','how is the weather':'weather','how deep should i fish':'cast','are there weeds':'cover','can i bring a kayak':'boat','is it safe to go out':'ice','why is the score so low':'why','what fish are in here':'fish','what is the meaning of life':'unknown'})) assert.equal(classify(q),topic,q)
+  const topics=['spot','schedule','tackle','cast','cover','boat','ice','safety','fish','weather','tide','knots','release','habits','why','unknown']
+  const windy=structuredClone(data)
+  windy.weather.hourly.wind_gusts_10m=hourly.time.map(()=>40)
+  for(const set of [data,windy]) for(const spot of [...pueblo.map(s=>({...s,state:'CO'})),{...pueblo[0],kind:3,state:'NJ',stock:undefined}]){
+    const p=plan(rules,spot,set,1,'All day',null,0),g=advice(p,'Walleye')
+    for(const topic of topics) for(const q of ['','stock']){
+      const text=JSON.stringify(localAnswer(topic,p,g,[{name:'Runyon Lake',date:'2026-12-04'}],q,{fish:'Walleye',score:50,parts:breakdown(rules,p)}))
+      assert.ok(text.length>40 && !/undefined|NaN|null|Infinity/.test(text),topic+text)
+    }
+  }
+  for(const topic of topics) assert.ok(generalAnswer(topic,'',0,null).length>40)
+  const p=plan(rules,pueblo[2],windy,1,'All day')
+  assert.ok(hazards(p).windy && hazards(p).cold)
+  assert.match(JSON.stringify(localAnswer('why',p,advice(p,'Bass'),[],'')),/gusts up to 40 mph/)
+})
+test('offline shell lists every module the page needs',()=>{
+  const shell=readFileSync('site/sw.js','utf8')
+  for(const name of readdirSync('site').filter(n=>n.endsWith('.mjs'))) assert.ok(shell.includes("'"+name+"'"),name)
 })

@@ -133,6 +133,9 @@ body:not(.planned) .columns{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chips button{border-radius:22px;padding-inline:15px;font-weight:500;background:#e6eee8;border-color:transparent}
 .chips button:hover{border-color:var(--teal)}
+.pill{display:inline-block;min-height:32px;margin-top:10px;padding:4px 12px;border-radius:16px;border-color:var(--line);background:none;color:var(--muted);font-size:13px;font-weight:500;text-align:left}
+.answer p{margin:8px 0 0}
+.answer p b{display:block}
 .answer{margin-top:14px;padding:14px 16px;border-radius:10px;background:#e6eee8;white-space:pre-line;overflow-wrap:anywhere}
 .answer>b{display:block}
 .answer small{display:block;margin-top:6px}
