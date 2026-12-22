@@ -84,6 +84,10 @@ nav [aria-current]{background:#ffffff1f;color:var(--amber)}
 .holdoff{background:var(--hold);color:#8e2415;box-shadow:inset 0 0 0 2px #8e2415}
 .score.big.holdoff{box-shadow:inset 0 0 0 5px #8e2415}
 .score.big.great{box-shadow:0 0 0 4px #7fd0b8}
+.spotActs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.spotActs button{background:#071c1f8c;border-color:#ffffff59;color:#fffaf0}
+.spotActs button:hover{background:#071c1fd9;border-color:var(--amber)}
+.i.on{fill:var(--amber);stroke:#b9770a}
 .facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin:22px 0 18px}
 .facts:empty{display:none}
 .facts div{display:flex;align-items:center;gap:10px}
@@ -95,6 +99,16 @@ nav [aria-current]{background:#ffffff1f;color:var(--amber)}
 .days span{font-size:13px;font-weight:600}
 .days b{font:800 20px/1.1 system-ui,sans-serif}
 .days [aria-pressed=true]{outline:3px solid #fffaf0;outline-offset:1px}
+#favorites{display:flex;gap:8px;overflow-x:auto;padding:8px max(16px,calc((100vw - 1148px)/2));background:var(--deep);scrollbar-width:none}
+#favorites button{flex:none;gap:10px;min-height:48px;padding:4px 14px 4px 5px;border-radius:26px;border-color:#ffffff40;background:#ffffff14;color:#fffaf0;text-align:left}
+#favorites button:hover,#favorites [aria-current]{border-color:var(--amber)}
+#favorites [aria-current]{background:#ffffff2b}
+#favorites span:last-child{display:block;line-height:1.2}
+#favorites span>b{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#favorites .score{width:38px;height:38px}
+#favorites .score b{font-size:16px}
+#favorites .old{opacity:.55}
+#favorites small{font-size:12px;font-weight:500;color:#dbe6e1}
 #changer{max-width:1148px;margin:14px auto 0}
 
 #notice{max-width:1148px;margin:0 auto;white-space:pre-line}
@@ -323,7 +337,7 @@ body:not(.planned) #mapSlot #mapBox{height:380px}
 @keyframes pulse{to{opacity:.35}}
 }
 @media print{
-.top,nav,#askPanel,#forumTeaser,.picks,.days,footer,#mapSlot,.coords,.tabs,#change u,#refresh{display:none!important}
+.top,nav,#favorites,.spotActs,#askPanel,#forumTeaser,.picks,.days,footer,#mapSlot,.coords,.tabs,#change u,#refresh{display:none!important}
 .hero{background:none;color:#000}.hero:before,.hero:after{display:none}.hero *{color:#000!important}
 .columns{display:block}
 }

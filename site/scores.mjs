@@ -16,7 +16,12 @@ export function gaugeReadings(){
   return gauge.value
 }
 // The guide and the map must agree, so forecasts loaded for a planned water win over shared ones.
-export function remember(spots,weather){spots.forEach((s,i)=>exact.set(key(s.pin),{at:Date.now(),weather:weather[i]}))}
+export function remember(spots,weather){spots.forEach((s,i)=>{if(weather[i]) exact.set(key(s.pin),{at:Date.now(),weather:weather[i]})})}
+// An older forecast still helps without signal, as long as it starts today.
+export function recall({pin},old){
+  const x=exact.get(key(pin)),w=x?.weather
+  return w && (old||Date.now()-x.at<age) && w.daily.time[3]===new Date().toLocaleDateString('sv-SE',{timeZone:w.timezone})?w:null
+}
 // Neighboring waters share one forecast. The cell size follows the width of the map view.
 export async function weatherFor(waters,span,progress,current=()=>true){
   const step=2**Math.round(Math.log2(Math.max(0.2,span/6)))
@@ -41,9 +46,9 @@ export async function weatherFor(waters,span,progress,current=()=>true){
   }
   return look
 }
-export function outlook(rules,spot,weather,readings,day,stock){
+export function outlook(rules,spot,weather,readings,day,stock,tides){
   const now=localHour(weather.timezone),report=stock?.reports.find(r=>r.name===spot.stock)
-  const on=d=>plan(rules,spot,{weather,...readings},d,'All day',report,now)
+  const on=d=>plan(rules,spot,{weather,...readings},d,'All day',report,now,tides)
   const p=on(day)
   return day===0 && !p.best?{...on(1),rolled:true}:p
 }

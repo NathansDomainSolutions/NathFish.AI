@@ -5,8 +5,9 @@ import {coastalPanel} from './marine.mjs'
 import {pueblo,clock,dateLabel,request,advice,breakdown,plan,stockURL,relevantNotes} from './guide.mjs'
 import {inLine,askAI,json,forecast,tideTable} from './data.mjs'
 import {map,setupMap,dock,highlight,pick} from './map.mjs'
-import {nearby,toSpot,states,km,kindName} from './waters.mjs'
-import {engine,gaugeReadings,remember,points,grade,localHour} from './scores.mjs'
+import {nearby,toSpot,states,km,kindName,known,curated} from './waters.mjs'
+import {engine,gaugeReadings,remember,recall,outlook,points,grade,localHour} from './scores.mjs'
+import {favorites,setFavorites,isFavorite,toggle,same,readLink,writeLink} from './spots.mjs'
 import {searchPlaces} from './search.mjs'
 
 const $=id=>document.getElementById(id)
@@ -23,7 +24,7 @@ const store={
 const tabs=['Where to cast','Bait & tackle','Fish','Access & ice']
 let regional=()=>null, queued=''
 let spots=[], data, stock, tides=[], current, guide, target, quarry='', active=0, day=0, key=store.get('key')||'', notes=store.get('notes')||'', share=!!store.get('share')
-let requestID=0, pending, question='', selected='all', fetched, area='', pairing='', options=[],researchNotes=''
+let requestID=0, pending, question='', selected='all', fetched, area='', pairing='', options=[],researchNotes='', view=null, alone=false, opening=0
 const colorado=()=>(current?.spot||spots[+selected||0])?.state==='CO'
 const home=()=>spots.some(s=>s.more)
 
@@ -50,14 +51,14 @@ $('print').onclick=()=>window.print()
 // Pages live in the address, so the back button works.
 const pages={guide:'guidePage',map:'mapPage',forum:'community',profile:'profilePage'}
 function route(){
-  const name=location.hash.slice(1),which=pages[name]?name:'guide'
+  const name=location.hash.slice(1).split('?')[0],which=pages[name]?name:'guide'
   for(const [k,id] of Object.entries(pages)) $(id).hidden=k!==which
   document.querySelectorAll('[data-page]').forEach(a=>a.dataset.page===which?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
   document.body.dataset.at=which
   if(which==='map'||which==='guide') dock(which==='map'?'mapPage':'mapSlot')
   window.scrollTo(0,0)
 }
-window.addEventListener('hashchange',route)
+window.addEventListener('hashchange',()=>{route();openLink()})
 
 $('connect').onsubmit=e=>{
   e.preventDefault()
@@ -143,6 +144,107 @@ function stockTable(){
 }
 $('search').oninput=stockTable
 
+// Saved waters
+const shownSpot=()=>current?.spot||(spots.length && selected!=='all'?spots[+selected]:null)
+const starIcon=on=>on?icon('star').replace('"i"','"i on"'):icon('star')
+function drawFavorites(){
+  const spot=shownSpot(),saved=!!spot && isFavorite(spot),all=favorites()
+  $('spotActs').hidden=!spot
+  $('star').innerHTML=starIcon(saved)+(saved?'Saved':'Save')
+  $('star').setAttribute('aria-label',saved?'Saved. Tap to remove this water':'Save this water')
+  const box=$('favorites'),left=box.scrollLeft
+  const iso=n=>new Date(Date.now()+n*86400000).toLocaleDateString('sv-SE')
+  box.hidden=!all.length
+  box.replaceChildren(...all.map(w=>{
+    const btn=document.createElement('button'),old=w.date<iso(0)
+    const when=!w.date?'No score yet':w.date===iso(0)?'Today':w.date===iso(1)?'Tomorrow':dateLabel(w.date)
+    if(spot && same(w,spot)) btn.setAttribute('aria-current','true')
+    btn.innerHTML='<span class="score mini '+(w.date?tone(w.score):'')+(old?' old':'')+'"><b>'+(w.date?w.score:'–')+'</b></span><span><b>'+esc(w.name)+'</b><small>'+when+'</small></span>'
+    btn.onclick=()=>{
+      const at=data?spots.findIndex(s=>same(s,w)):-1
+      if(at<0) return openWater(known(w))
+      selected=String(at)
+      $('notice').textContent=''
+      render()
+      window.scrollTo({top:0,behavior:'smooth'})
+    }
+    return btn
+  }))
+  box.scrollLeft=left
+}
+function star(w){
+  const problem=toggle(w)
+  const note=location.hash==='#map'?$('mapNote'):$('notice')
+  note.textContent=problem
+  if(note===$('mapNote')) note.hidden=!problem
+  drawFavorites()
+  // Asking again for the whole set leaves one saved copy of it for places without signal.
+  scoreFavorites(true)
+}
+$('star').onclick=()=>star(shownSpot())
+let scoring=0
+async function scoreFavorites(force){
+  const id=++scoring,waters=favorites().map(known)
+  if(!waters.length) return
+  try{
+    if(force || !waters.every(w=>recall(w))) remember(waters,await inLine(()=>forecast(waters,false)))
+  }catch{}
+  const [rules,readings]=await Promise.all([engine,waters.some(w=>w.kind===0)?gaugeReadings():{}])
+  const plans=await Promise.all(waters.map(async w=>{
+    const weather=recall(w,true)
+    if(!weather) return null
+    const tide=w.kind===3?await tideTable(w.pin,weather.daily.time,weather.timezone).catch(()=>[]):[]
+    return outlook(rules,toSpot(w,stock),weather,readings,0,stock,tide)
+  }))
+  if(id!==scoring) return
+  // The list may have changed while the forecast loaded.
+  setFavorites(favorites().map(w=>{
+    const p=plans[waters.findIndex(x=>same(x,w))]
+    return p?{...w,score:points(p),date:p.date}:w
+  }))
+  drawFavorites()
+}
+// Without signal, a saved water can still open from the forecast kept for the saved list.
+async function savedForecast(error,id){
+  const s=spots[+selected||0]
+  if(data || !isFavorite(s)) throw error
+  await scoreFavorites(true)
+  const weather=recall(s,true)
+  if(!weather || id!==requestID) throw error
+  alone=spots.length>1
+  spots=[s]
+  selected='0'
+  return [weather]
+}
+
+// Links that open one spot with the same day, time and fish
+const viewNow=()=>({period:$('period').value,fish:target,date:current?.date})
+const viewLink=()=>writeLink(shownSpot(),viewNow())
+const dropLink=()=>{if(location.hash.includes('?')) history.replaceState(null,'','#guide')}
+function openLink(){
+  if(!location.hash.startsWith('#guide?') || shownSpot() && location.hash===viewLink()) return false
+  const link=readLink(location.hash)
+  if(link) openWater(known(link.spot),link.view)
+  else{
+    dropLink()
+    $('notice').textContent='That spot link is incomplete. Search for the water instead.'
+  }
+  return !!link
+}
+$('shareSpot').onclick=async()=>{
+  // Nobody else can open an address on this PC, so the PC version shares the public site.
+  const base=/^(localhost|127\.)/.test(location.hostname)?document.querySelector('[property="og:url"]').content:location.origin+location.pathname
+  const url=base+viewLink(),label=$('shareSpot').querySelector('span')
+  if(navigator.share && matchMedia('(pointer:coarse)').matches) try{
+    return await navigator.share({title:shownSpot().name+' on NathFish.AI',url})
+  }catch(e){if(e.name==='AbortError') return}
+  try{
+    await navigator.clipboard.writeText(url)
+    label.textContent='Link copied'
+    setTimeout(()=>{label.textContent='Share spot'},2000)
+  }catch{window.prompt('Copy this link',url)}
+}
+
 // Finding a place
 document.querySelectorAll('[data-search]').forEach(form=>form.onsubmit=async e=>{
   e.preventDefault()
@@ -195,19 +297,22 @@ async function openArea(place,then=''){
   }
   open(list,place.name+(place.state?', '+place.state:''),'all',then)
 }
-async function openWater(w){
+async function openWater(w,view){
+  const id=++opening
   const list=await nearby(w.pin).catch(()=>[])
-  const match=list.find(x=>x.name===w.name && km(x.pin,w.pin)<5)
+  if(id!==opening) return
+  const match=[...list,...curated].find(x=>x.name===w.name && km(x.pin,w.pin)<5)
   // Names come from search, sizes and types from the index.
   const first=match?{...match,pin:w.kind===4?w.pin:match.pin}:w
-  open([first,...list.filter(x=>x!==match)].slice(0,8),states[first.state]||'Your spot','0')
+  open([first,...list.filter(x=>x!==match)].slice(0,8),states[first.state]||'Your spot','0','',view)
 }
-function open(list,name,choice,then=''){
+function open(list,name,choice,then='',view){
   area=name
   spots=list.map(w=>w.place?w:toSpot(w,stock))
-  if(location.hash!=='#guide' && location.hash) location.hash='guide'
+  if(location.hash && !/^#guide(\?|$)/.test(location.hash)) location.hash='guide'
+  else if(!view) dropLink()
   $('changer').hidden=true
-  reset(choice,then)
+  reset(choice,then,view)
 }
 $('pin').onclick=()=>{
   const c=map.getCenter().wrap()
@@ -261,7 +366,7 @@ function locate(spot){
 }
 let located=''
 
-async function reset(choice='all',then=''){
+async function reset(choice='all',then='',next=null){
   pending?.abort()
   queued=''
   regional=()=>null
@@ -273,13 +378,15 @@ async function reset(choice='all',then=''){
   document.body.classList.add('planned')
   researchNotes=''
   selected=choice
-  target=null
+  view=next
+  alone=false
+  target=view?.fish||null
   question=''
   day=0
   active=0
   located=''
-  $('period').value='All day'
-  $('fish').value=''
+  $('period').value=view?.period||'All day'
+  $('fish').value=target||''
   $('area').textContent=area
   current=data=null
   const s=spots[+choice||0]
@@ -292,6 +399,7 @@ async function reset(choice='all',then=''){
   $('report').innerHTML='<p>Comparing fishing windows…</p>'
   $('conditions').textContent='Loading forecast…'
   resources()
+  drawFavorites()
   store.set('place',{area,choice,spots:spots.map(s=>({name:s.name,kind:s.kind,pin:s.pin,state:s.state}))})
   await load(true)
   if(then && data){$('question').value=then;ask(false)}
@@ -345,7 +453,7 @@ async function load(first){
   }
   const slow=setTimeout(()=>{if(id===requestID && !data) stalled('The forecast is slow to answer.',()=>load(first))},12000)
   try{
-    const [weather,gauge,snapshot,rules]=await Promise.all([inLine(()=>forecast(spots),true),spots.some(s=>s.kind===0)?gaugeReadings():{},json('stock.json').catch(()=>null),engine])
+    const [weather,gauge,snapshot,rules]=await Promise.all([inLine(()=>forecast(spots),true).catch(e=>savedForecast(e,id)),spots.some(s=>s.kind===0)?gaugeReadings():{},json('stock.json').catch(()=>null),engine])
     // One table per spot, null where NOAA did not answer.
     const tide=await Promise.all(spots.map(s=>s.kind===3?tideTable(s.pin,weather[0].daily.time,weather[0].timezone).catch(()=>null):[]))
     if(id!==requestID) return
@@ -357,7 +465,10 @@ async function load(first){
     tides=tide
     fetched=new Date()
     if(first && !list(0).some(p=>p.best) && list(1).some(p=>p.best)) day=1
-    $('notice').textContent=''
+    const wanted=first && view?.date,at=weather[0].daily.time.slice(3).indexOf(wanted)
+    if(at>=0) day=at
+    view=null
+    $('notice').textContent=wanted && at<0?'This link was for '+dateLabel(wanted)+', which is outside the forecast. Showing the next available day.':''
     render()
   }catch(e){
     if(id!==requestID) return
@@ -374,7 +485,10 @@ async function load(first){
     }
   }finally{
     clearTimeout(slow)
-    if(id===requestID) $('refresh').disabled=false
+    if(id===requestID){
+      $('refresh').disabled=false
+      scoreFavorites()
+    }
   }
 }
 $('refresh').onclick=()=>load()
@@ -451,6 +565,8 @@ function render(){
     $('stockNear').innerHTML=table(rows.map(r=>[r.name,dateLabel(r.date)]))
   }
   conditions(zone)
+  drawFavorites()
+  if(location.hash!==viewLink()) dropLink()
 }
 // NOAA estimates only for salt water: inland bays have no tide station nearby.
 let coastSpot
@@ -676,8 +792,8 @@ async function ask(research){
   }
 }
 
-setupMap({posts:allPosts,spots:()=>spots,stock:()=>stock,plan:openWater,log:w=>compose('trip',{water:w}),open:openReports})
-initForum({near:()=>spots,show(p){
+setupMap({posts:allPosts,spots:()=>spots,stock:()=>stock,plan:openWater,log:w=>compose('trip',{water:w}),open:openReports,star,starred:isFavorite})
+initForum({near:()=>spots,restored(){drawFavorites();scoreFavorites(true)},show(p){
   location.hash='map'
   setTimeout(()=>{
     map.setView(p.pin||p.water.center,p.pin?16:13,{animate:false})
@@ -686,15 +802,19 @@ initForum({near:()=>spots,show(p){
 }})
 route()
 json('stock.json').then(s=>{stock=s;stockTable()}).catch(stockTable)
+drawFavorites()
 const last=store.get('place')
 // A damaged saved place keeps the search hero instead of an empty spot header.
-if(last?.area && last.spots?.length && (!last.choice || last.choice==='all' || last.spots[last.choice])) try{
+if(!openLink() && last?.area && last.spots?.length && (!last.choice || last.choice==='all' || last.spots[last.choice])) try{
   area=last.area
   spots=last.spots.map(s=>pueblo.some(p=>p.name===s.name)?{...pueblo.find(p=>p.name===s.name),state:'CO'}:toSpot(s))
   reset(last.choice)
 }catch{store.set('place',null)}
+// Opening a water scores the saved ones too.
+if(!spots.length) scoreFavorites()
+window.addEventListener('storage',e=>{if(e.key==='nf.favorites') drawFavorites()})
 const online=()=>{$('offline').hidden=navigator.onLine}
-window.addEventListener('online',()=>{online();if(spots.length) load()})
+window.addEventListener('online',()=>{online();if(alone) openWater(shownSpot(),viewNow());else if(spots.length) load();else scoreFavorites()})
 window.addEventListener('offline',online)
 online()
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{})

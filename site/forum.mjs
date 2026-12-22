@@ -2,6 +2,7 @@ import {generateSecretKey,getPublicKey,finalizeEvent,encrypt,decrypt,SimplePool}
 import {waters,waterId,kind,group,decode,valid,tally,fishIn,caught,summary,rating,totalFish} from './community.mjs'
 import {ranks,stats as rankStats,outings,standing} from './rank.mjs'
 import {conditionsAt,statistics,similar,record} from './stats.mjs'
+import {favorites,setFavorites,merge,clean} from './spots.mjs'
 import {map,tileLayer,queue as redrawMap} from './map.mjs'
 
 const $=id=>document.getElementById(id)
@@ -17,7 +18,7 @@ const threads=()=>latest().filter(p=>['trip','catch','review'].includes(p.type))
 let logbook=[]
 // Private trips count on this angler's own map and stats. They never reach the forum or the AI.
 export const allPosts=()=>[...logbook,...threads()]
-let active='',user,secret,postType,parent,center,subscription,picker,focus='',threadId='',pendingPost,hooks={plan(){},near:()=>[]},sharing
+let active='',user,secret,postType,parent,center,subscription,picker,focus='',threadId='',pendingPost,hooks={plan(){},restored(){},near:()=>[]},sharing
 let memory,choices=new Map()
 let feed='loading',attempt=0
 async function records(name,mode,work){
@@ -181,7 +182,7 @@ function save(name,data){
 }
 $('backup').onclick=async()=>{
   const posts=user?(await archive().catch(()=>[])).filter(e=>e.pubkey===user.pub):[]
-  save('NathFish-backup-'+currentDay()+'.json',{profile:user||null,posts,logbook})
+  save('NathFish-backup-'+currentDay()+'.json',{profile:user||null,posts,logbook,favorites:favorites().map(clean)})
 }
 $('copyKey').onclick=async()=>{
   const text='NathFish:'+user.name+':'+user.locked
@@ -204,8 +205,8 @@ $('restore').onchange=async()=>{
   try{
     const file=$('restore').files[0]
     if(!file || file.size>50000000) throw Error()
-    const {profile,posts=[],logbook:trips=[]}=JSON.parse(await file.text())
-    if(!Array.isArray(posts)||!Array.isArray(trips)) throw Error()
+    const {profile,posts=[],logbook:trips=[],favorites:waters=[]}=JSON.parse(await file.text())
+    if(!Array.isArray(posts)||!Array.isArray(trips)||!Array.isArray(waters)) throw Error()
     let key
     if(profile){
       const {locked,name,pub}=profile
@@ -216,6 +217,10 @@ $('restore').onchange=async()=>{
     }
     for(const t of trips) if(typeof t?.id==='string' && Number.isFinite(t.time) && t.type==='trip' && valid(t)) await records('logbook','readwrite',s=>s.put({...t,private:true}))
     await loadLogbook()
+    if(waters.length){
+      if(!setFavorites(merge(favorites(),waters))) throw Error()
+      hooks.restored()
+    }
     if(key) signedIn({name:profile.name,locked:profile.locked,pub:profile.pub},key)
     $('accountMessage').textContent='Backup restored.'
   }catch{$('accountMessage').textContent='Could not restore. Enter the original password, then choose a NathFish backup file up to 50 MB.'}

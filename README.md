@@ -4,6 +4,8 @@
 
 The website is the main app. Search for a lake, river, town or ZIP code, use your location, or tap a number on the map. You get a score, the best two hours to go, a seven-day outlook, tackle tips and live conditions. No account or AI setup is needed. **Try Pueblo, CO** opens an area with three detailed local guides.
 
+Tap **Save** on any water to keep it as a chip at the top of the guide, with its latest score for today, or for tomorrow once today’s good hours are gone. Up to 20 waters stay in the browser. **Share spot** makes a link that opens the same water, day, time of day and fish. The spot sits after the `#` in the address, so it is not sent to the web host. It does include exact coordinates.
+
 ## The map and its numbers
 
 Every named body of water in the index gets a number. **Scores** shows a 0–99 fishing score for the chosen day. **Catches** shows how many fish anglers logged there. Numbers that would overlap appear as you zoom in, and small creeks join at close range. Outside the United States, or for an unnamed pond, open **Not on the map?** and plan at the crosshair.
@@ -18,7 +20,7 @@ Scores rate wind, light, rain, temperature and recent cold for the best two dayl
 
 **Angler rank** on the Profile page comes from the same logbook: trips, fish, species and waters. Private trips and your own shared trips both count, and a trip saved in both places counts once. The rank stays on your page and is not posted. Requirements are in [rank.mjs](site/rank.mjs).
 
-Create a profile to share trips. The password protects a key generated on your device, and nobody can reset it. **Copy recovery key** gives you a line to keep in a password manager. **Download backup file** also includes your trips. Backup files contain readable copies of them.
+Create a profile to share trips. The password protects a key generated on your device, and nobody can reset it. **Copy recovery key** gives you a line to keep in a password manager. **Download backup file** also includes your trips and saved waters. Backup files contain readable copies of them.
 
 Shared posts are signed with [nostr-tools](site/vendor/nostr-licenses.txt) and sent to independent [Nostr relays](https://github.com/nostr-protocol/nips/blob/master/01.md) with the tag nathfish-ai-v1. Posts are public, unmoderated and may be copied permanently. Exact spots are off unless the angler turns them on. The site loads up to 500 recent events per relay. Trips with several species also carry totals, so older copies of the site can read them.
 
@@ -54,7 +56,7 @@ Notes and your last area are saved in the browser. Pairing codes and research la
 
 ## Offline use
 
-The site installs as an app and keeps its last loaded pages, forecasts, stocking list and map numbers for places without signal. Map images need a connection.
+The site installs as an app and keeps its last loaded pages, forecasts, stocking list and map numbers for places without signal. Saved waters keep their last score, and open from the last forecast for that day. Map images need a connection.
 
 ## PC version and development
 

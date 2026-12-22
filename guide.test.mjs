@@ -230,3 +230,24 @@ test('offline shell lists every module the page needs',()=>{
   const shell=readFileSync('site/sw.js','utf8')
   for(const name of readdirSync('site').filter(n=>n.endsWith('.mjs'))) assert.ok(shell.includes("'"+name+"'"),name)
 })
+
+import {clean,merge,same,readLink,writeLink} from './site/spots.mjs'
+test('spot links restore the same water and view and refuse bad input',()=>{
+  const spot={name:"O'Neil & Sons #2 (North) 100% Lac Été",kind:3,pin:[40.12345,-73.98765],state:'NJ'},view={period:'Evening',fish:'bass',date:'2026-12-22'}
+  const link=writeLink(spot,view)
+  assert.deepEqual(readLink(link),{spot,view})
+  assert.equal(writeLink(readLink(link).spot,readLink(link).view),link)
+  for(const p of pueblo) assert.equal(readLink(writeLink({...p,state:'CO'})).spot.kind,p.kind)
+  assert.deepEqual(readLink(writeLink(spot,{period:'All day',fish:null})).view,{period:'All day',fish:null,date:null})
+  for(const bad of ['','#guide','#map','#guide?','#guide?name=A&type=lake','#guide?name=A&lat=&lon=&type=lake','#guide?name=A&lat=91&lon=0&type=lake','#guide?name=A&lat=4&lon=5&type=sea','#guide?lat=4&lon=5&type=lake']) assert.equal(readLink(bad),null,bad)
+  const odd=readLink('#guide?name=A&lat=4&lon=5&type=tailwater&state=%3Cb%3E&time=noon&fish=%3Cimg%3E&date=soon')
+  assert.deepEqual(odd,{spot:{name:'A',kind:4,pin:[4,5],state:''},view:{period:'All day',fish:null,date:null}})
+})
+test('restored favorites merge without duplicates, bad rows or lost scores',()=>{
+  const own=[{name:'Runyon Lake',kind:2,pin:pueblo[2].pin,state:'CO',score:61,date:'2026-12-21'}]
+  const list=merge(own,[{...own[0],score:3},{name:'Echo',kind:1,pin:[39.6,-105.6],state:'CO',extra:1},null,{name:'x'},{name:'y',kind:1,pin:['1',2]}])
+  assert.deepEqual(list,[own[0],{name:'Echo',kind:1,pin:[39.6,-105.6],state:'CO'}])
+  assert.equal(merge([],Array.from({length:30},(_,i)=>({name:'w'+i,kind:1,pin:[i,i]}))).length,20)
+  assert.ok(!same({name:'My spot',pin:[38,-104]},{name:'My spot',pin:[38.01,-104]}))
+  assert.equal(clean({name:'a'.repeat(200),kind:1,pin:[1,2]}).name.length,80)
+})

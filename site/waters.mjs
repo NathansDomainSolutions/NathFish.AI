@@ -5,6 +5,8 @@ export const kindName=['Tailwater','Lake or reservoir','Pond or small lake','Coa
 export const states={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'}
 export const km=(a,b)=>111*Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos(a[0]*Math.PI/180))
 export const curated=pueblo.map(spot=>({name:spot.name,kind:spot.kind,pin:spot.pin,state:'CO',size:20,spot}))
+// The detailed local guide for a water, when there is one.
+export const known=w=>curated.find(c=>c.name===w.name && km(c.pin,w.pin)<5)||w
 const water=([name,kind,lat,lon,state,size=0])=>({name,kind,pin:[lat,lon],state,size})
 const covered=w=>curated.some(c=>(c.name===w.name||c.spot.alias===w.name) && km(c.pin,w.pin)<12)
 const files=new Map()

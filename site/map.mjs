@@ -12,7 +12,7 @@ L.control.zoom({position:'topright'}).addTo(map)
 tileLayer().addTo(map)
 marineMap(map,'marine')
 const numbers=L.layerGroup().addTo(map),pins=L.layerGroup().addTo(map)
-let hooks={plan(){},log(){},open(){},posts:()=>[],spots:()=>[],stock:()=>null},mode='score',turn=0,timer,chosen,shown=[]
+let hooks={plan(){},log(){},open(){},star(){},starred:()=>false,posts:()=>[],spots:()=>[],stock:()=>null},mode='score',turn=0,timer,chosen,shown=[]
 export function setupMap(callbacks){Object.assign(hooks,callbacks);queue()}
 export const queue=()=>{clearTimeout(timer);timer=setTimeout(draw,220)}
 map.on('moveend zoomend resize',queue)
@@ -132,13 +132,17 @@ function card(w){
   el.innerHTML='<button class="x" aria-label="Close">×</button><div class="cardTop"><div class="score '+(w.plan?grade(n).toLowerCase().replace(' ',''):'wait')+'"><b>'+(w.plan?n:'…')+'</b><span>'+(w.plan?grade(n):'')+'</span></div><div><h3>'+safe(w.name)+'</h3><p>'+kindName[w.kind]+(states[w.state]?' · '+states[w.state]:'')+'</p></div></div>'+
     (w.plan?'<p>'+(b?'<b>Best '+dateLabel(w.plan.date)+', '+clock(b.hour)+' – '+clock(b.end)+'</b><br>'+b.air+'°F · wind '+b.dir+' '+b.wind+' mph · '+b.rain+'% rain':'<b>No good window on '+dateLabel(w.plan.date)+'.</b><br>Storms, strong wind or warm water rule it out.')+'</p>':w.failed?'<p>No forecast right now. <button data-do="retry">Retry</button></p>':'<p>Loading forecast…</p>')+
     '<p>'+(rows.length?caughtAt(rows)+' fish in '+rows.length+(rows.length===1?' report':' reports'):'No catches logged yet')+'</p>'+
-    '<div class="actions"><button class="gold" data-do="plan">Full plan</button><button data-do="log">Log a trip</button>'+(rows.length?'<button data-do="open">Reports</button>':'')+'</div>'
+    '<div class="actions"><button class="gold" data-do="plan">Full plan</button><button data-do="log">Log a trip</button><button data-do="star">'+(hooks.starred(w)?'<svg class="i on" aria-hidden="true"><use href="#i-star"/></svg>Saved':'<svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Save')+'</button>'+(rows.length?'<button data-do="open">Reports</button>':'')+'</div>'
   el.onclick=e=>{
     const b=e.target.closest('button')
     if(!b) return
     if(b.className==='x'){el.hidden=true;chosen=null;return queue()}
     if(b.dataset.do==='retry') pick(w)
-    else if(b.dataset.do==='open') hooks.open(rows[0],w)
+    else if(b.dataset.do==='star'){
+      hooks.star(w)
+      card(w)
+      el.querySelector('[data-do=star]').focus()
+    }else if(b.dataset.do==='open') hooks.open(rows[0],w)
     else hooks[b.dataset.do](w)
   }
 }
