@@ -1,7 +1,7 @@
 import {generateSecretKey,getPublicKey,finalizeEvent,encrypt,decrypt,SimplePool} from './vendor/nostr.mjs'
-import {waters,waterId,kind,group,decode,caught,summary,rating,totalFish} from './community.mjs'
+import {waters,waterId,kind,group,decode,valid,tally,fishIn,caught,summary,rating,totalFish} from './community.mjs'
 import {conditionsAt,statistics,similar,record} from './stats.mjs'
-import {marineMap} from './marine.mjs'
+import {map,tileLayer,queue as redrawMap} from './map.mjs'
 
 const $=id=>document.getElementById(id)
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -13,22 +13,40 @@ const currentDay=()=>new Date().toLocaleDateString('sv-SE')
 const coords=map=>[+map.getCenter().lat.toFixed(5),+map.getCenter().wrap().lng.toFixed(5)]
 const latest=()=>[...events.values()].sort((a,b)=>b.time-a.time)
 const threads=()=>latest().filter(p=>['trip','catch','review'].includes(p.type))
-let active='',user,secret,postType,parent,center,subscription,map,picker,markers,focus='',pendingPost,guideAt
-let memory
-async function archive(event){
+let logbook=[]
+// Private trips count on this angler's own map and stats. They never reach the forum or the AI.
+export const allPosts=()=>[...logbook,...threads()]
+let active='',user,secret,postType,parent,center,subscription,picker,focus='',threadId='',pendingPost,hooks={plan(){},near:()=>[]},sharing
+let memory,choices=new Map()
+async function records(name,mode,work){
   if(!memory) memory=new Promise((resolve,reject)=>{
-    const req=indexedDB.open('nathfish.posts',1)
-    req.onupgradeneeded=()=>req.result.createObjectStore('posts',{keyPath:'id'})
-    req.onsuccess=()=>resolve(req.result)
-    req.onerror=()=>reject(req.error)
+    const req=indexedDB.open('nathfish.posts',2)
+    req.onupgradeneeded=()=>{for(const n of ['posts','logbook']) if(!req.result.objectStoreNames.contains(n)) req.result.createObjectStore(n,{keyPath:'id'})}
+    req.onsuccess=()=>{req.result.onversionchange=()=>{req.result.close();memory=null};resolve(req.result)}
+    req.onerror=()=>{memory=null;reject(req.error)}
   })
   const db=await memory
   return new Promise((resolve,reject)=>{
-    const store=db.transaction('posts',event?'readwrite':'readonly').objectStore('posts')
-    const req=event?store.put(event):store.getAll()
+    const req=work(db.transaction(name,mode).objectStore(name))
     req.onsuccess=()=>resolve(req.result)
     req.onerror=()=>reject(req.error)
   })
+}
+const archive=event=>records('posts',event?'readwrite':'readonly',s=>event?s.put(event):s.getAll())
+async function loadLogbook(){
+  logbook=(await records('logbook','readonly',s=>s.getAll()).catch(()=>[])).sort((a,b)=>b.time-a.time)
+  draw()
+}
+async function keep(payload){
+  const entry={...payload,id:crypto.randomUUID(),time:Math.floor(Date.now()/1000),private:true}
+  if(!valid(entry)) throw Error('Check the fields and try again.')
+  await records('logbook','readwrite',s=>s.put(entry)).catch(()=>{throw Error('This browser blocked storage, so the trip was not saved.')})
+  await loadLogbook()
+  return entry
+}
+async function forget(id){
+  await records('logbook','readwrite',s=>s.delete(id))
+  await loadLogbook()
 }
 function accept(event){
   if(events.has(event.id)) return false
@@ -50,9 +68,9 @@ async function sync(){
   }
   subscription=pool.subscribeMany(relays,filter,{onevent:receive,oneose(){
     const count=[...pool.listConnectionStatus().values()].filter(Boolean).length
-    $('network').textContent=count?count+' relay'+(count===1?'':'s')+' online':'Offline • cached posts only'
+    $('network').textContent=count?'Live':'Offline. Showing saved posts.'
     draw()
-  },onclose(){if($('network').textContent==='Connecting…') $('network').textContent='Could not connect. Retry refresh.'}})
+  },onclose(){if($('network').textContent==='Connecting…') $('network').textContent='Could not connect. Try Refresh.'}})
   if(user){
     for(const e of await archive().catch(()=>[])) if(e.pubkey===user.pub) receive(e)
     const mine=await pool.querySync(relays,{...filter,authors:[user.pub]},{maxWait:5500})
@@ -60,7 +78,7 @@ async function sync(){
   }
 }
 async function publish(payload){
-  if(!secret) throw Error('Sign in before posting.')
+  if(!secret) throw Error('Sign in to share.')
   const content=JSON.stringify({...payload,user:user.name})
   if(content.length>59000) throw Error('Photos too large. Try fewer images.')
   if(!pendingPost || pendingPost.content!==content || pendingPost.pubkey!==user.pub){
@@ -70,10 +88,10 @@ async function publish(payload){
   if(!decode(event)) throw Error('Check the fields and choose a valid water and pin.')
   try{
     await Promise.any(pool.publish(relays,event,{maxWait:7000}))
-  }catch{throw Error('No relay accepted the post. Your form is still here. Check connectivity and retry.')}
+  }catch{throw Error('Could not reach the forum. Check your connection and try again.')}
   accept(event)
   pendingPost=null
-  await archive(event).catch(()=>{$('accountMessage').textContent='Published, but browser storage failed. Save a backup.'})
+  await archive(event).catch(()=>{$('accountMessage').textContent='Shared, but this browser could not save a copy.'})
   draw()
 }
 
@@ -99,7 +117,7 @@ async function photos(files,portrait=false){
   return result
 }
 function userList(){
-  $('saved').replaceChildren(...readUsers().map(u=>new Option(u.name+' #'+u.pub.slice(0,7),u.pub)),new Option('Create new account',''))
+  $('saved').replaceChildren(...readUsers().map(u=>new Option(u.name+' #'+u.pub.slice(0,7),u.pub)),new Option('Create a new profile',''))
   $('savedLabel').hidden=!readUsers().length
   $('saved').onchange()
 }
@@ -108,19 +126,19 @@ $('saved').onchange=()=>{
   $('usernameLabel').hidden=existing
   $('username').disabled=existing
   $('password').autocomplete=existing?'current-password':'new-password'
-  $('enter').textContent=existing?'Sign in':'Create account'
+  $('enter').textContent=existing?'Sign in':'Create profile'
   $('accountMessage').textContent=''
 }
-function signedIn(profile,key){
+function signedIn(profile,key,fresh){
   const users=readUsers().filter(u=>u.pub!==profile.pub)
   localStorage.setItem('nf.accounts',JSON.stringify([profile,...users]))
   user=profile
   secret=key
   $('login').reset()
-  $('accountMessage').textContent='Signed in. Download your backup for access on another device.'
+  $('accountMessage').textContent=fresh?'Profile created. Copy your recovery key below and keep it with your password.':'Signed in.'
   draw()
   sync()
-  if(postType) compose(postType,parent)
+  if(sharing){const id=sharing;sharing='';share(id)}
 }
 $('login').onsubmit=e=>{
   e.preventDefault()
@@ -132,41 +150,66 @@ $('login').onsubmit=e=>{
       const name=$('username').value.trim()
       if(!name) throw Error('Enter a username.')
       const key=generateSecretKey()
-      signedIn({name,pub:getPublicKey(key),locked:encrypt(key,pass,16)},key)
+      signedIn({name,pub:getPublicKey(key),locked:encrypt(key,pass,16)},key,true)
     }
   }catch{$('accountMessage').textContent='Check your password, username and browser storage settings.'}
   $('password').value=''
 }
 $('logout').onclick=()=>{
   secret?.fill(0)
-  user=secret=postType=pendingPost=null
+  user=secret=pendingPost=null
   userList()
   draw()
   sync()
 }
-$('backup').onclick=async()=>{
-  const profile=user
-  const posts=(await archive()).filter(e=>e.pubkey===profile.pub)
-  const file=new Blob([JSON.stringify({profile,posts})],{type:'application/json'})
+function save(name,data){
   const link=document.createElement('a')
-  link.download='NathFish-'+profile.pub.slice(0,8)+'.json'
-  link.href=URL.createObjectURL(file)
+  link.download=name
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+$('backup').onclick=async()=>{
+  const posts=user?(await archive().catch(()=>[])).filter(e=>e.pubkey===user.pub):[]
+  save('NathFish-backup-'+currentDay()+'.json',{profile:user||null,posts,logbook})
+}
+$('copyKey').onclick=async()=>{
+  const text='NathFish:'+user.name+':'+user.locked
+  try{
+    await navigator.clipboard.writeText(text)
+    $('accountMessage').textContent='Recovery key copied. Paste it somewhere safe. You also need your password to use it.'
+  }catch{window.prompt('Copy your recovery key',text)}
+}
+$('restoreKey').onclick=()=>{
+  const [,name,locked]=$('recovery').value.trim().match(/^NathFish:(.{1,28}):(ncryptsec1\w+)$/)||[]
+  try{
+    if(!locked) throw Error()
+    const key=decrypt(locked,$('restorePass').value)
+    signedIn({name,locked,pub:getPublicKey(key)},key)
+    $('recovery').value=''
+  }catch{$('accountMessage').textContent='That key and password do not match. Paste the whole key, starting with NathFish.'}
+  $('restorePass').value=''
 }
 $('restore').onchange=async()=>{
   try{
     const file=$('restore').files[0]
     if(!file || file.size>50000000) throw Error()
-    const {profile,posts}=JSON.parse(await file.text())
-    const {locked,name,pub}=profile
-    if(typeof name!=='string'||!name.trim()||name.length>28||!Array.isArray(posts)) throw Error()
-    const key=decrypt(locked,$('password').value)
-    if(getPublicKey(key)!==pub) throw Error()
-    for(const e of posts) if(e?.pubkey===pub && decode(e)) await archive(e)
-    signedIn({name,locked,pub},key)
-  }catch{$('accountMessage').textContent='Enter the original password above, then choose a valid NathFish backup (up to 50 MB).'}
-  $('password').value=$('restore').value=''
+    const {profile,posts=[],logbook:trips=[]}=JSON.parse(await file.text())
+    if(!Array.isArray(posts)||!Array.isArray(trips)) throw Error()
+    let key
+    if(profile){
+      const {locked,name,pub}=profile
+      if(typeof name!=='string'||!name.trim()||name.length>28) throw Error()
+      key=decrypt(locked,$('restorePass').value)
+      if(getPublicKey(key)!==pub) throw Error()
+      for(const e of posts) if(e?.pubkey===pub && decode(e)) await archive(e)
+    }
+    for(const t of trips) if(typeof t?.id==='string' && Number.isFinite(t.time) && t.type==='trip' && valid(t)) await records('logbook','readwrite',s=>s.put({...t,private:true}))
+    await loadLogbook()
+    if(key) signedIn({name:profile.name,locked:profile.locked,pub:profile.pub},key)
+    $('accountMessage').textContent='Backup restored.'
+  }catch{$('accountMessage').textContent='Could not restore. Enter the original password, then choose a NathFish backup file up to 50 MB.'}
+  $('restorePass').value=$('restore').value=''
 }
 $('avatarForm').onsubmit=async e=>{
   e.preventDefault()
@@ -175,300 +218,251 @@ $('avatarForm').onsubmit=async e=>{
   try{
     await publish({type:'profile',photos:await photos($('avatar').files,true)})
     $('avatarForm').reset()
-    $('accountMessage').textContent='Profile picture published.'
+    $('accountMessage').textContent='Profile picture updated.'
   }catch(error){$('accountMessage').textContent=error.message}
   finally{button.disabled=false}
 }
 
-function createMap(el,zoom){
-  const m=L.map(el,{scrollWheelZoom:false,minZoom:2,worldCopyJump:true}).setView([39,-97],3)
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m)
-  if(zoom) m.setZoom(zoom)
-  return m
-}
 function selectWater(id,post){
   active=id
-  focus=post?.id||''
+  focus=post?.pin?post.id:''
+  threadId=''
   $('category').value=''
-  if(post?.pin) map.setView(post.pin,17)
-  else if(id){
-    const points=threads().filter(p=>waterId(p.water)===id && p.pin).map(p=>p.pin)
-    map.fitBounds([known.get(id).center,...points],{padding:[45,45],maxZoom:15})
-  }else{
-    const centers=threads().map(p=>p.water.center)
-    if(centers.length) map.fitBounds(centers,{padding:[44,44],maxZoom:12})
-    else map.setView([39,-97],3)
-  }
   draw()
 }
-function showMarkers(){
-  if(!markers) return
-  markers.clearLayers()
-  const groups=new Map()
-  for(const p of threads()){
-    const id=waterId(p.water)
-    if(!groups.has(id)) groups.set(id,[])
-    groups.get(id).push(p)
-  }
-  for(const [id,rows] of groups){
-    const w=known.get(id)
-    const total=totalFish(rows)
-    const label=w.name+' · '+total+' caught'
-    L.marker(w.center,{title:label,icon:L.divIcon({className:'total',html:String(total),iconSize:[35,32]})})
-      .bindTooltip(safe(label)).on('click',()=>selectWater(id)).addTo(markers)
-    if(active!==id && map.getZoom()<14) continue
-    const points=new Map()
-    for(const row of rows.filter(p=>p.pin)){
-      const name=row.pin.join(',')
-      if(!points.has(name)) points.set(name,[])
-      points.get(name).push(row)
-    }
-    for(const entries of points.values()){
-      const post=entries[0]
-      const text=entries.length+' post(s) · '+(post.species||post.type)
-      L.marker(post.pin,{title:text,zIndexOffset:200,icon:L.divIcon({className:'pin',html:'<div class="marker"></div>',iconSize:[28,32],iconAnchor:[14,32]})})
-        .bindTooltip(safe(text)).on('click',()=>{
-          selectWater(id,post)
-          $('board').scrollIntoView({block:'nearest'})
-        }).addTo(markers)
-    }
-  }
+function waterList(el,first,list){
+  el.replaceChildren(...first?[new Option(first,'')]:[],...list.map(([id,w])=>new Option(w.name,id)))
 }
-function waterList(el,first,last){
-  el.replaceChildren(new Option(first,''),...[...known.entries()].map(([id,w])=>new Option(w.name+' ('+w.center.map(x=>x.toFixed(2)).join(', ')+')',id)))
-  if(last) el.add(new Option('Add a new water…','new'))
-}
-$('browse').onclick=()=>selectWater('')
 $('filter').onchange=()=>selectWater($('filter').value)
 $('category').onchange=draw
 $('sync').onclick=sync
-$('mapSearch').onsubmit=async e=>{
-  e.preventDefault()
-  const q=$('mapQuery').value.trim().toLowerCase()
-  const found=$('matches')
-  found.textContent=''
-  function add(label,action){
-    const btn=document.createElement('button')
-    btn.textContent=label
-    btn.onclick=()=>{action();found.textContent=''}
-    found.append(btn)
-  }
-  for(const [id,w] of known) if(w.name.toLowerCase().includes(q)) add(w.name,()=>selectWater(id))
-  if(found.childElementCount) return
-  found.textContent='Searching towns…'
-  try{
-    const results=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&name='+encodeURIComponent(q),{signal:AbortSignal.timeout(6000)}).then(r=>r.json())
-    found.textContent=results.results?'':'No matching water yet. Search a nearby town or pan the map.'
-    for(const r of results.results||[]) add([r.name,r.admin1,r.country_code].filter(Boolean).join(', '),()=>{selectWater('');map.setView([r.latitude,r.longitude],12)})
-  }catch{found.textContent='Could not find that town. Pan the map instead.'}
+
+// One form covers every outing: a skunked trip, or any number of species.
+function fishRow(){
+  const row=document.createElement('div')
+  row.className='fishRow'
+  row.innerHTML='<label>Species<input name="species" maxlength="70" placeholder="Rainbow trout" required></label><label>How many<input name="amount" type="number" inputmode="numeric" min="1" max="999" value="1" required></label><label>Biggest (lb)<input name="weight" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01"></label><label>Longest (in)<input name="length" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01"></label><button type="button" class="x" aria-label="Remove species">×</button>'
+  row.querySelector('.x').onclick=()=>{row.remove();limits()}
+  $('fishRows').append(row)
+  limits()
 }
-function compose(type,thread){
+function limits(){
+  const rows=[...$('fishRows').children]
+  $('addFish').hidden=rows.length>7
+  rows.forEach(r=>{r.querySelector('.x').hidden=rows.length<2})
+}
+$('addFish').onclick=fishRow
+$('skunk').onchange=()=>{
+  $('fishFields').hidden=$('skunk').checked
+  for(const el of $('fishFields').querySelectorAll('input')) el.disabled=$('skunk').checked
+}
+export function compose(type,{thread,water}={}){
   postType=type
   parent=thread
-  if(!user){
-    page('account')
-    $('accountMessage').textContent='Create an account or sign in to publish.'
+  const comment=type==='comment'
+  if(comment && !user){
+    location.hash='profile'
+    $('accountMessage').textContent='Create a profile or sign in to comment.'
     return
   }
   $('postForm').reset()
   $('postMessage').textContent=''
   $('tripDate').value=$('tripDate').max=currentDay()
-  const log=['trip','catch'].includes(type)
-  $('gearLabel').hidden=$('hourLabel').hidden=$('weatherNote').hidden=!log
-  $('tripHour').required=log
-  $('formTitle').textContent={catch:'Log a catch',review:'Review a spot',trip:'Report a trip',comment:'Add a comment'}[type]
-  $('waterFields').hidden=type==='comment'
-  $('tripDate').required=type!=='comment'
-  $('starLabel').hidden=type!=='review'
-  $('stars').required=type==='review'
-  $('blankLabel').hidden=type!=='trip'
-  $('postText').required=['review','comment'].includes(type)
-  $('caption').firstChild.textContent={review:'Review',comment:'Comment',catch:'Catch notes',trip:'Trip notes'}[type]
+  $('tripHour').value=new Date().toTimeString().slice(0,5)
+  $('formTitle').textContent=comment?'Add a comment':'Log a trip'
+  $('waterFields').hidden=$('shareFields').hidden=$('savePrivate').hidden=comment
+  for(const el of $('waterFields').querySelectorAll('input,select')) el.disabled=comment
+  $('postText').required=comment
+  $('caption').firstChild.textContent=comment?'Comment':'Notes'
+  $('publish').textContent=comment?'Post comment':'Share on the forum'
+  $('fishRows').replaceChildren()
+  fishRow()
+  if(comment){$('composer').showModal();return}
   $('skunk').onchange()
+  const short=w=>({name:w.name,center:w.center||w.pin.map(n=>+n.toFixed(3))})
+  const options=new Map()
+  for(const w of [...water?[short(water)]:[],...hooks.near().map(short),...known.values()]) if(![...options.values()].some(o=>o.name===w.name && Math.hypot(o.center[0]-w.center[0],o.center[1]-w.center[1])<0.15)) options.set(waterId(w),w)
+  choices=options
+  waterList($('postWater'),'',[...options])
+  $('postWater').add(new Option('Another water…','new'))
+  if(!water && known.has(active)) $('postWater').value=active
   $('composer').showModal()
-  if(type==='comment') return
-  if(!picker) picker=createMap('picker',13).on('moveend',updatePin)
-  picker.invalidateSize()
-  waterList($('postWater'),'Choose water…',true)
-  $('postWater').value=active || 'new'
   $('postWater').onchange()
 }
-$('composer').addEventListener('close',()=>{postType=null})
-document.querySelectorAll('[data-post]').forEach(btn=>btn.onclick=()=>compose(btn.dataset.post))
-$('skunk').onchange=()=>{
-  $('fishFields').hidden=postType!=='catch' && (postType!=='trip'||$('skunk').checked)
-  $('species').required=!$('fishFields').hidden
-  $('amount').required=!$('fishFields').hidden
-}
+
+document.addEventListener('click',e=>{if(e.target.closest('[data-log]')) compose('trip')})
 $('postWater').onchange=()=>{
-  const value=$('postWater').value
-  const fresh=value==='new'
-  $('newLabel').hidden=$('setCenter').hidden=!fresh
+  const fresh=$('postWater').value==='new'
+  $('newLabel').hidden=!fresh
   $('newName').required=fresh
-  center=known.get(value)?.center
-  picker.setView(center||map?.getCenter()||[39,-97],center?14:map?.getZoom()||3,{animate:false})
+  $('newName').disabled=!fresh
+  center=choices.get($('postWater').value)?.center
   $('exact').checked=false
+  showPicker()
+}
+function showPicker(){
+  const fresh=$('postWater').value==='new'
+  $('pickerBox').hidden=!fresh && !$('exact').checked
+  if($('pickerBox').hidden) return
+  if(!picker){
+    picker=L.map('picker',{scrollWheelZoom:false,minZoom:2,worldCopyJump:true}).setView([39,-97],3).on('moveend',updatePin)
+    tileLayer().addTo(picker)
+  }
+  picker.invalidateSize()
+  if(!$('exact').checked || !fresh) picker.setView(center||map.getCenter(),center?14:Math.max(4,map.getZoom()),{animate:false})
   updatePin()
 }
-$('setCenter').onclick=()=>{
-  center=coords(picker).map(n=>+n.toFixed(3))
-  updatePin()
-}
-$('exact').onchange=updatePin
+$('exact').onchange=showPicker
 function updatePin(){
-  $('pickerInfo').textContent=center?'Public water center • '+center.join(', '):'Choose an existing water, or pan to the middle of a new water and set its public center first.'
-  $('position').textContent=$('exact').checked?'Public pin • '+coords(picker).join(', '):'No exact location shared.'
+  const fresh=$('postWater').value==='new'
+  // The general point stops following the map once an exact spot is being chosen.
+  if(fresh && !$('exact').checked) center=coords(picker).map(n=>+n.toFixed(3))
+  $('pickerInfo').textContent=$('exact').checked?'Move the map until the cross is on your exact spot.':'Move the map until the cross is on the middle of the water.'
+}
+function readForm(){
+  const payload={type:'trip',text:$('postText').value.trim(),photos:[],date:$('tripDate').value,hour:$('tripHour').value,gear:$('gear').value.trim(),skunk:$('skunk').checked}
+  if(!center) throw Error('Choose a water.')
+  payload.water=choices.get($('postWater').value)||{name:$('newName').value.trim(),center}
+  if($('exact').checked) payload.pin=coords(picker)
+  if($('stars').value) payload.stars=+$('stars').value
+  if(!payload.skunk) Object.assign(payload,tally([...$('fishRows').children].map(row=>{
+    const get=n=>row.querySelector('[name='+n+']').value.trim()
+    return {species:get('species'),amount:+get('amount'),weight:+get('weight')||null,length:+get('length')||null}
+  })))
+  return payload
+}
+async function share(id){
+  const entry=logbook.find(x=>x.id===id)
+  if(!entry) return
+  if(!user){
+    sharing=id
+    location.hash='profile'
+    $('accountMessage').textContent='Your trip is saved here. Create a profile or sign in below to share it.'
+    $('auth').scrollIntoView({block:'center'})
+    return
+  }
+  const {id:_,time,private:__,...payload}=entry
+  try{
+    await publish(payload)
+    await forget(id)
+    $('accountMessage').textContent='Shared on the forum.'
+  }catch(e){$('accountMessage').textContent=e.message}
 }
 $('postForm').onsubmit=async e=>{
   e.preventDefault()
-  $('publish').disabled=true
-  $('postMessage').textContent='Sending…'
+  const open=e.submitter?.value==='public'
+  $('publish').disabled=$('savePrivate').disabled=true
+  $('postMessage').textContent=open?'Sharing…':'Saving…'
   try{
-    const payload={type:postType,text:$('postText').value.trim(),photos:[]}
-    if(postType==='comment') payload.parent=parent
-    else{
-      if(!center) throw Error('Choose a water or set its public center.')
-      payload.water=known.get($('postWater').value)||{name:$('newName').value.trim(),center}
-      payload.date=$('tripDate').value
-      if($('exact').checked) payload.pin=coords(picker)
-      if(postType==='review') payload.stars=+$('stars').value
-      if(postType==='trip') payload.skunk=$('skunk').checked
-      if(postType!=='review'){
-        payload.hour=$('tripHour').value
-        payload.gear=$('gear').value.trim()
-        payload.weather=await conditionsAt(payload).catch(error=>{
-          if(error instanceof RangeError) throw error
-          return null
-        })
-      }
-      if(caught(payload)){
-        payload.amount=+$('amount').value
-        payload.species=$('species').value.trim()
-        payload.weight=+$('weight').value||null
-        payload.length=+$('length').value||null
-      }
-      payload.photos=await photos($('photos').files)
+    if(postType==='comment'){
+      await publish({type:'comment',parent,text:$('postText').value.trim(),photos:[]})
+      $('composer').close()
+      return
     }
-    await publish(payload)
-    $('composer').close()
-    page('forum')
-    if(payload.water) selectWater(waterId(payload.water))
+    const payload=readForm()
+    payload.weather=await conditionsAt(payload).catch(error=>{
+      if(error instanceof RangeError) throw error
+      return null
+    })
+    payload.photos=await photos($('photos').files)
+    if(open && user){
+      await publish(payload)
+      $('composer').close()
+      location.hash='forum'
+      selectWater(waterId(payload.water))
+    }else{
+      const entry=await keep(payload)
+      $('composer').close()
+      location.hash='profile'
+      if(open) share(entry.id)
+      else $('accountMessage').textContent='Saved to your logbook on this device.'
+    }
   }catch(error){$('postMessage').textContent=error.message}
-  finally{$('publish').disabled=false}
+  finally{$('publish').disabled=$('savePrivate').disabled=false}
 }
 
 function author(pub,name){
   const profile=latest().find(p=>p.pub===pub&&p.type==='profile')
   const avatar=profile?.photos[0]
-  return (avatar?'<img class="avatar" alt="" src="'+avatar+'">':'')+'<b>'+safe(name)+'</b> <small>#'+pub.slice(0,7)+'</small>'
+  return (avatar?'<img class="avatar" alt="" src="'+avatar+'">':'<span class="avatar">'+safe([...name][0].toUpperCase())+'</span>')+'<b>'+safe(name)+'</b> <small>#'+pub.slice(0,7)+'</small>'
 }
+const describe=f=>f.amount+' × '+safe(f.species)+(f.weight?' · '+f.weight+' lb':'')+(f.length?' · '+f.length+' in':'')
+const day=iso=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
 function card(p,replies=true){
-  const mine=p.pub===user?.pub
-  const by=author(p.pub,p.user)
+  const by=p.private?'<b>Private</b>':author(p.pub,p.user)+(p.pub===user?.pub?' (you)':'')
   if(p.type==='comment') return '<div class="reply">'+by+' · '+new Date(p.time*1000).toLocaleDateString()+'<p>'+safe(p.text)+'</p>'+(replies?'':'<button class="link" data-thread="'+p.parent+'">See thread</button>')+'</div>'
-  const headline=p.type==='review'?'★'.repeat(p.stars)+'☆'.repeat(5-p.stars)+' review':
-    (p.type==='trip'?'Trip • ':'')+(caught(p)?p.amount+' × '+safe(p.species)+(p.weight?' · '+p.weight+' lb':'')+(p.length?' · '+p.length+' in':''):'Skunked')
+  const rated=p.stars?'<span class="stars" aria-label="'+p.stars+' out of 5 stars">'+'★'.repeat(p.stars)+'☆'.repeat(5-p.stars)+'</span>':''
+  const headline=p.type==='review'?'Review':caught(p)?fishIn(p).map(describe).join('<br>'):'Skunked'
   const weather=p.weather && p.type!=='review'?record(p).weather:null
   const comments=replies?latest().filter(c=>c.type==='comment' && c.parent===p.id).reverse():[]
-  return '<article class="post"><div class="row"><div>'+by+(mine?' (you)':'')+'</div><span>'+safe(p.date)+' '+(p.type==='review'?'':p.hour)+'</span></div>'+
-    '<h3>'+headline+'</h3><button class="link" data-place="'+p.id+'">'+safe(p.water.name)+(p.pin?' • Show pin':' • Water map')+'</button>'+
+  return '<article class="post"><div class="row"><div>'+by+'</div><small>'+day(p.date)+(p.type==='review'?'':' · '+p.hour)+'</small></div>'+
+    '<h3>'+headline+' '+rated+'</h3><button class="link" data-place="'+p.id+'">'+safe(p.water.name)+(p.pin?' (exact spot)':'')+'</button>'+
     (p.type!=='review' && p.gear?'<p><b>Tackle</b> '+safe(p.gear)+'</p>':'')+
-    '<p>'+safe(p.text)+'</p>'+p.photos.map((img,i)=>'<button class="photo" data-photo="'+p.id+'" data-index="'+i+'"><img loading="lazy" alt="Catch photo '+(i+1)+'" src="'+img+'"></button>').join('')+
-    (weather?'<small>Estimated • '+weather.sky+' · '+weather.airF+'°F air · '+weather.windMph+' mph · '+weather.pressureHPa+' hPa</small>':'')+
-    comments.map(c=>card(c)).join('')+'<div><button class="link" data-reply="'+p.id+'">Comment</button> · <button class="link" data-thread="'+p.id+'">Thread</button></div></article>'
+    (p.text?'<p>'+safe(p.text)+'</p>':'')+p.photos.map((img,i)=>'<button class="photo" data-photo="'+p.id+'" data-index="'+i+'"><img loading="lazy" alt="Catch photo '+(i+1)+'" src="'+img+'"></button>').join('')+
+    (weather?'<small>'+weather.sky+' · '+Math.round(weather.airF)+'°F · wind '+Math.round(weather.windMph)+' mph · '+Math.round(weather.pressureHPa)+' hPa</small>':'')+
+    comments.map(c=>card(c)).join('')+'<div class="actions">'+(p.private?'<button data-share="'+p.id+'">Share on the forum</button><button class="link" data-delete="'+p.id+'">Delete</button>':
+    '<button class="link" data-reply="'+p.id+'">Comment</button>'+(replies?'':'<button class="link" data-thread="'+p.id+'">See thread</button>'))+'</div></article>'
 }
 function draw(){
-  if(map){
-    waterList($('filter'),'All waters')
-    $('filter').value=active
-    showMarkers()
-    const water=known.get(active)
-    const rows=threads().filter(p=>!water||waterId(p.water)===active)
-    const pin=events.get(focus)?.pin
-    $('board').textContent=pin?'Selected pin':water?.name||'All waters'
-    const local=pin?rows.filter(p=>p.pin?.join()===pin.join()):rows
-    const visible=local.filter(p=>!$('category').value||($('category').value==='catch'?caught(p):p.type===$('category').value))
-    $('rating').textContent=totalFish(local)+' caught'+(water?' · '+rating(local):'')
-    $('posts').innerHTML=(pin?'<div class="inside"><button class="link" data-water="back">View all posts at '+safe(water.name)+'</button></div>':'')+
-      (visible.map(p=>card(p)).join('')||'<div class="inside">No posts here yet. Log a catch, report a trip or review a fishing spot.</div>')
-  }
+  const waterNames=new Map(threads().map(p=>[waterId(p.water),p.water]))
+  if(active && known.has(active)) waterNames.set(active,known.get(active))
+  waterList($('filter'),'All waters',[...waterNames].sort((a,b)=>a[1].name.localeCompare(b[1].name)))
+  $('filter').value=active
+  const water=known.get(active),pin=events.get(focus)?.pin,thread=events.get(threadId)
+  const rows=thread?[thread]:threads().filter(p=>(!water||waterId(p.water)===active) && (!pin||p.pin?.join()===pin.join()))
+  const kinds={fish:caught,skunk:p=>p.skunk,rated:p=>p.stars}
+  const visible=rows.filter(kinds[$('category').value]||(()=>true))
+  $('board').textContent=thread?'Thread':pin?water?.name+', one spot':water?.name||'All waters'
+  $('rating').textContent=totalFish(rows)+' fish logged'+(water && !thread?' · '+rating(rows):'')
+  $('posts').innerHTML=(thread||pin?'<button class="link" data-back="1">Back to '+safe(water?.name||'all waters')+'</button>':'')+
+    (visible.map(p=>card(p)).join('')||'<div class="empty">No trips here yet. Log yours and be the first.</div>')
+  const recent=threads().slice(0,2)
+  $('teaser').innerHTML=recent.map(p=>'<p><b>'+(p.type==='review'?'Review':caught(p)?describe(p):'Skunked')+'</b><br><small>'+safe(p.water.name)+' · '+day(p.date)+'</small></p>').join('')||'<p>No shared trips yet. Your logbook works without an account.</p>'
   $('auth').hidden=!!user
-  $('profile').hidden=$('history').hidden=$('logout').hidden=!user
-  if(user){
-    $('identity').innerHTML=author(user.pub,user.name)
-    const own=latest().filter(p=>p.pub===user.pub && p.type!=='profile')
-    const stats=summary(own)
-    $('stats').innerHTML='<div class="quick"><div>Fish caught<strong>'+stats.catches+'</strong></div><div>Trips<strong>'+stats.trips+'</strong></div><div>Skunked<strong>'+stats.skunks+'</strong></div><div>Success<strong>'+stats.rate+'</strong></div></div><b>Highest success rate</b> '+safe(stats.best)
-    $('mine').innerHTML=own.map(p=>card(p,false)).join('')||'<div class="inside">You haven’t posted yet.</div>'
-  }else $('mine').textContent=$('identity').textContent=''
+  $('profile').hidden=$('copyKey').hidden=!user
+  $('identity').innerHTML=user?author(user.pub,user.name):'<p>Saved on this device. No account needed.</p>'
+  const own=[...logbook,...latest().filter(p=>user && p.pub===user.pub && p.type!=='profile')].sort((a,b)=>b.time-a.time)
+  const stats=summary(own)
+  $('stats').innerHTML=own.length?'<div class="tiles"><div><strong>'+stats.catches+'</strong>Fish</div><div><strong>'+stats.trips+'</strong>Trips</div><div><strong>'+stats.rate+'</strong>Trips with fish</div></div>'+(stats.trips?'<p class="hint">Best water: '+safe(stats.best)+'</p>':''):''
+  $('mine').innerHTML=own.map(p=>card(p,false)).join('')||'<div class="empty">Your trips will show up here. Log one after your next outing, even if you got skunked.</div>'
+  redrawMap()
 }
-function showBoard(){
-  $('board').scrollIntoView({block:'start'})
-}
-for(const host of [$('mine'),$('posts')]) host.onclick=e=>{
+for(const host of [$('mine'),$('posts')]) host.onclick=async e=>{
   const action=e.target.closest('button')?.dataset
   if(!action) return
-  if(action.reply) return compose('comment',action.reply)
+  if(action.share) return share(action.share)
+  if(action.delete){if(confirm('Delete this private trip? This cannot be undone.')) await forget(action.delete);return}
+  if(action.reply) return compose('comment',{thread:action.reply})
   if(action.photo){
-    $('fullPhoto').src=events.get(action.photo).photos[+action.index]
+    const img=new Image()
+    img.alt='Catch photo'
+    img.src=allPosts().find(p=>p.id===action.photo).photos[+action.index]
+    $('fullPhoto').replaceChildren(img)
     $('lightbox').showModal()
     return
   }
-  if(action.water) return selectWater(active)
-  const p=events.get(action.thread||action.place)
-  if(!p?.water){host.insertAdjacentHTML('afterbegin','<p>Thread unavailable on these relays.</p>');return}
-  page('forum')
-  selectWater(waterId(p.water),p)
+  if(action.back) return selectWater(active)
+  const p=allPosts().find(p=>p.id===(action.thread||action.place))
+  if(!p?.water){$('accountMessage').textContent='That post is not available right now.';return}
   if(action.thread){
-    $('board').textContent=p.water.name+' • Thread'
-    $('posts').innerHTML='<div class="inside"><button class="link" data-water="back">Back to water</button></div>'+card(p)
-    showBoard()
-  }else $('catchMap').scrollIntoView({block:'center'})
-}
-function page(which){
-  $('guidePage').hidden=which!=='home'
-  $('community').hidden=which!=='forum'
-  $('profilePage').hidden=which!=='account'
-  for(const id of ['home','forum','account']) $(id).classList.toggle('current',id===which)
-  if(which==='forum'){
-    if(!map){
-      map=createMap('catchMap')
-      marineMap(map,'marineForum')
-      markers=L.layerGroup().addTo(map)
-      map.on('zoomend',showMarkers)
-    }
-    map.invalidateSize()
+    selectWater(waterId(p.water))
+    threadId=p.id
+    location.hash='forum'
     draw()
-  }else if(which==='account'){
-    if(!user) userList()
-    draw()
-  }else window.dispatchEvent(new Event('resize'))
-  window.scrollTo(0,0)
+    window.scrollTo(0,0)
+  }else hooks.show(p)
 }
-$('forum').onclick=()=>page('forum')
-$('account').onclick=()=>{postType=null;page('account')}
-$('openMap').onclick=$('publicMap').onclick=()=>{
-  page('forum')
-  $('catchMap').scrollIntoView({block:'center'})
+$('statsFile').onclick=()=>save('NathFish-statistics-'+currentDay()+'.json',statistics(threads().filter(p=>!active||waterId(p.water)===active)))
+export function openReports(post){
+  if(post.private){location.hash='profile';return}
+  location.hash='forum'
+  selectWater(waterId(post.water),post)
 }
-$('planHere').onclick=()=>{
-  page('home')
-  const w=known.get(active)
-  guideAt(events.get(focus)?.pin||coords(map),w?.name)
-}
-for(const el of [$('home'),$('research')]) el.addEventListener('click',()=>page('home'),true)
-$('statsFile').onclick=()=>{
-  const rows=threads().filter(p=>!active||waterId(p.water)===active)
-  const file=new Blob([JSON.stringify(statistics(rows),null,2)],{type:'application/json'})
-  const a=document.createElement('a')
-  a.download='NathFish-statistics-'+currentDay()+'.json'
-  a.href=URL.createObjectURL(file)
-  a.click()
-  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-}
-export function initForum(callback){
-  guideAt=callback
-  sync()
+export function initForum(callbacks){
+  Object.assign(hooks,callbacks)
+  userList()
+  loadLogbook()
+  sync().catch(()=>{$('network').textContent='Offline. Showing saved posts.'})
 }
 export function catchContext(candidates,date){
   return similar(statistics(threads()).reports,candidates,date)

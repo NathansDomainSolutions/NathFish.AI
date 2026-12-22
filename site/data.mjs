@@ -1,33 +1,58 @@
 import {instructions,bridge} from './ai.mjs'
 import {minutes} from './guide.mjs'
-export async function json(url){
-  const res=await fetch(url,{signal:AbortSignal.timeout(10000)})
-  if(!res.ok) throw Error('Data request failed ('+res.status+')')
+export async function json(url,wait=10000){
+  const res=await fetch(url,{signal:AbortSignal.timeout(wait)})
+  if(!res.ok) throw Object.assign(Error('Data request failed ('+res.status+')'),{status:res.status})
   return res.json()
 }
 
 const recent = time => Date.now()-Date.parse(time) < 6*3600000 && Date.parse(time)<=Date.now()
 export async function gauges(){
   const [us,co]=await Promise.all([
-    json('https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?monitoring_location_id=USGS-07099400&f=json').catch(()=>null),
-    json('https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrystation/?format=json&abbrev=ARKPUECO').catch(()=>null)])
+    json('https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?monitoring_location_id=USGS-07099400&f=json',6000).catch(()=>null),
+    json('https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrystation/?format=json&abbrev=ARKPUECO',6000).catch(()=>null)])
   const temp=us?.features?.map(f=>f.properties).find(t=>t.parameter_code==='00010' && t.unit_of_measure==='degC' && recent(t.time) && t.value!=null && t.value>=-2 && t.value<45)
   const row=co?.ResultList?.find(t=>t.units==='CFS' && recent(t.measDateTime) && t.measValue!=null && t.measValue>=0)
   return {water:temp?Math.round(temp.value*1.8+32):null,waterTime:temp?.time,flow:row?.measValue,flowTime:row?.measDateTime}
 }
 
-export async function forecast(spots){
+// Open-Meteo refuses more than two requests at once from one visitor, so they wait in line.
+const line=[]
+let busy=0
+export function inLine(job,first){
+  return new Promise((resolve,reject)=>{
+    line[first?'unshift':'push'](()=>job().then(resolve,reject))
+    next()
+  })
+}
+function next(){
+  while(busy<2 && line.length){
+    busy++
+    line.shift()().finally(()=>{busy--;next()})
+  }
+}
+// Now and then a request stalls while the next one answers in a second, so give up early and ask again.
+export async function patient(ask,pause=1500,limits=[6000,8000,12000,20000]){
+  for(let i=0;;i++){
+    try{return await ask(limits[i])}
+    catch(e){
+      if(i===limits.length-1 || e.status!==429 && e.name!=='TimeoutError') throw e
+      if(e.status===429) await new Promise(r=>setTimeout(r,pause*2**i))
+    }
+  }
+}
+
+export async function forecast(spots,strict=true){
   const hourly='temperature_2m,precipitation_probability,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,pressure_msl,wind_gusts_10m'
   const params=new URLSearchParams({latitude:spots.map(s=>s.pin[0]),longitude:spots.map(s=>s.pin[1]),hourly,
     daily:'sunrise,sunset,temperature_2m_min,temperature_2m_max',forecast_days:7,past_days:3,
     timezone:'auto',temperature_unit:'fahrenheit',wind_speed_unit:'mph'})
-  const list=[].concat(await json('https://api.open-meteo.com/v1/forecast?'+params))
-  for(const w of list){
-    if(!w.daily?.time[9] || !w.hourly?.time?.length || w.daily.time[3]!==new Date().toLocaleDateString('sv-SE',{timeZone:w.timezone})
+  const list=[].concat(await patient(wait=>json('https://api.open-meteo.com/v1/forecast?'+params,wait)))
+  const bad=w=>!w.daily?.time[9] || !w.hourly?.time?.length || w.daily.time[3]!==new Date().toLocaleDateString('sv-SE',{timeZone:w.timezone})
       || hourly.split(',').some(key=>!w.hourly[key]?.slice(72).every(Number.isFinite))
-      || w.daily.sunrise.slice(3).some(t=>!t) || w.daily.sunset.slice(3).some(t=>!t)) throw Error('Incomplete or stale forecast')
-  }
-  return list
+      || w.daily.sunrise.slice(3).some(t=>!t) || w.daily.sunset.slice(3).some(t=>!t)
+  if(strict && list.some(bad)) throw Error('Incomplete or stale forecast')
+  return list.map(w=>bad(w)?null:w)
 }
 
 export async function tideTable([lat,lon], dates,zone){

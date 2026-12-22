@@ -108,3 +108,55 @@ test('MRIP is coastal only, preserves reporting periods and omits imprecise esti
     assert.ok(p.catch.every(c=>c.fish>0 && c.pse<=30 && c.low95<=c.fish && c.high95>=c.fish))
   }
 })
+
+import {valid,tally,fishIn} from './site/community.mjs'
+test('one trip can hold several species and stays readable for older pages',()=>{
+  const fish=[{species:'Rainbow trout',amount:3,weight:null,length:14},{species:'Brown trout',amount:1,weight:2,length:null}]
+  const {species,amount,weight,length,...base}=trip
+  const log={...base,...tally(fish),stars:4}
+  assert.equal(log.amount,4)
+  assert.equal(log.length,14)
+  assert.equal(fishIn(log).length,2)
+  assert.ok(valid(log))
+  assert.ok(!valid({...log,amount:9}))
+  assert.ok(!valid({...log,stars:7}))
+  assert.ok(!valid({...log,fish:[{species:'',amount:4}]}))
+  assert.equal(tally([fish[0]]).fish,undefined)
+  assert.ok(valid({...base,skunk:true}))
+  assert.equal(rating([{...log,pub:'a',time:1}]),'4.0 / 5 (1)')
+})
+import {match} from './site/search.mjs'
+import {nearby,inView,toSpot} from './site/waters.mjs'
+import {readFile} from 'node:fs/promises'
+test('water search ranks exact names and respects the state',()=>{
+  const rows=[['Higgins Lake Outlet',4,44,-84,'MI'],['Lake Higgins',2,36,-79,'NC'],['Higgins Lake',1,44.4,-84.7,'MI',39],['Hidden Lake',2,1,1,'MI']]
+  assert.deepEqual(match(rows,'higgins lake').map(r=>r[4]),['MI','NC','MI'])
+  assert.deepEqual(match(rows,'Higgins Lake','NC').map(r=>r[0]),['Lake Higgins'])
+})
+test('every state has numbered waters and Pueblo keeps its three guides',async t=>{
+  const real=globalThis.fetch
+  t.after(()=>{globalThis.fetch=real})
+  globalThis.fetch=async url=>new Response(await readFile('site/'+url))
+  const near=await nearby([38.2545,-104.6091])
+  assert.deepEqual(near.filter(w=>w.spot).map(w=>w.name).sort(),['Arkansas River Tailwater','Lake Pueblo','Runyon Lake'])
+  assert.equal(new Set(near.map(w=>w.name)).size,near.length)
+  assert.equal(toSpot(near.find(w=>w.name==='Runyon Lake')).stock,'Runyon Lake')
+  for(const [lat,lon] of [[44.76,-85.62],[29.76,-95.36],[61.2,-149.9],[21.3,-157.8],[25.8,-80.3],[47.6,-122.3],[43.7,-70.3]])
+    assert.ok((await inView({south:lat-1,north:lat+1,west:lon-1,east:lon+1},9)).length>5,lat+','+lon)
+})
+test('weather requests run two at a time, guide first, and wait out rate limits',async()=>{
+  const {inLine,patient}=await import('./site/data.mjs')
+  let running=0,most=0
+  const order=[]
+  const job=n=>async()=>{most=Math.max(most,++running);order.push(n);await new Promise(r=>setTimeout(r,5));running--;if(n===2) throw Error('x')}
+  await Promise.allSettled([1,2,3,4,5].map(n=>inLine(job(n))).concat(inLine(job('guide'),true)))
+  assert.equal(most,2)
+  assert.deepEqual(order,[1,2,'guide',3,4,5])
+  let tries=0
+  assert.equal(await patient(async()=>{if(++tries<3) throw Object.assign(Error(),{status:429});return 'ok'},1),'ok')
+  await assert.rejects(patient(async()=>{tries++;throw Error('offline')},1))
+  assert.equal(tries,4)
+  const limits=[]
+  await assert.rejects(patient(async ms=>{limits.push(ms);throw new DOMException('slow','TimeoutError')},1,[6,8]))
+  assert.deepEqual(limits,[6,8])
+})

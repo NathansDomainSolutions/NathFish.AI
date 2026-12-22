@@ -7,7 +7,7 @@ export const pueblo = [
    first:'Start on the south bank just upstream of the footbridge. Cast 45° upstream to the soft edge of the white water. Let the fly drift beside the foam, then lift before it swings into the rocks.',
    cover:'Moderate snag risk around cobble. Start with a lightly weighted fly under an indicator. If it hangs twice, shorten the drop by 6 inches. Check for trailing weed after each drift.',
    access:'Use marked river trails and fish from the bank. Dam releases can change abruptly. Use artificial flies or lures and release trout. Check posted boundaries and the special rules downstream of Valco.'},
-  {name:'Lake Pueblo', kind:1, pin:[38.27456,-104.75210], place:'North shore, cove point off Juniper Road',
+  {name:'Lake Pueblo', alias:'Pueblo Reservoir', kind:1, pin:[38.27456,-104.75210], place:'North shore, cove point off Juniper Road',
    more:[['Inner cove, east bank',38.27547,-104.75225],['West lip of the cove',38.27378,-104.75365]],
    species:'Walleye, smallmouth and largemouth bass, wiper, channel catfish, crappie', target:'Walleye',stock:'Pueblo Reservoir',
    size:'Rig for 12–20 inch fish around the point, with room for a larger wiper. This is a gear estimate, not a harvest limit.',

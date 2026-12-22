@@ -46,13 +46,29 @@ export function localAnswer(topic,p,g,nearby,q){
     case 'boat':return g.craft+' '+p.spot.access
     case 'fish':
       if(/stock/.test(q) && nearby.length && !/runyon|arkansas|reservoir|lake pueblo/.test(q))
-        return 'Pueblo-area trout reports include '+nearby.slice(0,4).map(r=>r.name+' ('+r.date+')').join(', ')+'. Releases may predate the report.'
-      return p.spot.species+'. '+(p.spot.stock?g.stocking:'No local stocking feed.')+' '+g.season
+        return 'Recent trout stocking reports: '+nearby.slice(0,4).map(r=>r.name+' ('+r.date+')').join(', ')+'. Releases may predate the report.'
+      return p.spot.species+(/[.]$/.test(p.spot.species)?' ':'. ')+(p.spot.stock?g.stocking+' ':'')+g.season
     case 'tide':return p.spot.kind!==3?'This is an inland spot. Choose a coastal pin for NOAA tide predictions.':turns.length?turns[0].station+' · '+turns.map(t=>t.type+' '+String(Math.floor(t.minutes/60)).padStart(2,'0')+':'+String(t.minutes%60).padStart(2,'0')).join(', ')+' local time. Avoid spots where a rising tide can cut off your exit.':'No nearby NOAA tide predictions available.'
     case 'weather':return (p.water!=null?'Latest river temperature '+p.water+'°F. ':'Water temperature unavailable. ')+(p.flow!=null?'Flow '+p.flow+' cfs. ':'')+(b?'Forecast air '+b.air+'°F, '+b.wind+' mph wind from the '+b.dir+', gusts '+b.gust+' mph. '+g.pressure:g.why)
     case 'knots':return 'Try a Palomar knot. Pass a doubled loop through the eye, tie a loose overhand knot, then pass the hook through the loop. Wet it, pull both ends slowly and trim the tag. Test the knot before casting.'
     case 'release':return 'Wet your hands first. Keep the fish in the water, support its belly and avoid touching the gills. Use forceps to remove the hook gently. Let it swim away under its own power.'
     case 'habits':return 'Changing light can help predators approach prey. On moving water, insects drifting along current seams offer food without a long chase. Watch for rises before switching to a dry fly. There is no fixed feeding hour.'
-    default:return 'I can compare spots, forecast windows, rigs, species, stocking, ice and access. This question needs a conversational model.'
+    default:return 'I can compare spots, forecast windows, rigs, species, stocking, ice and access. This one needs connected AI.'
+  }
+}
+
+// Answers that hold anywhere, for visitors who have not picked a water yet.
+export function generalAnswer(topic,q,month,stock){
+  const cold=month<3||month>10
+  switch(topic){
+    case 'knots':case 'release':case 'habits':return localAnswer(topic,{tides:[]},{},[],q)
+    case 'fish':
+      if(/stock/.test(q) && stock) return 'Latest Colorado trout stocking: '+stock.reports.slice(0,5).map(r=>r.name+' ('+r.date+')').join(', ')+'. Other states publish their own reports.'
+      return 'It depends on the water. Your state fish and wildlife agency lists species for most public lakes and rivers.'
+    case 'tackle':case 'cast':return cold?'In cold water, go small and slow. For trout, try a size 18–22 midge or a 1/16 oz jig. For bass, crawl a small jig along the bottom and pause often.':'For trout, try a 1/16 oz spinner or a small nymph under a float. For bass, rig a 3-inch soft worm weedless near cover. Where bait is legal, a worm under a float catches almost anything.'
+    case 'ice':return 'We can’t judge ice from here. Ice thickness changes across a single lake. Check with a local shop or agency, test as you go and stay off if you have any doubt.'
+    case 'tide':return 'Moving water usually fishes better than slack water. Pick a coastal spot on the map to see its NOAA tide times.'
+    case 'spot':case 'schedule':case 'weather':return cold?'In the cold months, late morning to mid-afternoon is often best because the water has had time to warm.':'The first two hours of daylight and the last two before dark are usually best. Cloudy days can stretch both.'
+    default:return 'I can help with timing, bait, casting, knots, ice and handling fish. For anything else, connect AI.'
   }
 }
