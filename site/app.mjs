@@ -24,7 +24,7 @@ const tabs=['Where to cast','Bait & tackle','Fish','Access & ice']
 let regional=()=>null, queued=''
 let spots=[], data, stock, tides=[], current, guide, target, active=0, day=0, key=store.get('key')||'', notes=store.get('notes')||'', share=!!store.get('share')
 let requestID=0, pending, question='', selected='all', fetched, area='', pairing='', options=[],researchNotes=''
-const colorado=()=>spots[0]?.state==='CO'
+const colorado=()=>(current?.spot||spots[+selected||0])?.state==='CO'
 const home=()=>spots.some(s=>s.more)
 
 for(const modal of document.querySelectorAll('dialog')){
@@ -265,6 +265,7 @@ async function reset(choice='all',then=''){
   queued=''
   regional=()=>null
   $('coast').hidden=$('welcome').hidden=true
+  coastSpot=null
   $('answer').hidden=true
   if(!then) $('question').value=''
   $('reportHero').hidden=$('reportPanel').hidden=$('weatherPanel').hidden=false
@@ -295,7 +296,7 @@ async function reset(choice='all',then=''){
   if(then && data){$('question').value=then;ask(false)}
 }
 function resources(){
-  const s=spots[0],state=states[s.state]
+  const s=current?.spot||spots[+selected||0],state=states[s.state]
   const list=colorado()?[['https://cpw.state.co.us/fishing','Colorado fishing rules'],...home()?[['https://cpw.state.co.us/state-parks/lake-pueblo-state-park','Lake Pueblo closures and access'],['https://cpw.state.co.us/state-wildlife-areas/runyonfountain-lakes-swa','Runyon Lake access']]:[],['https://cpw.state.co.us/activities/fishing/learn-fish/ice-fishing','Ice safety']]:
     [['https://www.google.com/search?q='+encodeURIComponent((state||'local')+' official fishing regulations'),'Find '+(state||'local')+' fishing rules']]
   $('links').innerHTML=list.map(([url,text])=>'<a href="'+url+'" target="_blank" rel="noopener">'+text+'</a>').join('')
@@ -315,10 +316,24 @@ function chips(){
   }))
 }
 chips()
+function stalled(text,retry){
+  for(const id of ['report','conditions']){
+    const p=document.createElement('p'),again=document.createElement('button')
+    p.textContent=text
+    again.textContent='Retry'
+    again.onclick=retry
+    $(id).replaceChildren(p,again)
+  }
+}
 async function load(first){
   const id=++requestID
   $('notice').textContent=first?'':'Updating…'
   $('refresh').disabled=true
+  if(!data){
+    $('report').innerHTML='<p>Comparing fishing windows…</p>'
+    $('conditions').textContent='Loading forecast…'
+  }
+  const slow=setTimeout(()=>{if(id===requestID && !data) stalled('The forecast is slow to answer.',()=>load(first))},12000)
   try{
     const [weather,gauge,snapshot,rules]=await Promise.all([inLine(()=>forecast(spots),true),spots.some(s=>s.kind===0)?gaugeReadings():{},json('stock.json').catch(()=>null),engine])
     const sea=spots[+selected||0]
@@ -334,7 +349,6 @@ async function load(first){
     if(first && !list(0).some(p=>p.best) && list(1).some(p=>p.best)) day=1
     $('notice').textContent=''
     render()
-    coastalPanel(sea,tide[0]?.state,fn=>{if(id===requestID) regional=fn})
   }catch(e){
     if(id!==requestID) return
     const text=data?'Update failed. Showing the report from '+fetched.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.':'The weather service did not answer, so there is no score yet.'
@@ -344,12 +358,14 @@ async function load(first){
     again.onclick=()=>load(first)
     $('notice').append(again)
     if(!data){
-      $('conditions').textContent='No forecast available.'
-      $('report').innerHTML='<p>Your spot is saved. Retry when you have a signal.</p>'
+      stalled('No forecast available. Your spot is saved, so retry when you have a signal.',()=>load(first))
       $('bigScore').innerHTML='<b>–</b><span></span>'
       locate(spots[+selected||0])
     }
-  }finally{if(id===requestID) $('refresh').disabled=false}
+  }finally{
+    clearTimeout(slow)
+    if(id===requestID) $('refresh').disabled=false
+  }
 }
 $('refresh').onclick=()=>load()
 setInterval(()=>{if(spots.length && !document.hidden && !pending) load()},900000)
@@ -407,6 +423,8 @@ function render(){
   document.querySelectorAll('.tabs button').forEach((btn,i)=>btn.onclick=()=>{active=i;details()})
   details()
   locate(s)
+  resources()
+  coast(s)
   $('nearPanel').hidden=all.length<2
   $('alternatives').replaceChildren(...[...all].sort((a,b)=>points(b)-points(a)).map(x=>{
     const m=points(x),btn=document.createElement('button')
@@ -422,6 +440,16 @@ function render(){
     $('stockNear').innerHTML=table(rows.map(r=>[r.name,dateLabel(r.date)]))
   }
   conditions(zone)
+}
+// NOAA estimates only for salt water: inland bays have no tide station nearby.
+let coastSpot
+function coast(s){
+  if(coastSpot===s) return
+  coastSpot=s
+  regional=()=>null
+  const {daily,timezone}=data.weather[0]
+  const state=s.kind===3?tideTable(s.pin,daily.time,timezone).then(t=>t.length?t[0].state:null,()=>s.state):Promise.resolve(null)
+  state.then(st=>{if(coastSpot===s) coastalPanel(s,st,fn=>{if(coastSpot===s) regional=fn})})
 }
 const sky=b=>b.code>=71 && b.code<=77?['snow','Snow']:b.code>=51?['rain','Rain likely']:b.cloud>70?['cloud','Mostly cloudy']:b.cloud>25?['cloud','Partly cloudy']:['sun','Mostly clear']
 function hours(){
@@ -475,10 +503,11 @@ function conditions(zone){
     metrics.push(['NOAA tides',events[0]?.station||'No nearby predictions'])
     events.forEach(t=>metrics.push([t.type==='H'?'High':'Low',fmt(t.minutes)+' · '+t.feet.toFixed(1)+' ft MLLW']))
   }
-  $('conditions').innerHTML=top+table(metrics)+(spot.kind===0 && water==null?'<p class="hint">The river gauge did not answer, so this score uses weather only. Refresh to try again.</p>':'')+'<details><summary>Hourly forecast</summary>'+
+  $('conditions').innerHTML=top+table(metrics)+(spot.kind===0 && water==null?'<p class="hint">The river gauge did not answer, so this score uses weather only. <button class="link" id="gaugeRetry">Retry</button></p>':'')+'<details><summary>Hourly forecast</summary>'+
     table([['Time','Air','Wind','Gust','Precip.'],...rows.map(r=>[clock(r.hour),r.air+'°F',r.wind+' mph',r.gust+' mph',r.rain+'%'])])+
     esc(guide.pressure)+'</details><small>Updated '+stamp(fetched,zone)+' · '+esc(zone)+'<br><a href="https://open-meteo.com/">Open-Meteo</a>'+
     (spot.kind===0?' · <a href="https://waterdata.usgs.gov/monitoring-location/USGS-07099400/">USGS</a> · <a href="https://dwr.state.co.us/Tools/StationsLite/ARKPUECO">Colorado DWR</a>':'')+'</small>'
+  if($('gaugeRetry')) $('gaugeRetry').onclick=()=>load()
 }
 
 $('period').onchange=()=>{if(data) render()}
@@ -643,7 +672,8 @@ initForum({near:()=>spots,show(p){
 route()
 json('stock.json').then(s=>{stock=s;stockTable()}).catch(stockTable)
 const last=store.get('place')
-if(last?.spots?.length) try{
+// A damaged saved place keeps the search hero instead of an empty spot header.
+if(last?.area && last.spots?.length && (!last.choice || last.choice==='all' || last.spots[last.choice])) try{
   area=last.area
   spots=last.spots.map(s=>pueblo.some(p=>p.name===s.name)?{...pueblo.find(p=>p.name===s.name),state:'CO'}:toSpot(s))
   reset(last.choice)

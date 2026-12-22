@@ -18,6 +18,7 @@ let logbook=[]
 export const allPosts=()=>[...logbook,...threads()]
 let active='',user,secret,postType,parent,center,subscription,picker,focus='',threadId='',pendingPost,hooks={plan(){},near:()=>[]},sharing
 let memory,choices=new Map()
+let feed='loading',attempt=0
 async function records(name,mode,work){
   if(!memory) memory=new Promise((resolve,reject)=>{
     const req=indexedDB.open('nathfish.posts',2)
@@ -58,8 +59,17 @@ function accept(event){
 }
 async function sync(){
   subscription?.close()
-  $('network').textContent='Connecting…'
-  let timer
+  const mine=++attempt
+  let timer,late
+  const settle=(state,text)=>{
+    if(mine!==attempt) return
+    clearTimeout(late)
+    feed=state
+    $('network').textContent=text
+    draw()
+  }
+  settle('loading','Connecting…')
+  late=setTimeout(()=>settle('failed','Could not connect.'),10000)
   const filter={kinds:[kind],'#t':[group],limit:500}
   const receive=e=>{
     if(!accept(e)) return
@@ -68,9 +78,8 @@ async function sync(){
   }
   subscription=pool.subscribeMany(relays,filter,{onevent:receive,oneose(){
     const count=[...pool.listConnectionStatus().values()].filter(Boolean).length
-    $('network').textContent=count?'Live':'Offline. Showing saved posts.'
-    draw()
-  },onclose(){if($('network').textContent==='Connecting…') $('network').textContent='Could not connect. Try Refresh.'}})
+    count?settle('ok','Live'):settle('failed','Offline. Showing saved posts.')
+  },onclose(){if(feed==='loading') settle('failed','Could not connect.')}})
   if(user){
     for(const e of await archive().catch(()=>[])) if(e.pubkey===user.pub) receive(e)
     const mine=await pool.querySync(relays,{...filter,authors:[user.pub]},{maxWait:5500})
@@ -403,6 +412,8 @@ function card(p,replies=true){
     comments.map(c=>card(c)).join('')+'<div class="actions">'+(p.private?'<button data-share="'+p.id+'">Share on the forum</button><button class="link" data-delete="'+p.id+'">Delete</button>':
     '<button class="link" data-reply="'+p.id+'">Comment</button>'+(replies?'':'<button class="link" data-thread="'+p.id+'">See thread</button>'))+'</div></article>'
 }
+// An empty list only means "no trips" once the forum has answered.
+const empty=none=>'<div class="empty">'+(feed==='ok'?none:feed==='loading'?'Loading posts…':'The forum did not answer. Your logbook still works.<br><button data-retry="1">Retry</button>')+'</div>'
 function draw(){
   const waterNames=new Map(threads().map(p=>[waterId(p.water),p.water]))
   if(active && known.has(active)) waterNames.set(active,known.get(active))
@@ -415,9 +426,9 @@ function draw(){
   $('board').textContent=thread?'Thread':pin?water?.name+', one spot':water?.name||'All waters'
   $('rating').textContent=totalFish(rows)+' fish logged'+(water && !thread?' · '+rating(rows):'')
   $('posts').innerHTML=(thread||pin?'<button class="link" data-back="1">Back to '+safe(water?.name||'all waters')+'</button>':'')+
-    (visible.map(p=>card(p)).join('')||'<div class="empty">No trips here yet. Log yours and be the first.</div>')
+    (visible.map(p=>card(p)).join('')||empty('No trips here yet. Log yours and be the first.'))
   const recent=threads().slice(0,2)
-  $('teaser').innerHTML=recent.map(p=>'<p><b>'+(p.type==='review'?'Review':caught(p)?describe(p):'Skunked')+'</b><br><small>'+safe(p.water.name)+' · '+day(p.date)+'</small></p>').join('')||'<p>No shared trips yet. Your logbook works without an account.</p>'
+  $('teaser').innerHTML=recent.map(p=>'<p><b>'+(p.type==='review'?'Review':caught(p)?describe(p):'Skunked')+'</b><br><small>'+safe(p.water.name)+' · '+day(p.date)+'</small></p>').join('')||empty('No shared trips yet. Your logbook works without an account.')
   $('auth').hidden=!!user
   $('profile').hidden=$('copyKey').hidden=!user
   $('identity').innerHTML=user?author(user.pub,user.name):'<p>Saved on this device. No account needed.</p>'
@@ -427,9 +438,10 @@ function draw(){
   $('mine').innerHTML=own.map(p=>card(p,false)).join('')||'<div class="empty">Your trips will show up here. Log one after your next outing, even if you got skunked.</div>'
   redrawMap()
 }
-for(const host of [$('mine'),$('posts')]) host.onclick=async e=>{
+for(const host of [$('mine'),$('posts'),$('teaser')]) host.onclick=async e=>{
   const action=e.target.closest('button')?.dataset
   if(!action) return
+  if(action.retry) return sync()
   if(action.share) return share(action.share)
   if(action.delete){if(confirm('Delete this private trip? This cannot be undone.')) await forget(action.delete);return}
   if(action.reply) return compose('comment',{thread:action.reply})

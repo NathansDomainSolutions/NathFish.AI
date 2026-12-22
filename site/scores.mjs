@@ -8,7 +8,11 @@ const age=1800000,exact=new Map(),cells=new Map()
 const key=pin=>pin.join()
 let gauge
 export function gaugeReadings(){
-  if(!gauge || Date.now()-gauge.at>age) gauge={at:Date.now(),value:gauges()}
+  if(!gauge || Date.now()-gauge.at>age){
+    const mine=gauge={at:Date.now(),value:gauges()}
+    // A missed reading is asked for again next time, not kept for half an hour.
+    mine.value.then(g=>{if((g.water==null||g.flow==null) && gauge===mine) gauge=null})
+  }
   return gauge.value
 }
 // The guide and the map must agree, so forecasts loaded for a planned water win over shared ones.

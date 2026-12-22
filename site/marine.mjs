@@ -8,9 +8,9 @@ const months=['','Feb','Apr','Jun','Aug','Oct','Dec']
 const label=r=>r.state+' · '+r.coast
 const period=p=>p.year+' Jan–'+months[p.throughMonth/2]+' ('+p.status+')'
 const num=n=>Number(n).toLocaleString('en-US')
-let dataset
+let dataset,turn=0
 export async function surveys(){
-  if(!dataset) dataset=await fetch('mrip.json').then(r=>r.json())
+  if(!dataset) dataset=await fetch('mrip.json',{signal:AbortSignal.timeout(10000)}).then(r=>r.json())
   return dataset.regions
 }
 export function nearestRegion(regions,kind,state,pin){
@@ -102,11 +102,15 @@ export async function marineMap(map,id){
 }
 export async function coastalPanel(spot,state,changed){
   const panel=document.getElementById('coast')
+  const mine=++turn
   panel.replaceChildren()
-  panel.hidden=spot.kind!==3
+  // A null state means no salt water here.
+  panel.hidden=spot.kind!==3 || state===null
   if(panel.hidden) return
   let regions
-  try{regions=await surveys()}catch{panel.textContent='NOAA estimates unavailable.';return}
+  try{regions=await surveys()}catch{if(mine===turn) panel.textContent='NOAA estimates unavailable.';return}
+  if(mine!==turn) return
+  panel.hidden=!!state && state!=='FL' && !regions[state]
   if(panel.hidden) return
   const menu=document.createElement('select')
   menu.setAttribute('aria-label','Match coastal survey area')

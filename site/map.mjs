@@ -116,21 +116,29 @@ export async function pick(w){
   chosen=w
   for(const x of shown) x.marker?.setIcon(icon(x))
   card(w)
-  if(!w.plan) try{await rate([w]);if(chosen===w) card(w)}catch{}
+  if(w.plan) return
+  w.failed=false
+  card(w)
+  const show=()=>{if(chosen===w && !$('waterCard').hidden) card(w)}
+  const slow=setTimeout(()=>{if(!w.plan){w.failed=true;show()}},12000)
+  try{await rate([w])}catch{w.failed=true}
+  clearTimeout(slow)
+  show()
 }
 function card(w){
   const n=points(w.plan),b=w.plan?.best,rows=reportsAt(w)
   const el=$('waterCard')
   el.hidden=false
   el.innerHTML='<button class="x" aria-label="Close">×</button><div class="cardTop"><div class="score '+(w.plan?grade(n).toLowerCase().replace(' ',''):'wait')+'"><b>'+(w.plan?n:'…')+'</b><span>'+(w.plan?grade(n):'')+'</span></div><div><h3>'+safe(w.name)+'</h3><p>'+kindName[w.kind]+(states[w.state]?' · '+states[w.state]:'')+'</p></div></div>'+
-    (w.plan?'<p>'+(b?'<b>Best '+dateLabel(w.plan.date)+', '+clock(b.hour)+' – '+clock(b.end)+'</b><br>'+b.air+'°F · wind '+b.dir+' '+b.wind+' mph · '+b.rain+'% rain':'<b>No good window on '+dateLabel(w.plan.date)+'.</b><br>Storms, strong wind or warm water rule it out.')+'</p>':w.failed?'<p>No forecast right now.</p>':'<p>Loading forecast…</p>')+
+    (w.plan?'<p>'+(b?'<b>Best '+dateLabel(w.plan.date)+', '+clock(b.hour)+' – '+clock(b.end)+'</b><br>'+b.air+'°F · wind '+b.dir+' '+b.wind+' mph · '+b.rain+'% rain':'<b>No good window on '+dateLabel(w.plan.date)+'.</b><br>Storms, strong wind or warm water rule it out.')+'</p>':w.failed?'<p>No forecast right now. <button data-do="retry">Retry</button></p>':'<p>Loading forecast…</p>')+
     '<p>'+(rows.length?caughtAt(rows)+' fish in '+rows.length+(rows.length===1?' report':' reports'):'No catches logged yet')+'</p>'+
     '<div class="actions"><button class="gold" data-do="plan">Full plan</button><button data-do="log">Log a trip</button>'+(rows.length?'<button data-do="open">Reports</button>':'')+'</div>'
   el.onclick=e=>{
     const b=e.target.closest('button')
     if(!b) return
     if(b.className==='x'){el.hidden=true;chosen=null;return queue()}
-    if(b.dataset.do==='open') hooks.open(rows[0],w)
+    if(b.dataset.do==='retry') pick(w)
+    else if(b.dataset.do==='open') hooks.open(rows[0],w)
     else hooks[b.dataset.do](w)
   }
 }

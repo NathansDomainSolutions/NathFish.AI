@@ -55,9 +55,11 @@ export async function forecast(spots,strict=true){
   return list.map(w=>bad(w)?null:w)
 }
 
+let stationList
 export async function tideTable([lat,lon], dates,zone){
   const host='https://api.tidesandcurrents.noaa.gov/'
-  const {stations}=await json(host+'mdapi/prod/webapi/stations.json?type=tidepredictions')
+  stationList ||= json(host+'mdapi/prod/webapi/stations.json?type=tidepredictions').catch(e=>{stationList=null;throw e})
+  const {stations}=await stationList
   const km=s=>111*Math.hypot(s.lat-lat,(s.lng-lon)*Math.cos(lat*Math.PI/180))
   const station=stations.sort((a,b)=>km(a)-km(b))[0]
   if(km(station)>35) return []

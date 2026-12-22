@@ -54,7 +54,7 @@
 
 <section class="hero spotHero" id="reportHero" hidden>
 <div class="heroIn">
-<div class="heroRow"><div class="score big" id="bigScore"><b>…</b><span></span></div>
+<div class="heroRow"><div class="score big" id="bigScore"><b></b><span></span></div>
 <div class="heroText"><button id="change"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span id="area"></span><u>Change</u></button><h1 id="spotName"></h1><p id="spotPlace"></p></div></div>
 <div class="facts" id="facts"></div>
 <div class="days" id="days" role="group" aria-label="Fishing day"></div>
@@ -174,7 +174,7 @@
 <label class="check"><input type="checkbox" id="keep"> Remember this key in this browser</label>
 <p class="hint">Leave this off on a shared computer. Your question, spot and fishing data go to Groq when you ask.</p>
 <div class="actions"><button class="gold">Connect</button><button type="button" id="disconnect">Disconnect AI</button></div></form>
-<details><summary>Use Gemini on a Windows PC</summary><form id="pair">
+<details><summary>Advanced: Connect local Gemini on Windows PC</summary><form id="pair">
 <p>Extract the <a href="https://github.com/NathansDomainSolutions/NathFish.AI/archive/refs/heads/main.zip">project ZIP</a>, install <a href="https://nodejs.org">Node.js 22+</a> and the <a href="https://antigravity.google/docs/install/?tab=cli">Antigravity CLI</a>, then run <b>Connect Gemini.cmd</b>. Keep that window open and enter its pairing code. Allow local network access if asked.</p>
 <input id="code" aria-label="Private pairing code" type="password" maxlength="24" autocomplete="off" placeholder="Pairing code" required><button class="gold">Pair Gemini</button></form></details></dialog>
 <dialog id="notes"><h2>My notes</h2>
