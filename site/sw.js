@@ -1,6 +1,6 @@
 // Network first, so readers always get the newest guide. The saved copy covers dead spots at the ramp.
 const store='nathfish-1'
-const shell=['./','style.css','vendor/leaflet.css','vendor/leaflet.js','vendor/nostr.mjs','app.mjs','ai.mjs','community.mjs','data.mjs','forum.mjs','guide.mjs','map.mjs','marine.mjs','questions.mjs','rank.mjs','scores.mjs','search.mjs','spots.mjs','stats.mjs','waters.mjs','angler.wasm','stock.json','waters/index.json','river.webp','trout.webp','icon-192.png']
+const shell=['./','style.css','vendor/leaflet.css','vendor/leaflet.js','vendor/nostr.mjs','app.mjs','ai.mjs','community.mjs','data.mjs','forum.mjs','guide.mjs','map.mjs','marine.mjs','questions.mjs','rank.mjs','scores.mjs','search.mjs','session.mjs','spots.mjs','stats.mjs','waters.mjs','angler.wasm','stock.json','waters/index.json','river.webp','trout.webp','icon-192.png']
 const live=['api.open-meteo.com','api.waterdata.usgs.gov','dwr.state.co.us','api.tidesandcurrents.noaa.gov']
 self.addEventListener('install',e=>e.waitUntil(caches.open(store).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('nathfish-') && n!==store).map(n=>caches.delete(n)))).then(()=>self.clients.claim())))

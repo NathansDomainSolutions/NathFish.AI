@@ -132,12 +132,16 @@
 <label id="savedLabel">Profile<select id="saved"></select></label>
 <label id="usernameLabel">Username<input id="username" maxlength="28" autocomplete="username" required></label>
 <label>Password (at least 10 characters)<input id="password" type="password" minlength="10" maxlength="120" autocomplete="current-password" required></label>
+<label class="check"><input type="checkbox" id="showPass"> Show password</label>
+<label class="check"><input type="checkbox" id="stay"> Stay signed in on this device</label>
+<p class="hint">Leave this off on a shared computer.</p>
 <button class="gold" id="enter">Create profile</button>
 </form>
 <p class="hint">Save your recovery key after you sign up. We can’t reset a lost password. <button class="link" data-open="privacy">How accounts work</button></p>
 </section>
 <section class="card" id="profile" hidden>
 <div class="head"><h2>Profile</h2><button id="logout">Sign out</button></div>
+<label class="check"><input type="checkbox" id="keepSignedIn"> Stay signed in on this device</label>
 <form id="avatarForm"><label>Profile picture <small>Visible to everyone on the forum</small><input type="file" required id="avatar" accept="image/png,image/jpeg,image/webp"></label><button>Update picture</button></form>
 </section>
 <section class="card" id="backupPanel"><h2>Backup and restore</h2>
@@ -152,7 +156,7 @@
 <dialog id="composer"><h2 id="formTitle">Log a trip</h2>
 <form id="postForm">
 <div id="waterFields">
-<label>Water<select id="postWater"></select></label>
+<label>Water<select id="postWater" required></select></label>
 <label id="newLabel">Water name<input id="newName" maxlength="80"></label>
 <div id="pickerBox"><div id="picker" aria-label="Choose the water or an exact pin"></div><p id="pickerInfo" class="hint"></p></div>
 <div class="row"><label>Date<input type="date" id="tripDate" required></label><label>Time<input type="time" id="tripHour" required></label></div>
@@ -199,7 +203,7 @@
 <dialog id="privacy"><h2>Privacy and accounts</h2>
 <p><b>Private trips, notes and saved waters</b> stay in this browser. Clearing browser data deletes them, so download a backup now and then.</p>
 <p><b>Forum posts are public.</b> They are signed by your profile and sent to independent servers called Nostr relays. Other people can copy them, and we can’t guarantee deletion. Your exact spot is only included when you turn it on. The water’s name and general location always are.</p>
-<p><b>Your profile</b> is a key made on this device and locked with your password. Nobody else holds a copy, so a lost password can’t be reset. Keep the recovery key and the password somewhere safe.</p>
+<p><b>Your profile</b> is a key made on this device and locked with your password. Nobody else holds a copy, so a lost password can’t be reset. Keep the recovery key and the password somewhere safe. If you turn on <b>Stay signed in</b>, this browser keeps the key unlocked until you sign out, so anyone using it can post as you.</p>
 <p><b>Your location</b> is used to find nearby waters. Coordinates of the places you view go to the map, weather and place-name services. A link you make with <b>Share spot</b> contains the spot’s name and exact coordinates.</p></dialog>
 <footer>NathFish.AI · <a href="https://github.com/NathansDomainSolutions/NathFish.AI">GitHub</a> · <button class="link" data-open="about">How it works</button> · <button class="link" data-open="privacy">Privacy</button> · Weather by <a href="https://open-meteo.com/">Open-Meteo</a></footer>
 </body></html>

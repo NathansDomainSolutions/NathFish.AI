@@ -48,6 +48,9 @@ export async function searchPlaces(query){
   const zip=/^\d{5}$/.test(text)
   const [a,b]=await Promise.allSettled([towns(text,code(suffix)),zip?[]:waters(text,code(suffix))])
   if(a.status==='rejected' && b.status==='rejected') throw Error('Search is offline. Check your connection, or pick a spot on the map.')
-  const town=a.value||[],lake=b.value||[]
+  const lake=b.value||[]
+  // A US ZIP is also a postcode abroad, so those only show when nothing here matches.
+  const us=zip?(a.value||[]).filter(t=>t.detail.endsWith('US')):[]
+  const town=us.length?us:a.value||[]
   return wet.test(text)?[...lake.slice(0,8),...town.slice(0,3)]:[...town.slice(0,5),...lake.slice(0,5)]
 }

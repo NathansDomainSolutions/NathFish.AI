@@ -20,7 +20,7 @@ Scores rate wind, light, rain, temperature and recent cold for the best two dayl
 
 **Angler rank** on the Profile page comes from the same logbook: trips, fish, species and waters. Private trips and your own shared trips both count, and a trip saved in both places counts once. The rank stays on your page and is not posted. Requirements are in [rank.mjs](site/rank.mjs).
 
-Create a profile to share trips. The password protects a key generated on your device, and nobody can reset it. **Copy recovery key** gives you a line to keep in a password manager. **Download backup file** also includes your trips and saved waters. Backup files contain readable copies of them.
+Create a profile to share trips. The password protects a key generated on your device, and nobody can reset it. Tick **Stay signed in on this device** to skip the password on later visits. The browser then keeps the key sealed with a device key until you sign out, so leave it off on shared computers. Some browsers, Safari among them, clear saved data for sites left unused for a while. **Copy recovery key** gives you a line to keep in a password manager. **Download backup file** also includes your trips and saved waters. Backup files contain readable copies of them.
 
 Shared posts are signed with [nostr-tools](site/vendor/nostr-licenses.txt) and sent to independent [Nostr relays](https://github.com/nostr-protocol/nips/blob/master/01.md) with the tag nathfish-ai-v1. Posts are public, unmoderated and may be copied permanently. Exact spots are off unless the angler turns them on. The site loads up to 500 recent events per relay. Trips with several species also carry totals, so older copies of the site can read them.
 

@@ -4,6 +4,7 @@ import {ranks,stats as rankStats,outings,standing} from './rank.mjs'
 import {conditionsAt,statistics,similar,record} from './stats.mjs'
 import {favorites,setFavorites,merge,clean} from './spots.mjs'
 import {map,tileLayer,queue as redrawMap} from './map.mjs'
+import {remembered,remember,recall,forget as forgetSession} from './session.mjs'
 
 const $=id=>document.getElementById(id)
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -135,43 +136,84 @@ function userList(){
 $('saved').onchange=()=>{
   const existing=!!$('saved').value
   $('usernameLabel').hidden=existing
-  $('username').disabled=existing
+  // Password managers need the name beside the password, even while it is hidden.
+  $('username').readOnly=existing
+  $('username').value=existing?readUsers().find(u=>u.pub===$('saved').value).name:''
   $('password').autocomplete=existing?'current-password':'new-password'
   $('enter').textContent=existing?'Sign in':'Create profile'
   $('accountMessage').textContent=''
 }
-function signedIn(profile,key,fresh){
+async function staySignedIn(on){
+  if(!on) return forgetSession()
+  try{await remember(user.pub,secret)}
+  catch{
+    await forgetSession()
+    $('accountMessage').textContent='Signed in, but this browser blocked storage, so you will need your password next time.'
+  }
+}
+// Reading the saved key can fail in private windows. The sign-in form still works then.
+async function resume(){
+  try{
+    const kept=await recall()
+    if(!kept || user) return
+    const profile=readUsers().find(u=>u.pub===kept.pub)
+    if(!profile || getPublicKey(kept.secret)!==kept.pub) return forgetSession()
+    user=profile
+    secret=kept.secret
+  }catch{}
+}
+function signedIn(profile,key,fresh,keep){
   const users=readUsers().filter(u=>u.pub!==profile.pub)
   localStorage.setItem('nf.accounts',JSON.stringify([profile,...users]))
   user=profile
   secret=key
   $('login').reset()
+  $('password').type='password'
   $('accountMessage').textContent=fresh?'Profile created. Copy your recovery key below and keep it with your password.':'Signed in.'
+  // A different profile saved here must not come back on the next visit.
+  if(keep) staySignedIn(true).then(draw)
+  else if(remembered() && remembered()!==profile.pub) forgetSession()
   draw()
   sync()
   if(sharing){const id=sharing;sharing='';share(id)}
 }
 $('login').onsubmit=e=>{
   e.preventDefault()
-  const pass=$('password').value
+  const pass=$('password').value,keep=$('stay').checked
   try{
     const saved=readUsers().find(u=>u.pub===$('saved').value)
-    if(saved) signedIn(saved,decrypt(saved.locked,pass))
+    if(saved) signedIn(saved,decrypt(saved.locked,pass),false,keep)
     else{
       const name=$('username').value.trim()
       if(!name) throw Error('Enter a username.')
       const key=generateSecretKey()
-      signedIn({name,pub:getPublicKey(key),locked:encrypt(key,pass,16)},key,true)
+      signedIn({name,pub:getPublicKey(key),locked:encrypt(key,pass,16)},key,true,keep)
     }
   }catch{$('accountMessage').textContent='Check your password, username and browser storage settings.'}
   $('password').value=''
 }
-$('logout').onclick=()=>{
+function signOut(){
   secret?.fill(0)
   user=secret=pendingPost=null
+  $('accountMessage').textContent=''
   userList()
   draw()
   sync()
+}
+$('logout').onclick=()=>{forgetSession();signOut()}
+// Signing out in one tab signs out the others.
+window.addEventListener('storage',e=>{if(e.key==='nf.session' && !e.newValue && user && e.oldValue===user.pub) signOut()})
+$('keepSignedIn').onchange=async()=>{
+  const on=$('keepSignedIn').checked
+  $('accountMessage').textContent=on?'You will stay signed in on this device.':'This device will ask for your password next visit.'
+  await staySignedIn(on)
+  draw()
+}
+$('showPass').onchange=()=>{$('password').type=$('showPass').checked?'text':'password'}
+$('identity').onclick=e=>{
+  if(!e.target.closest('[data-signin]')) return
+  $('auth').scrollIntoView({block:'start'})
+  $($('saved').value?'password':'username').focus({preventScroll:true})
 }
 function save(name,data){
   const link=document.createElement('a')
@@ -298,7 +340,8 @@ export function compose(type,{thread,water}={}){
   const options=new Map()
   for(const w of [...water?[short(water)]:[],...hooks.near().map(short),...known.values()]) if(![...options.values()].some(o=>o.name===w.name && Math.hypot(o.center[0]-w.center[0],o.center[1]-w.center[1])<0.15)) options.set(waterId(w),w)
   choices=options
-  waterList($('postWater'),'',[...options])
+  // With no water open, a default would file the trip under a place the angler never picked.
+  waterList($('postWater'),water||hooks.near().length||known.has(active)?'':'Choose a water',[...options])
   $('postWater').add(new Option('Another water…','new'))
   if(!water && known.has(active)) $('postWater').value=active
   $('composer').showModal()
@@ -448,7 +491,8 @@ function draw(){
   $('teaser').innerHTML=recent.map(p=>'<p><b>'+(p.type==='review'?'Review':caught(p)?describe(p):'Skunked')+'</b><br><small>'+safe(p.water.name)+' · '+day(p.date)+'</small></p>').join('')||empty('No shared trips yet. Your logbook works without an account.')
   $('auth').hidden=!!user
   $('profile').hidden=$('copyKey').hidden=!user
-  $('identity').innerHTML=user?author(user.pub,user.name):'<p>Saved on this device. No account needed.</p>'
+  $('identity').innerHTML=user?author(user.pub,user.name):'<p>Saved on this device. No account needed. <button class="link" data-signin="1">Sign in or create a profile</button></p>'
+  $('keepSignedIn').checked=!!user && remembered()===user.pub
   const own=[...logbook,...latest().filter(p=>user && p.pub===user.pub && p.type!=='profile')].sort((a,b)=>b.time-a.time)
   const stats=summary(outings(own))
   drawRank(own)
@@ -492,7 +536,7 @@ export function initForum(callbacks){
   Object.assign(hooks,callbacks)
   userList()
   loadLogbook()
-  sync().catch(()=>{$('network').textContent='Offline. Showing saved posts.'})
+  resume().then(()=>{draw();return sync()}).catch(()=>{$('network').textContent='Offline. Showing saved posts.'})
 }
 export function catchContext(candidates,date){
   return similar(statistics(threads()).reports,candidates,date)

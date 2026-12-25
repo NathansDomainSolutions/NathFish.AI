@@ -796,7 +796,7 @@ async function ask(research){
 }
 
 setupMap({posts:allPosts,spots:()=>spots,stock:()=>stock,plan:openWater,log:w=>compose('trip',{water:w}),open:openReports,star,starred:isFavorite})
-initForum({near:()=>spots,restored(){drawFavorites();scoreFavorites(true)},show(p){
+initForum({near:()=>current?[current.spot,...spots]:spots,restored(){drawFavorites();scoreFavorites(true)},show(p){
   location.hash='map'
   setTimeout(()=>{
     map.setView(p.pin||p.water.center,p.pin?16:13,{animate:false})
